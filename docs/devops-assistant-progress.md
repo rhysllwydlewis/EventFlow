@@ -182,6 +182,10 @@ the policy above.
 
 ## Session log
 
+### 2026-12-05 — session 61
+
+No new commits on `main` since session 60 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Branch carries only docs-handoff commits. Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929-#1932 show no failing check runs), none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Decision for owner: #1929-#1932 await review/merge; #1918 needs the fontkit decision.
+
 ### 2026-12-04 — session 60
 
 No new commits on `main` since session 59 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Branch restarted onto `main`; the earlier docs-only handoff commits (sessions 51-59) were carried over via the remote branch tip. Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929-#1932 show no failing checks), none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Note: a force-with-lease push was denied, so the branch was merged with the old tip (`-s ours`) and pushed as a fast-forward. Decision for owner: #1929-#1932 await review/merge; #1918 needs the fontkit decision.
