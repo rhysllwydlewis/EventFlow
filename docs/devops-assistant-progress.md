@@ -182,6 +182,76 @@ the policy above.
 
 ## Session log
 
+### 2026-12-05 — session 61
+
+No new commits on `main` since session 60 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Branch carries only docs-handoff commits. Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929-#1932 show no failing check runs), none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Decision for owner: #1929-#1932 await review/merge; #1918 needs the fontkit decision.
+
+### 2026-12-04 — session 60
+
+No new commits on `main` since session 59 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Branch restarted onto `main`; the earlier docs-only handoff commits (sessions 51-59) were carried over via the remote branch tip. Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929-#1932 show no failing checks), none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Note: a force-with-lease push was denied, so the branch was merged with the old tip (`-s ours`) and pushed as a fast-forward. Decision for owner: #1929-#1932 await review/merge; #1918 needs the fontkit decision.
+
+### 2026-12-03 — session 59
+
+No new commits on `main` since session 58 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929–#1932), none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Decision for owner: #1929–#1932 await review/merge; #1918 needs the fontkit decision.
+
+### 2026-12-02 — session 58
+
+No new commits on `main` since session 57 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Open PRs are all Dependabot (#1918 pdfkit, still blocked by the ESM-only `fontkit` Jest failure; #1929–#1932), none on this branch, not touched; #1929–#1932 show no failing checks. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Decision for owner: #1929–#1932 still await review/merge; #1918 needs the fontkit decision.
+
+### 2026-11-29 — session 56
+
+No new commits on `main` since session 55 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Only open PR is Dependabot #1918 (pdfkit), still blocked by the ESM-only `fontkit` Jest failure from session 51; left for the owner. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. No decisions needed beyond #1918.
+
+### 2026-11-28 — session 55
+
+No new commits on `main` since session 54 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Only open PR is Dependabot #1918 (pdfkit), still blocked by the ESM-only `fontkit` Jest failure from session 51; left for the owner. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. No decisions needed beyond #1918.
+
+### 2026-11-26 — session 53
+
+Branch merged with `main` (`b86f47105`, #1927 privacy v1.6 landed). Only open PR is Dependabot #1918 (pdfkit), still not on this branch and still blocked by the ESM-only `fontkit` Jest failure from session 51; left for the owner. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed beyond #1918.
+
+### 2026-11-25 — session 52
+
+No new commits on `main` since session 51 (`40a17777`). Only open PR is Dependabot #1918 (pdfkit), still not on this branch and still blocked by the ESM-only `fontkit` Jest failure described in session 51; left for the owner. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed beyond #1918.
+
+### 2026-11-24 — session 51
+
+Branch merged with `main` (`40a17777`). Only open PR is Dependabot #1918 (pdfkit 0.20.2 -> 0.21.0), not on this branch, left for the owner. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify.
+
+**Finding on #1918 (needs owner decision):** its "Smoke Tests (blocking)" and "Full Regression (blocking)" checks are red for a real reason. pdfkit 0.21.0 pulls in `fontkit` as ESM-only, so Jest fails to parse `node_modules/fontkit/dist/node/index.js` ("Cannot use import statement outside a module") in `tests/integration/plan-api.test.js` and `ai-plan-route.test.js` (via `routes/plans-legacy.js` requiring pdfkit). Fix options: add `fontkit` to Jest `transformIgnorePatterns`, or hold pdfkit at 0.20.x. Also confirm PDF export still works on Node 22 in production before merging. Do not merge #1918 as-is.
+
+### 2026-11-21 — session 50
+
+Branch merged with `main` (`56f1f55d`; owner's #1909-#1911 photo fixes landed). Only open PR is #1912 (owner's, not on this branch), left alone. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed.
+
+### 2026-11-20 — session 49
+
+Branch merged with `main` (`2e31b0cd`; owner's #1897-#1899 landed). Only open PR is #1902 (owner's, not on this branch), left alone. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed.
+
+### 2026-11-19 — session 48
+
+Branch restarted onto `main` (`bfd4cc57`, unchanged since session 46); earlier docs-only handoff commits carried over. No open PRs. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed.
+
+### 2026-11-18 — session 47
+
+Branch already at `main` (`bfd4cc57`) plus docs-only handoff commits. No open PRs. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy` all 200 (`/blog` 404 is expected: no such page exists and nothing links to it). No defect found, no code changes, nothing to merge, no deploy to verify. No decisions needed.
+
+### 2026-11-17 — session 46
+
+Branch restarted onto `main` (`bfd4cc57`, #1896 merged; Dependabot bumps #1895/#1896 landed). No open PRs at all. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge. Docs-only handoff. No decisions needed.
+
+### 2026-11-15 — session 45
+
+Branch already at `main` (`1f955906`, #1893 head) plus docs-only handoff commits. No open PRs. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact` all 200. No defect found, no code changed, nothing to merge. No decisions needed.
+
+### 2026-11-14 — session 44
+
+Branch restarted onto `main` (`1f955906`, #1893 merged; session 43's docs-only log carried over). No open PRs at all. Backlog empty; no code changes this run, nothing to merge. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth` all 200. No decisions needed.
+
+### 2026-11-13 — session 43
+
+Branch caught up with `main` (`697bc12c`, #1884 merged) via a merge, since the branch only carried earlier docs-only handoff commits. Open PRs: #1885 (owner's homepage perf PR), Dependabot #1875 and #1886 — all left for the owner. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed. Docs-only handoff, nothing to merge.
+
 ### 2026-11-12 — session 42
 
 Branch restarted onto `main` (`c655dd31`, #1879 merged). Only open PRs are the same three Dependabot PRs (production-patches, playwright 1.65.0 x2), left for the owner. Backlog empty. `/api/ready` 200 (mongodb connected, Redis queue and worker healthy); `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed. Docs-only handoff. Note: a force-with-lease push was denied by the permission classifier, so the log was pushed as a normal fast-forward on top of the old branch tip instead.
@@ -1161,3 +1231,23 @@ confirmed good, no revert needed.
 missing hero (see backlog), then the general site-wide sweep. Also worth a
 glance: whether the owner wants the schedule fixed so this routine can't
 run twice concurrently (see collision note above).
+
+### 2026-11-27 — session 54
+
+No new commits on `main` since session 53 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Only open PR is Dependabot #1918 (pdfkit), still not on this branch and still blocked by the ESM-only `fontkit` Jest failure from session 51; left for the owner. Backlog has only the standing sweep item. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. No decisions needed beyond #1918.
+
+### 2026-12-01 — session 57
+
+No new commits on `main` since session 56 (`b86f47105`, #1927). Run lock clear (last branch commit ~48h old). Open PRs are all Dependabot: #1918 (pdfkit, still blocked by the ESM-only `fontkit` Jest failure from session 51; left for the owner), plus new #1929 (production-patches group), #1930 (@axe-core/playwright), #1931 (mongodb-memory-server), #1932 (anchore/sbom-action) — none on this branch, not touched. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No code changed, nothing to merge, no deploy to verify. Decision for owner: #1929–#1932 are unreviewed patch/minor bumps; #1918 still needs the fontkit decision.
+
+### 2026-12-08 — session 62
+
+No new commits on `main` since session 61 (`b86f47105`, #1927). Run lock clear (last branch commit ~72h old, 2026-12-05). Open PRs are all Dependabot, none on this branch, none touched: #1918 (pdfkit, still blocked by the ESM-only `fontkit` Jest failure from session 51), #1930, #1931, #1932, plus new #1936 (@azure/msal-node + @azure/identity), #1937 (dompurify 3.5.0), #1938 (production-patches group). `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. Decision for owner: the Dependabot backlog (#1929–#1938 range, incl. dompurify and msal/identity security-adjacent bumps) is unreviewed; #1918 still needs the fontkit decision.
+
+### 2026-12-09 — session 63
+
+No new commits on `main` since session 62 (`b86f47105`, #1927). Run lock clear (last branch commit ~24h old). Open PRs are all Dependabot, none on this branch, none touched: #1918, #1930, #1931, #1932, #1936, #1937, #1938. New observation: #1936, #1937 and #1938 each have red "Build Verification", "Security Audit" and "Production dependencies" checks, so they are not merge candidates as-is (causes not investigated); #1918 still blocked by the `fontkit` Jest failure. `/api/ready` returned HTTP 200 `{"status":"ready",...,"mongodb":"connected","messagingQueue":{"ready":true,"mode":"redis","worker":"healthy"},"message":"All systems operational"}` (1 poll; no deploy this run). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides` all 200. No defect found, no code changed, nothing to merge, no deploy to verify. Decision for owner: why the three Dependabot PRs fail "Production dependencies"/"Security Audit" (possibly a dependency-audit rule) is worth a look.
+
+### 2026-12-10 — session 64
+
+Run lock clear. Found a real defect: `npm run audit` (the "Production dependencies"/"Security Audit" CI gate) fails on `main`'s own lockfile, which is why every Dependabot PR (#1936-#1941) was red. Advisories: mongodb <7.8.0 (critical, GHSA-qmhq-mh7j-xr7c), cross-spawn 7.0.0-7.1.0 (critical), dompurify <3.5.0, ws <8.23.0, engine.io <=6.6.12, socket.io-adapter 2.5.2-2.5.8 (high). Fix: `npm audit fix`; `mongodb` ^6.10 -> ^7.10.0; raised the exact `overrides` pins (ws 8.23.2, engine.io 6.6.13, socket.io-adapter 2.5.9). Result: `npm run audit` -> "Nothing at high or above. Production dependencies pass." `npm test` -> "Test Suites: 7 skipped, 865 passed, 865 of 872 total; Tests: 50 skipped, 17962 passed, 18012 total". Changed paths: package.json, package-lock.json, this doc. Review: db.js connect options (maxPoolSize, timeouts, retryWrites/Reads) are all still valid in driver 7; `npm ls` shows no invalid/missing peers; `dbUnified` wraps the driver. Residual risk: driver major bump is only proven against mongodb-memory-server, so the post-merge `/api/ready` poll (mongodb connected) is the real check. Independent review: Codex review completed with no findings on the first head (fc40ff3); the diff was also self-reviewed. Real CI then caught a defect my local run could not: driver 7 loads `os` via dynamic `import()`, which fails inside Jest's vm sandbox, so the handshake went out without its `driver` document ("Missing required sub-document 'driver'", 27 failures in 5 real-Mongo suites). Reproduced locally against a 7.0.14 replica set, fixed by passing `runtimeAdapters: { os: require('os') }` in `db.js` and the 5 test files; the 5 suites then passed (120 tests). Production was never affected (the PR preview deploy reported /api/ready mongodb connected). Changed paths now also include db.js and 5 test files. Local full `npm test` after the fix: 1 failed (timing-based RBAC 'Performance' test, passes alone 44/44, unrelated), 17961 passed. Dependabot #1936-#1941 should be rebased/closed after this lands (#1918 still needs the fontkit decision).

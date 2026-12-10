@@ -57,7 +57,10 @@ describeRealMongo('supplier enquiries and dashboard (real MongoDB)', () => {
 
   beforeAll(async () => {
     const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/eventflow?replicaSet=rs0';
-    client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
+    client = new MongoClient(uri, {
+      serverSelectionTimeoutMS: 5000,
+      runtimeAdapters: { os: require('os') },
+    });
     await client.connect();
     raw = client.db(DB_NAME);
     process.env.MONGODB_URI = uri.replace(/\/[^/?]*(\?|$)/, `/${DB_NAME}$1`);

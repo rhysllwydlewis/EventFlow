@@ -2005,7 +2005,10 @@ describeReplicaSet('transaction rollback (replica-set mode)', () => {
 
   beforeAll(async () => {
     const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/eventflow?replicaSet=rs0';
-    mongoClient = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
+    mongoClient = new MongoClient(uri, {
+      serverSelectionTimeoutMS: 5000,
+      runtimeAdapters: { os: require('os') },
+    });
     await mongoClient.connect();
     db = mongoClient.db(`eventflow_messenger_v4_txn_${process.pid}_${Date.now()}`);
     await db.dropDatabase();
