@@ -22,6 +22,9 @@ const options = {
   connectTimeoutMS: 30000, // Increased for Railway
   retryWrites: true,
   retryReads: true,
+  // Driver 7 loads `os` with a dynamic import(), which fails inside Jest's vm sandbox
+  // (the handshake then goes out without its `driver` document). Pass it in directly.
+  runtimeAdapters: { os: require('os') },
 };
 
 function getExpectedDatabaseName() {
