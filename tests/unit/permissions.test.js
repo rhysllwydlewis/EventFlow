@@ -355,19 +355,18 @@ describe('RBAC Permission System', () => {
   });
 
   describe('Performance', () => {
-    it('should handle large number of permission checks efficiently', () => {
-      const startTime = Date.now();
+    it('should handle large number of permission checks without growing the cache', () => {
+      // A wall-clock budget (previously "< 100ms") failed on loaded CI runners
+      // (120ms observed in the scheduled test audit) without any code change.
+      // Assert the deterministic property instead: 1000 repeated checks for the
+      // same user stay correct and are served by a single cache entry.
+      clearPermissionCache();
 
-      // Perform 1000 permission checks
       for (let i = 0; i < 1000; i++) {
-        hasPermission(adminUser, PERMISSIONS.USERS_READ);
+        expect(hasPermission(adminUser, PERMISSIONS.USERS_READ)).toBe(true);
       }
 
-      const endTime = Date.now();
-      const duration = endTime - startTime;
-
-      // Should complete in under 100ms due to caching
-      expect(duration).toBeLessThan(100);
+      expect(getPermissionCacheStats().size).toBe(1);
     });
 
     it('should serve repeated calls from the cache rather than recomputing', () => {
