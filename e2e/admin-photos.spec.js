@@ -10,7 +10,7 @@ import { test, expect } from '@playwright/test';
 // Shared mock setup
 async function setupMocks(page, { autoApprove = true, photos = [], suppliers = [] } = {}) {
   // Auth
-  await page.route('**/api/v1/auth/me', route =>
+  await page.route(/\/api\/v1\/auth\/me(\?.*)?$/, route =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -19,7 +19,7 @@ async function setupMocks(page, { autoApprove = true, photos = [], suppliers = [
       }),
     })
   );
-  await page.route('**/api/auth/me', route =>
+  await page.route(/\/api\/auth\/me(\?.*)?$/, route =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -141,9 +141,11 @@ test.describe('Admin Photos — page structure', () => {
     await page.goto('/admin-moderation?tab=photos');
     await page.waitForLoadState('networkidle');
 
-    // Toggle should be present
+    // The checkbox itself is visually hidden inside a styled switch: it must be attached,
+    // and the visible switch that wraps it must be shown.
     const toggle = page.locator('#photoAutoApproveToggle');
-    await expect(toggle).toBeVisible();
+    await expect(toggle).toBeAttached();
+    await expect(page.locator('label.toggle-switch[for="photoAutoApproveToggle"]')).toBeVisible();
 
     // Status banner should be present
     const banner = page.locator('#photoStatusBanner');
@@ -335,7 +337,8 @@ test.describe('Admin Photos — toggle interaction', () => {
     await page.waitForLoadState('networkidle');
 
     // Toggle OFF
-    await page.locator('#photoAutoApproveToggle').click();
+    // Click the visible switch; the checkbox inside it is visually hidden.
+    await page.locator('label.toggle-switch[for="photoAutoApproveToggle"]').click();
     await page.waitForSelector('#photoToggleStateLabel');
 
     expect(putCalled).toBe(true);
