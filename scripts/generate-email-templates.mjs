@@ -281,8 +281,8 @@ function shell({ title, strip = STRIP, heroSpec, body, footerNotes = [], footerE
           <tr>
             <td class="email-header hero pad" align="center" style="background-color:#F3FBFA;background:linear-gradient(180deg,#E6F7F6 0%,#FFFFFF 100%);padding:34px 40px 8px;">
               <a href="{{baseUrl}}" style="text-decoration:none;">
-                <img class="logo-light" src="${asset('eventflow-wordmark.png')}" width="184" height="30" alt="Event-Flow.co.uk" style="display:block;margin:0 auto;width:184px;height:auto;font-size:24px;font-weight:800;line-height:30px;color:${C.brandDark};">
-                <img class="logo-dark" src="${asset('eventflow-wordmark-white.png')}" width="184" height="30" alt="Event-Flow.co.uk" style="display:none;margin:0 auto;width:184px;height:auto;font-size:24px;font-weight:800;line-height:30px;color:#ffffff;">
+                <img class="logo-light" src="${asset('eventflow-wordmark.png')}" width="247" height="30" alt="Event-Flow.co.uk" style="display:block;margin:0 auto;width:247px;height:auto;font-size:24px;font-weight:800;line-height:30px;color:${C.brandDark};">
+                <img class="logo-dark" src="${asset('eventflow-wordmark-white.png')}" width="247" height="30" alt="Event-Flow.co.uk" style="display:none;margin:0 auto;width:247px;height:auto;font-size:24px;font-weight:800;line-height:30px;color:#ffffff;">
               </a>
               ${hero(heroSpec)}
             </td>

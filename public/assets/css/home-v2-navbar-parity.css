@@ -226,10 +226,10 @@ html.ef-hint-in .home-v2-page .hv2-header .hv2-auth-link,
      it scales by overriding its box rather than by font-size — including the
      `!important` max-width that file sets. */
   .home-v2-page .hv2-header .ef-brand-text {
-    flex: 0 0 200px;
-    width: 200px;
+    flex: 0 0 268px;
+    width: 268px;
     height: 48px;
-    max-width: 200px !important;
+    max-width: 268px !important;
   }
 
   .home-v2-page .hv2-nav {

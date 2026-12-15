@@ -26,19 +26,21 @@ const outDir = path.join(here, '..', 'public', 'assets', 'email');
 // Rendered at roughly 4x the size the templates display them at, so they stay
 // sharp on high-density screens. Display sizes live in scripts/generate-email-templates.mjs.
 const OUTPUTS = [
-  { source: 'eventflow-wordmark.svg', file: 'eventflow-wordmark.png', width: 736 },
+  { source: 'eventflow-wordmark.svg', file: 'eventflow-wordmark.png', width: 988 },
   {
     source: 'eventflow-wordmark.svg',
     file: 'eventflow-wordmark-white.png',
-    width: 736,
+    width: 988,
     white: true,
   },
   { source: 'eventflow-mark.svg', file: 'eventflow-mark-white.png', width: 176, white: true },
 ];
 
-/** Replace the SVG's gradient fills with solid white. */
+/** Replace the SVG's gradient fills and strokes with solid white. */
 function toWhite(svg) {
-  return svg.replace(/fill="url\(#[^)]+\)"/g, 'fill="#ffffff"');
+  return svg
+    .replace(/fill="url\(#[^)]+\)"/g, 'fill="#ffffff"')
+    .replace(/stroke="url\(#[^)]+\)"/g, 'stroke="#ffffff"');
 }
 
 /** Rasterise each brand SVG into its email PNG. */

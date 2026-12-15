@@ -136,8 +136,8 @@ describe('brand lockup', () => {
     });
 
     it('holds the wordmark at its smaller size until 1100px', () => {
-      // 1024–1099 is the tightest band that does show the full nav; the full
-      // 168px wordmark pushed the actions past the header edge there.
+      // 1024–1099 is the tightest band that does show the full nav; the full-size
+      // wordmark pushed the actions past the header edge there.
       expect(brandStyles).toContain('@media (max-width: 1099px)');
       // The old 900px and 840px split steps are gone — one step covers it.
       expect(brandStyles).not.toContain('min-width: 900px');
@@ -175,6 +175,62 @@ describe('brand lockup', () => {
       const rule = ruleFor('.footer .ef-footer-content > div:first-child > strong');
       expect(rule).not.toContain('invert');
       expect(rule).toContain('background: transparent');
+    });
+  });
+
+  describe('Event-Flow.co.uk wordmark artwork', () => {
+    /** @returns {number} Width / height of the wordmark SVG's viewBox. */
+    const svgAspect = () => {
+      const svg = readAsset('public/assets/brand/eventflow-wordmark.svg');
+      const [, , w, h] = svg
+        .match(/viewBox="([\d.\s]+)"/)[1]
+        .trim()
+        .split(/\s+/)
+        .map(Number);
+      return w / h;
+    };
+
+    it('reads Event-Flow.co.uk, matching the domain', () => {
+      const svg = readAsset('public/assets/brand/eventflow-wordmark.svg');
+      expect(svg).toContain('aria-label="Event-Flow.co.uk"');
+      expect(svg).toContain('<title>Event-Flow.co.uk</title>');
+    });
+
+    it('whitens cleanly: every gradient fill and stroke is one the email script rewrites', () => {
+      // scripts/generate-email-logos.mjs swaps `fill|stroke="url(#…)"` for white. Any
+      // other hard-coded colour in the SVG would survive into the "white" PNG.
+      const svg = readAsset('public/assets/brand/eventflow-wordmark.svg');
+      const body = svg.slice(svg.indexOf('</defs>'));
+      expect(body).not.toMatch(/(fill|stroke)="#(?!fff)/i);
+    });
+
+    it('keeps the header and footer boxes close to the artwork proportions', () => {
+      // `contain` letterboxes a box that is too tall, which shrinks the logo. The
+      // wordmark is drawn at the box width, so width / aspect is its rendered height.
+      const aspect = svgAspect();
+      const boxes = [...brandStyles.matchAll(/\bwidth: (\d+)px;\s*height: (\d+)px;/g)].map(m => ({
+        w: Number(m[1]),
+        h: Number(m[2]),
+      }));
+      const wordmarkBoxes = boxes.filter(({ w }) => w >= 140);
+      expect(wordmarkBoxes.length).toBeGreaterThanOrEqual(6);
+      wordmarkBoxes.forEach(({ w, h }) => {
+        const drawnHeight = w / aspect;
+        expect(drawnHeight).toBeGreaterThan(16);
+        expect(drawnHeight).toBeLessThanOrEqual(h);
+      });
+    });
+
+    it('requests the SVG with a version so cached copies of the old logo are dropped', () => {
+      expect(brandStyles).toMatch(/eventflow-wordmark\.svg\?v=\d+/);
+    });
+
+    it('sizes the email logo to the artwork', () => {
+      const generator = readAsset('scripts/generate-email-templates.mjs');
+      const [, w, h] = generator.match(
+        /eventflow-wordmark\.png'\)\}" width="(\d+)" height="(\d+)"/
+      );
+      expect(Number(w) / Number(h)).toBeCloseTo(svgAspect(), 0);
     });
   });
 

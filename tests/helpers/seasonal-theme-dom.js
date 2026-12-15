@@ -42,14 +42,17 @@ function windowWith(html = HEADER_HTML, { readyState, wordmarkWidth = 168 } = {}
   const brand = window.document.querySelector('.ef-brand');
   const wordmark = window.document.querySelector('.ef-brand-text');
   let width = wordmarkWidth;
+  // The live CSS scales the wordmark box's height with its width at each breakpoint.
+  let height = (width * 40) / 168;
   if (brand && wordmark) {
     // JSDOM has no layout, so give the brand and wordmark the boxes the live CSS gives them
     // (8px of padding either side of the wordmark, 12px from the top of the brand).
     brand.getBoundingClientRect = () => ({ left: 0, top: 0, width: width + 16, height: 64 });
-    wordmark.getBoundingClientRect = () => ({ left: 8, top: 12, width, height: 40 });
+    wordmark.getBoundingClientRect = () => ({ left: 8, top: 12, width, height });
   }
   window.setWordmarkWidth = value => {
     width = value;
+    height = (value * 40) / 168;
   };
   if (readyState) {
     Object.defineProperty(window.document, 'readyState', { value: readyState, configurable: true });
