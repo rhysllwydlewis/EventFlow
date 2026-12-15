@@ -706,20 +706,13 @@ app.get('/newsletter/confirm', (req, res) => {
   res.redirect(302, `/api/newsletter/confirm${qs}`);
 });
 
+const {
+  RENAMED_ARTICLE_PATH,
+  redirectRenamedArticle,
+} = require('./middleware/renamedArticleSlugs');
 // Guides that were renamed when the brand name left their web addresses. The old
 // addresses are indexed and linked from elsewhere, so they redirect permanently.
-const RENAMED_ARTICLE_SLUGS = {
-  'wedding-website-on-eventflow-guide': 'wedding-website-guide',
-  'hiring-suppliers-on-eventflow-guide': 'hiring-suppliers-guide',
-};
-app.get(/^\/articles\/([a-z0-9-]+?)(?:\.html)?\/?$/i, (req, res, next) => {
-  const target = RENAMED_ARTICLE_SLUGS[req.params[0].toLowerCase()];
-  if (!target) {
-    return next();
-  }
-  const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  return res.redirect(301, `/articles/${target}${qs}`);
-});
+app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle);
 
 // Article pages — serve clean URLs and redirect .html to canonical
 app.get('/articles/:slug', (req, res, next) => {

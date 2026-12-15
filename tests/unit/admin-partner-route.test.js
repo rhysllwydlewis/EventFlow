@@ -343,3 +343,34 @@ describe('Partners page script', () => {
     expect(source).toMatch(/MAX_ADJUSTMENT_POINTS = 10000;/);
   });
 });
+
+describe('GET /api/admin/partners/:id referral link', () => {
+  const original = process.env.BASE_URL;
+
+  beforeEach(() => {
+    partnerService.getPartnerById.mockResolvedValue({ id: 'p1', userId: 'u1', refCode: 'AAA' });
+    partnerService.getBalance.mockResolvedValue({ balance: 10 });
+    partnerService.listReferralsByPartnerId = jest.fn().mockResolvedValue([]);
+    dbUnified.read.mockResolvedValue([{ id: 'u1', name: 'Ann', email: 'ann@example.com' }]);
+  });
+
+  afterEach(() => {
+    if (original === undefined) {
+      delete process.env.BASE_URL;
+    } else {
+      process.env.BASE_URL = original;
+    }
+  });
+
+  it('builds the supplier sign-up link on event-flow.co.uk when BASE_URL is not set', async () => {
+    delete process.env.BASE_URL;
+    const res = await request(app).get('/api/admin/partners/p1').expect(200);
+    expect(res.body.partner.refLink).toBe('https://event-flow.co.uk/auth?ref=AAA&role=supplier');
+  });
+
+  it('uses BASE_URL when it is set', async () => {
+    process.env.BASE_URL = 'https://staging.example.com';
+    const res = await request(app).get('/api/admin/partners/p1').expect(200);
+    expect(res.body.partner.refLink).toBe('https://staging.example.com/auth?ref=AAA&role=supplier');
+  });
+});

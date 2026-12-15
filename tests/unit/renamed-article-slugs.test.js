@@ -30,14 +30,47 @@ describe('guides renamed to take the brand name out of their web addresses', () 
     }
   });
 
-  test('server.js and the static test server both redirect the old addresses permanently', () => {
+  test('server.js and the static test server both use the shared redirect', () => {
+    const { RENAMED_ARTICLE_SLUGS } = require('../../middleware/renamedArticleSlugs');
+    expect(RENAMED_ARTICLE_SLUGS).toEqual(OLD_TO_NEW);
     for (const file of ['server.js', 'scripts/serve-static.js']) {
       const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
-      for (const [oldSlug, newSlug] of Object.entries(OLD_TO_NEW)) {
-        expect(source).toContain(`'${oldSlug}': '${newSlug}'`);
-      }
-      expect(source).toContain('res.redirect(301, `/articles/${target}${qs}`)');
+      expect(source).toContain('app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle)');
     }
+  });
+
+  describe('redirectRenamedArticle', () => {
+    const express = require('express');
+    const request = require('supertest');
+    const {
+      RENAMED_ARTICLE_PATH,
+      redirectRenamedArticle,
+    } = require('../../middleware/renamedArticleSlugs');
+    const app = express();
+    app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle);
+    app.get('/articles/:slug', (req, res) => res.status(200).send(`page:${req.params.slug}`));
+
+    test.each(Object.entries(OLD_TO_NEW))('%s redirects permanently to %s', async (o, n) => {
+      const res = await request(app).get(`/articles/${o}`);
+      expect(res.status).toBe(301);
+      expect(res.headers.location).toBe(`/articles/${n}`);
+    });
+
+    test('keeps the query string and accepts .html, a trailing slash and any case', async () => {
+      const res = await request(app).get(
+        '/articles/Wedding-Website-On-EventFlow-Guide.html?utm_source=x'
+      );
+      expect(res.status).toBe(301);
+      expect(res.headers.location).toBe('/articles/wedding-website-guide?utm_source=x');
+      const slash = await request(app).get('/articles/hiring-suppliers-on-eventflow-guide/');
+      expect(slash.headers.location).toBe('/articles/hiring-suppliers-guide');
+    });
+
+    test('leaves every other article alone', async () => {
+      const res = await request(app).get('/articles/budget-planner-guide');
+      expect(res.status).toBe(200);
+      expect(res.text).toBe('page:budget-planner-guide');
+    });
   });
 
   test('the static server answers the old addresses with a 301 to the new one', async () => {
