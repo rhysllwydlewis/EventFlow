@@ -512,7 +512,7 @@ class MessengerV4Service {
 
     // Apply status filter
     if (filters.status) {
-      query.status = filters.status;
+      query.status = String(filters.status);
     } else {
       query.status = 'active'; // Default to active conversations
     }
