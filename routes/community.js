@@ -35,7 +35,12 @@ const {
 const community = require('../services/community.service');
 const moderation = require('../services/communityModeration.service');
 const { stripHtml } = require('../services/contentSanitizer');
-const { validateMessengerAttachment } = require('../utils/messengerAttachmentValidation');
+const {
+  createQuarantineStorage,
+  validateQuarantinedAttachment,
+  moveQuarantined,
+  cleanupQuarantineOnClose,
+} = require('../utils/uploadQuarantine');
 const {
   COLLECTIONS,
   CONTENT_STATES,
@@ -769,8 +774,9 @@ function normaliseStructuredFields(body) {
 
 // ─── Attachments ─────────────────────────────────────────────────────────────
 
+// Uploads wait in a private holding folder until they pass validation (see utils/uploadQuarantine).
 const attachmentUpload = multer({
-  storage: multer.memoryStorage(),
+  storage: createQuarantineStorage(),
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },
 });
 
@@ -789,6 +795,7 @@ router.post(
   requirePostingRights,
   csrfProtection,
   uploadLimiter,
+  cleanupQuarantineOnClose,
   attachmentUpload.single('image'),
   async (req, res) => {
     try {
@@ -796,7 +803,7 @@ router.post(
         return res.status(400).json({ error: 'No image supplied' });
       }
 
-      const validation = validateMessengerAttachment(req.file);
+      const validation = await validateQuarantinedAttachment(req.file);
       if (!validation.ok || !validation.mimetype.startsWith('image/')) {
         return res.status(400).json({
           error: validation.ok ? 'Only image attachments are supported' : validation.reason,
@@ -810,8 +817,7 @@ router.post(
       if (!target) {
         return res.status(400).json({ error: 'Invalid attachment name' });
       }
-      // 'wx' refuses to overwrite an existing file; the mode keeps the upload private to the app.
-      await fs.writeFile(target, req.file.buffer, { flag: 'wx', mode: 0o640 });
+      await moveQuarantined(req.file, target);
 
       res.status(201).json({
         attachment: {

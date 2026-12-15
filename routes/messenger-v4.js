@@ -19,7 +19,13 @@ const { MESSENGER_CONTACT_SEARCHABLE_ROLES } = require('../utils/messengerContex
 const NotificationService = require('../services/notification.service');
 const messengerMetrics = require('../services/messengerMetrics');
 const { setQueueContext } = require('../services/queue');
-const { validateMessengerAttachment } = require('../utils/messengerAttachmentValidation');
+const {
+  createQuarantineStorage,
+  validateQuarantinedAttachment,
+  moveQuarantined,
+  discardQuarantined,
+  cleanupQuarantineOnClose,
+} = require('../utils/uploadQuarantine');
 
 // Returns true if a string looks like an email address — used to prevent
 // email addresses from being stored as participant display names.
@@ -136,8 +142,9 @@ function applyCsrfProtection(req, res, next) {
   return csrfProtection(req, res, next);
 }
 
-// Configure multer for attachments
-const attachmentStorage = multer.memoryStorage();
+// Configure multer for attachments: uploads land in a private holding folder and are only moved
+// into the public uploads folder once they have passed validation.
+const attachmentStorage = createQuarantineStorage();
 
 function createBadAttachmentError(reason) {
   const error = new Error(reason || 'Invalid attachment');
@@ -152,16 +159,17 @@ async function persistValidatedMessengerAttachments(files, options = {}) {
     return [];
   }
 
-  // Validate every in-memory multer file before creating directories or writing
-  // bytes. This prevents spoofed/oversized files from leaving partial uploads
-  // behind when a later file in the batch fails validation.
-  const validatedFiles = incomingFiles.map(file => {
-    const validation = validateMessengerAttachment(file);
+  // Check every held upload before moving any of them. This prevents spoofed/oversized files
+  // from leaving partial uploads behind when a later file in the batch fails validation.
+  const validatedFiles = [];
+  for (const file of incomingFiles) {
+    const validation = await validateQuarantinedAttachment(file, options);
     if (!validation.ok) {
+      await discardQuarantined(incomingFiles, options);
       throw createBadAttachmentError(validation.reason);
     }
-    return { file, validation };
-  });
+    validatedFiles.push({ file, validation });
+  }
 
   const fsImpl = options.fsImpl || fs;
   const cryptoImpl = options.cryptoImpl || crypto;
@@ -176,8 +184,7 @@ async function persistValidatedMessengerAttachments(files, options = {}) {
     if (!filepath) {
       throw new Error('Attachment path is outside the uploads folder');
     }
-    // 'wx' refuses to overwrite an existing file; the mode keeps the upload private to the app.
-    await fsImpl.writeFile(filepath, file.buffer, { flag: 'wx', mode: 0o640 });
+    await moveQuarantined(file, filepath, options);
 
     attachments.push({
       url: `/uploads/messenger/${filename}`,
@@ -882,6 +889,7 @@ router.post(
   applyRequireApprovedSupplier,
   applyCsrfProtection,
   writeLimiter,
+  cleanupQuarantineOnClose,
   upload.array('attachments', 10),
   async (req, res) => {
     const startMs = Date.now();

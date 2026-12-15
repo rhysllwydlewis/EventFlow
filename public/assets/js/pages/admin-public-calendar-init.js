@@ -80,7 +80,7 @@
       params.set('eventType', eventType);
     }
     if (county) {
-      params.set('county', county);
+      params.set('location', county);
     }
     return params;
   }

@@ -464,17 +464,10 @@ router.get('/events', apiLimiter, userExtractionMiddleware, async (req, res) => 
       const type = String(req.query.eventType).trim().toLowerCase();
       events = events.filter(e => (e.eventType || '').toLowerCase() === type);
     }
+    // `location` matches the venue, town, county and postcode together.
     if (req.query.location) {
       const loc = String(req.query.location).trim().toLowerCase();
       events = events.filter(e => locationSummary(e).toLowerCase().includes(loc));
-    }
-    if (req.query.county) {
-      const county = String(req.query.county).trim().toLowerCase();
-      events = events.filter(e => (e.county || '').toLowerCase().includes(county));
-    }
-    if (req.query.postcode) {
-      const postcode = String(req.query.postcode).trim().toLowerCase();
-      events = events.filter(e => (e.postcode || '').toLowerCase().includes(postcode));
     }
     if (req.query.q) {
       const q = String(req.query.q).trim().toLowerCase();
