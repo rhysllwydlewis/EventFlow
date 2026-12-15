@@ -58,10 +58,10 @@
    navbar.js append it last, so pin the value rather than relying on order. */
 .ef-brand-text {
   display: block !important;
-  flex: 0 0 212px;
-  width: 212px;
+  flex: 0 0 188px;
+  width: 188px;
   height: 40px;
-  max-width: 212px !important;
+  max-width: 188px !important;
   margin: 0 !important;
   background: transparent var(--eventflow-brand-wordmark) center / contain no-repeat !important;
   color: transparent !important;

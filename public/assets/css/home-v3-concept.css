@@ -1425,7 +1425,8 @@ footer p {
 }
 @media (max-width: 400px) {
   .brand-wordmark {
-    width: 148px;
+    /* Leaves room for the Start planning button and the menu toggle on a 320px phone. */
+    width: min(148px, calc(100vw - 197px));
     height: 28px;
   }
 }
