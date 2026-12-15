@@ -10,7 +10,7 @@
 'use strict';
 
 /** Bump when `public/assets/email/*.png` change; email clients cache by URL. */
-const EMAIL_ASSET_VERSION = '1';
+const EMAIL_ASSET_VERSION = '2';
 
 const COLORS = {
   brandDark: '#006D7F',

@@ -8,7 +8,7 @@
 
 :root {
   --eventflow-brand-mark: url('/assets/brand/eventflow-mark.svg');
-  --eventflow-brand-wordmark: url('/assets/brand/eventflow-wordmark.svg');
+  --eventflow-brand-wordmark: url('/assets/brand/eventflow-wordmark.svg?v=2');
 }
 
 /* --------------------------------------------------------------------------
@@ -58,10 +58,10 @@
    navbar.js append it last, so pin the value rather than relying on order. */
 .ef-brand-text {
   display: block !important;
-  flex: 0 0 168px;
-  width: 168px;
+  flex: 0 0 212px;
+  width: 212px;
   height: 40px;
-  max-width: 168px !important;
+  max-width: 212px !important;
   margin: 0 !important;
   background: transparent var(--eventflow-brand-wordmark) center / contain no-repeat !important;
   color: transparent !important;
@@ -80,23 +80,38 @@
    Below 1024px navbar.css hands the navigation over to the hamburger, so the
    header is just brand + actions + toggle and there is room to spare. The step
    runs on to 1099px because 1024–1099 is the tightest width that does show the
-   full nav: at the full 168px the actions ran up to 11px past the edge of the
-   header. It is also where the signed-in header stops hiding its own nav. */
+   full nav: with the wordmark at its full size the actions ran past the edge of
+   the header. It is also where the signed-in header stops hiding its own nav.
+
+   The wordmark artwork is Event-Flow.co.uk (about 8.24:1), so every width below
+   is its height times that ratio; `contain` then draws it at the box height
+   minus the SVG's own margin. */
 @media (max-width: 1099px) {
   .ef-brand-text {
-    flex: 0 0 132px;
-    width: 132px;
+    flex: 0 0 176px;
+    width: 176px;
     height: 32px;
-    max-width: 132px !important;
+    max-width: 176px !important;
+  }
+}
+
+/* The tightest band that still shows the full nav, so it gets the smallest
+   desktop wordmark. */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .ef-brand-text {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 28px;
+    max-width: 150px !important;
   }
 }
 
 @media (max-width: 400px) {
   .ef-brand-text {
-    flex: 0 0 116px;
-    width: 116px;
+    flex: 0 0 148px;
+    width: 148px;
     height: 28px;
-    max-width: 116px !important;
+    max-width: 148px !important;
   }
 }
 
@@ -118,7 +133,7 @@
 
 .ef-footer-premium .ef-brand-logo-name {
   display: block;
-  width: 190px;
+  width: 230px;
   height: 42px;
   background: transparent var(--eventflow-brand-wordmark) center / contain no-repeat;
   /* The artwork is one flat teal; flattening to black then inverting gives a
@@ -138,7 +153,7 @@
    either way: on white it was invisible, and it would be wrong anywhere else. */
 .footer .ef-footer-content > div:first-child > strong {
   display: inline-block;
-  width: 170px;
+  width: 220px;
   height: 38px;
   padding: 0;
   background: transparent var(--eventflow-brand-wordmark) center / contain no-repeat;
@@ -150,7 +165,7 @@
 
 @media (max-width: 767px) {
   .footer .ef-footer-content > div:first-child > strong {
-    width: 154px;
+    width: 190px;
     height: 34px;
   }
 }

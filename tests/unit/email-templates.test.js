@@ -627,7 +627,7 @@ describe('Email preview registry, preheaders and plain text', () => {
   test('emails carry the real EventFlow logos with readable alt text and no BIMI dependency', () => {
     const html = loadEmailTemplate('verification', registry.buildSampleData('verification'));
     expect(html).toMatch(
-      /<img[^>]+src="[^"]*\/assets\/email\/eventflow-wordmark\.png\?v=\d+"[^>]*alt="EventFlow"/
+      /<img[^>]+src="[^"]*\/assets\/email\/eventflow-wordmark\.png\?v=\d+"[^>]*alt="Event-Flow\.co\.uk"/
     );
     // The footer mark sits beside the text "EventFlow", so it is decorative.
     expect(html).toMatch(

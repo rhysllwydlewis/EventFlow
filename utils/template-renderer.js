@@ -47,8 +47,8 @@ const HOMEPAGE_V3_PREVIEW_PATHS = new Set([
   '/home-v3-preview.html',
 ]);
 const HOMEPAGE_V2_NAVBAR_PARITY_STYLES = [
-  '    <link rel="preload" href="/assets/css/home-v2-navbar-parity.css?v=4" as="style" />',
-  '    <link rel="stylesheet" href="/assets/css/home-v2-navbar-parity.css?v=4" />',
+  '    <link rel="preload" href="/assets/css/home-v2-navbar-parity.css?v=5" as="style" />',
+  '    <link rel="stylesheet" href="/assets/css/home-v2-navbar-parity.css?v=5" />',
 ].join('\n');
 const HOMEPAGE_V2_NAVBAR_PARITY_SCRIPT =
   '    <script src="/assets/js/pages/home-v2-navbar-parity.js?v=2" defer></script>';
