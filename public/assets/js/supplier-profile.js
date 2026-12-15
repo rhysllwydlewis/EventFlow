@@ -19,7 +19,7 @@
 import {
   renderVerificationBadges,
   renderTierIcon,
-} from '/assets/js/utils/verification-badges.js?v=1.0.0';
+} from '/assets/js/utils/verification-badges.js?v=1.0.1';
 
 (function () {
   let supplierId = null;

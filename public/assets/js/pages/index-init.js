@@ -22,7 +22,7 @@
     loadHomepageStabilisationStyles();
 
     const script = document.createElement('script');
-    script.src = '/assets/js/pages/home-stabilisation.js?v=18.3.1';
+    script.src = '/assets/js/pages/home-stabilisation.js?v=18.3.2';
     script.defer = true;
     document.head.appendChild(script);
   }

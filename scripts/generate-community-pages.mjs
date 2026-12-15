@@ -307,17 +307,17 @@ ${
       </button>
     </nav>
 
-    <script src="/assets/js/components/eventflow-footer.js?v=4" defer></script>
+    <script src="/assets/js/components/eventflow-footer.js?v=5" defer></script>
 `
 }${
     page.adminGuard
       ? `    <script src="/assets/js/admin-shared.js?v=18.7.0"></script>
     <script src="/assets/js/components.js?v=18.7.0" defer></script>
-    <script src="/assets/js/admin-navbar.js?v=18.7.0" defer></script>
+    <script src="/assets/js/admin-navbar.js?v=18.7.1" defer></script>
 `
       : `    <script src="/assets/js/utils/auth-state.js?v=1.0.4" defer></script>
     <script src="/assets/js/burger-menu.js?v=1.1.0" defer></script>
-    <script src="/assets/js/navbar.js?v=1.3.0" defer></script>
+    <script src="/assets/js/navbar.js?v=1.3.1" defer></script>
     <script src="/assets/js/notifications.js?v=2.0.4" defer></script>
 `
   }    <script src="/assets/js/cookie-consent.js?v=3.0.2" defer></script>

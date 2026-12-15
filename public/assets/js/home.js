@@ -19,7 +19,7 @@
     }
 
     const script = document.createElement('script');
-    script.src = '/assets/js/components/home-mobile-signup.js?v=1.3.0';
+    script.src = '/assets/js/components/home-mobile-signup.js?v=1.3.1';
     script.async = true;
     script.dataset.efHomeMobileSignup = 'true';
     document.head.appendChild(script);

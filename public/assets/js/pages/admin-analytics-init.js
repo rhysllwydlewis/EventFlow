@@ -8,7 +8,7 @@
 (function () {
   const AUTO_REFRESH_INTERVAL_MS = 15 * 1000;
   const DECISION_STYLE = '/assets/css/admin-analytics-decision.css?v=1';
-  const DECISION_SCRIPT = '/assets/js/pages/admin-analytics-decision.js?v=1';
+  const DECISION_SCRIPT = '/assets/js/pages/admin-analytics-decision.js?v=2';
   let autoRefreshTimer = null;
   let refreshInFlight = false;
   let refreshButton = null;

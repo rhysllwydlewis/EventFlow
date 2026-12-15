@@ -42,7 +42,7 @@ describe('V3 concept routing', () => {
       ]) {
         expect(res.text).toContain(`id="${id}"`);
       }
-      expect(res.text).toContain('/assets/js/components/eventflow-footer.js?v=4');
+      expect(res.text).toContain('/assets/js/components/eventflow-footer.js?v=5');
       expect(res.text).not.toContain('This concept shows a captured selection');
       expect(res.text).not.toContain('Self-drive supercar hire');
       expect(res.text).not.toContain('/assets/css/home-v2.css');
