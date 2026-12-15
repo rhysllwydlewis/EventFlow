@@ -140,7 +140,7 @@ class PexelsService {
     }
 
     this.metrics.cacheHits++;
-    logger.info(`💾 Cache hit for: ${cacheKey}`);
+    logger.info(`💾 Cache hit for: ${logSafe(cacheKey)}`);
     return cached.data;
   }
 
@@ -166,7 +166,7 @@ class PexelsService {
       expiresAt: now + this.cacheTTL,
       createdAt: now,
     });
-    logger.info(`💾 Cached response for: ${cacheKey} (TTL: ${this.cacheTTL / 1000}s)`);
+    logger.info(`💾 Cached response for: ${logSafe(cacheKey)} (TTL: ${this.cacheTTL / 1000}s)`);
   }
 
   /**
@@ -506,7 +506,7 @@ class PexelsService {
       });
 
       req.on('error', error => {
-        logger.error('❌ Pexels API request error:', error.message);
+        logger.error('❌ Pexels API request error:', logSafe(error.message));
         logger.error('💡 Hint: Check network connectivity and DNS resolution');
 
         this.recordFailure();
@@ -1176,7 +1176,7 @@ class PexelsService {
         },
       };
     } catch (error) {
-      logger.error('❌ Pexels API connection failed:', error.message);
+      logger.error('❌ Pexels API connection failed:', logSafe(error.message));
 
       // Parse error to provide helpful feedback
       let message = 'Pexels API connection failed';
@@ -1246,7 +1246,9 @@ class PexelsService {
           fromCache: false,
         };
       } catch (error) {
-        logger.warn(`⚠️  Pexels API failed: ${error.message}, falling back to hardcoded URLs`);
+        logger.warn(
+          `⚠️  Pexels API failed: ${logSafe(error.message)}, falling back to hardcoded URLs`
+        );
       }
     } else {
       logger.info('ℹ️  Pexels API not configured, using fallback URLs');
@@ -1281,7 +1283,9 @@ class PexelsService {
           fromCache: false,
         };
       } catch (error) {
-        logger.warn(`⚠️  Pexels API failed: ${error.message}, falling back to hardcoded URLs`);
+        logger.warn(
+          `⚠️  Pexels API failed: ${logSafe(error.message)}, falling back to hardcoded URLs`
+        );
       }
     } else {
       logger.info('ℹ️  Pexels API not configured, using fallback URLs');
@@ -1318,7 +1322,7 @@ class PexelsService {
         };
       } catch (error) {
         logger.warn(
-          `⚠️  Failed to fetch collection ${collectionId}: ${error.message}, using fallback`
+          `⚠️  Failed to fetch collection ${logSafe(collectionId)}: ${logSafe(error.message)}, using fallback`
         );
       }
     }

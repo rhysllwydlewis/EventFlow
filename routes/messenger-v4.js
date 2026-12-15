@@ -1609,7 +1609,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
     // Conversations with messageCount 0 were created but abandoned —
     // they should not appear in the admin moderation view.
     const query = { messageCount: { $gt: 0 } };
-    if (search && search.trim()) {
+    if (search?.trim()) {
       const escapedSearch = search
         .substring(0, 200)
         .trim()
@@ -1647,7 +1647,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
       collection.countDocuments(query),
     ]);
 
-    res.json({
+    return res.json({
       success: true,
       conversations: conversations.map(conversation => ({
         ...conversation,
@@ -1657,7 +1657,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
     });
   } catch (error) {
     logger.error('Admin: error listing conversations:', error);
-    res.status(500).json({ error: 'Failed to list conversations' });
+    return res.status(500).json({ error: 'Failed to list conversations' });
   }
 });
 
@@ -1678,14 +1678,14 @@ router.get('/admin/conversations/:id', applyAuthRequired, writeLimiter, async (r
 
     const conversation = await (await getMessengerService()).getConversationAsAdmin(id);
 
-    res.json({ success: true, conversation });
+    return res.json({ success: true, conversation });
   } catch (error) {
     logger.error('Admin: error fetching conversation:', error);
     const msg = error.message || '';
     if (msg.includes('not found')) {
       return res.status(404).json({ error: msg });
     }
-    res.status(500).json({ error: 'Failed to fetch conversation' });
+    return res.status(500).json({ error: 'Failed to fetch conversation' });
   }
 });
 
@@ -1723,14 +1723,14 @@ router.get(
 
       const result = await (await getMessengerService()).getMessagesAsAdmin(id, options);
 
-      res.json({ success: true, ...result });
+      return res.json({ success: true, ...result });
     } catch (error) {
       logger.error('Admin: error fetching messages:', error);
       const msg = error.message || '';
       if (msg.includes('not found')) {
         return res.status(404).json({ error: msg });
       }
-      res.status(500).json({ error: 'Failed to fetch messages' });
+      return res.status(500).json({ error: 'Failed to fetch messages' });
     }
   }
 );
@@ -1745,7 +1745,7 @@ router.get('/admin/metrics', applyAuthRequired, writeLimiter, (req, res, next) =
       return res.status(403).json({ error: 'Forbidden: admin access required' });
     }
 
-    res.json({
+    return res.json({
       success: true,
       metrics: messengerMetrics.getAll(),
       collectedAt: new Date().toISOString(),
@@ -1753,7 +1753,7 @@ router.get('/admin/metrics', applyAuthRequired, writeLimiter, (req, res, next) =
     });
   } catch (error) {
     logger.error('Admin: error fetching metrics:', error);
-    next(error);
+    return next(error);
   }
 });
 

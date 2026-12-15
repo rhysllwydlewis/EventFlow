@@ -20,6 +20,7 @@ const {
   TOKEN_TYPES,
 } = require('../utils/token');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 
 /**
  * Middleware to extract and validate verification token
@@ -190,7 +191,7 @@ function debugTokenMiddleware(req, res, next) {
   const token = extractToken(req);
   if (token) {
     logger.info('🔍 Token Debug Middleware');
-    logger.info('   Token:', `${token.substring(0, 30)}...`);
+    logger.info('   Token:', `${logSafe(token.substring(0, 30))}...`);
     logger.info('   Is JWT:', isJWTToken(token));
     logger.info('   Debug:', JSON.stringify(debugToken(token), null, 2));
   }

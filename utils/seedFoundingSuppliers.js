@@ -9,6 +9,7 @@
 
 const dbUnified = require('../db-unified');
 const logger = require('./logger');
+const { logSafe } = require('./logSafe');
 const { uid } = require('../store');
 const { priceFields } = require('./packagePrice');
 const { PLACEHOLDER_PACKAGE_IMAGE } = require('./packageImageUtils');
@@ -446,7 +447,10 @@ async function fetchPexelsPhoto(category) {
       return randomPhoto.src.medium; // Use medium size for profile photos
     }
   } catch (error) {
-    logger.warn(`⚠️  Could not fetch Pexels photo for ${category}:`, error.message);
+    logger.warn(
+      `⚠️  Could not fetch Pexels photo for ${logSafe(category)}:`,
+      logSafe(error.message)
+    );
   }
 
   return null;
@@ -483,7 +487,10 @@ async function fetchPexelsPhotos(category, count = 3) {
       return results.photos.slice(0, count).map(photo => photo.src.large);
     }
   } catch (error) {
-    logger.warn(`⚠️  Could not fetch Pexels photos for ${category}:`, error.message);
+    logger.warn(
+      `⚠️  Could not fetch Pexels photos for ${logSafe(category)}:`,
+      logSafe(error.message)
+    );
   }
 
   return [];

@@ -8,6 +8,7 @@
 
 const express = require('express');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const router = express.Router();
 const { getPexelsService } = require('../utils/pexels-service');
 const { authRequired, roleRequired } = require('../middleware/auth');
@@ -66,7 +67,7 @@ router.get('/search', authRequired, roleRequired(['admin', 'supplier']), async (
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels search error:', error);
+    logger.error('Pexels search error:', logSafe(error && (error.stack || error.message), 2000));
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to search photos',
@@ -103,7 +104,7 @@ router.get('/curated', authRequired, roleRequired(['admin', 'supplier']), async 
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels curated error:', error);
+    logger.error('Pexels curated error:', logSafe(error && (error.stack || error.message), 2000));
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch curated photos',
@@ -146,7 +147,7 @@ router.get('/photo/:id', authRequired, roleRequired('admin'), async (req, res) =
       photo,
     });
   } catch (error) {
-    logger.error('Pexels photo error:', error);
+    logger.error('Pexels photo error:', logSafe(error && (error.stack || error.message), 2000));
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch photo',
@@ -318,7 +319,10 @@ router.get('/videos/search', authRequired, roleRequired('admin'), async (req, re
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels video search error:', error);
+    logger.error(
+      'Pexels video search error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to search videos',
@@ -356,7 +360,10 @@ router.get('/videos/popular', authRequired, roleRequired('admin'), async (req, r
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels popular videos error:', error);
+    logger.error(
+      'Pexels popular videos error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch popular videos',
@@ -400,7 +407,7 @@ router.get('/videos/:id', authRequired, roleRequired('admin'), async (req, res) 
       video,
     });
   } catch (error) {
-    logger.error('Pexels video error:', error);
+    logger.error('Pexels video error:', logSafe(error && (error.stack || error.message), 2000));
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch video',
@@ -438,7 +445,10 @@ router.get('/collections/featured', authRequired, roleRequired('admin'), async (
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels featured collections error:', error);
+    logger.error(
+      'Pexels featured collections error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch featured collections',
@@ -476,7 +486,10 @@ router.get('/collections', authRequired, roleRequired('admin'), async (req, res)
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels user collections error:', error);
+    logger.error(
+      'Pexels user collections error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch user collections',
@@ -515,7 +528,10 @@ router.get('/collections/:id', authRequired, roleRequired('admin'), async (req, 
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels collection media error:', error);
+    logger.error(
+      'Pexels collection media error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch collection media',
@@ -554,7 +570,10 @@ router.get('/collection/:id/media', authRequired, roleRequired('admin'), async (
       ...results,
     });
   } catch (error) {
-    logger.error('Pexels collection media error:', error);
+    logger.error(
+      'Pexels collection media error:',
+      logSafe(error && (error.stack || error.message), 2000)
+    );
     const statusCode = error.statusCode || 500;
     res.status(statusCode).json({
       error: 'Failed to fetch collection media',

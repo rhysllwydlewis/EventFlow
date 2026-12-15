@@ -4,6 +4,7 @@ const express = require('express');
 
 const dbUnified = require('../db-unified');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const { authRequired, roleRequired } = require('../middleware/auth');
 const { csrfProtection } = require('../middleware/csrf');
 const { auditLog } = require('../middleware/audit');
@@ -321,7 +322,10 @@ router.get('/public/pexels-collage', async (req, res) => {
         await Promise.all(requests);
       } catch (error) {
         usingFallback = true;
-        logger.warn(`Pexels collage request failed for ${category}:`, error.message);
+        logger.warn(
+          `Pexels collage request failed for ${logSafe(category)}:`,
+          logSafe(error.message)
+        );
       }
     } else {
       usingFallback = true;
@@ -401,7 +405,10 @@ router.get('/public/pexels-video', async (req, res) => {
           .filter(Boolean);
       } catch (error) {
         usingFallback = true;
-        logger.warn(`Pexels hero video request failed for ${query}:`, error.message);
+        logger.warn(
+          `Pexels hero video request failed for ${logSafe(query)}:`,
+          logSafe(error.message)
+        );
       }
     } else {
       usingFallback = true;

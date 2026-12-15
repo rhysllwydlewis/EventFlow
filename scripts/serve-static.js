@@ -133,8 +133,10 @@ const protectedStaticPaths = [
 ];
 
 app.use((req, res, next) => {
-  const path = req.path.replace(/\.html$/, '');
-  const isProtected = protectedStaticPaths.some(p => path === p || path.startsWith(`${p}/`));
+  const requestPath = req.path.replace(/\.html$/, '');
+  const isProtected = protectedStaticPaths.some(
+    p => requestPath === p || requestPath.startsWith(`${p}/`)
+  );
   if (!isProtected) {
     return next();
   }

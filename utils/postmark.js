@@ -211,7 +211,7 @@ const CONTROL_CHARS = /[\u0000-\u001f\u007f\u2028\u2029]+/gu;
  */
 function singleLine(value) {
   return String(value === null || value === undefined ? '' : value)
-    .replace(/\n|\r/g, ' ')
+    .replace(/\n|\r/g, '')
     .replace(CONTROL_CHARS, ' ');
 }
 

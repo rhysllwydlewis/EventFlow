@@ -449,7 +449,7 @@ function listTemplateDetails() {
 function stripHtml(value) {
   // Repeat until nothing changes, so a tag rebuilt out of the pieces left behind is removed too.
   let text = String(value || '');
-  let previous;
+  let previous = null;
   do {
     previous = text;
     text = text

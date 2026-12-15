@@ -265,7 +265,7 @@ if (!MessengerV4Service.__deleteArchiveLifecyclePatched) {
     }
 
     if (filters.search) {
-      const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedSearch = String(filters.search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const searchRegex = new RegExp(escapedSearch, 'i');
       query.$or = [
         { 'participants.displayName': searchRegex },

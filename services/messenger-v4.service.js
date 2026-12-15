@@ -570,7 +570,7 @@ class MessengerV4Service {
     // Search filter (in participant names or last message)
     if (filters.search) {
       // Escape regex metacharacters to prevent ReDoS
-      const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedSearch = String(filters.search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const searchRegex = new RegExp(escapedSearch, 'i');
       query.$or = [
         { 'participants.displayName': searchRegex },
@@ -1587,7 +1587,9 @@ class MessengerV4Service {
     // (the route defaults to the full allowed-roles list when the caller
     // didn't request a specific one, rather than leaving this unfiltered).
     if (filters.role) {
-      searchQuery.role = Array.isArray(filters.role) ? { $in: filters.role } : filters.role;
+      searchQuery.role = Array.isArray(filters.role)
+        ? { $in: filters.role.map(String) }
+        : String(filters.role);
     }
 
     if (filters.mode === 'supplier_search') {
