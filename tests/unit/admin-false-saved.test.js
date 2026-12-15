@@ -373,11 +373,11 @@ describe('F7 Community admin', () => {
 
   it('the generator bumps the scripts it changed and the generated admin page carries them', () => {
     const generator = source('scripts/generate-community-pages.mjs');
-    expect(generator).toMatch(/'\/assets\/js\/community\/core\.js': '18\.6\.1'/);
+    expect(generator).toMatch(/'\/assets\/js\/community\/core\.js': '18\.6\.2'/);
     // admin.js was bumped again for the paged Audit and Appeals tabs (18.6.2)
     expect(generator).toMatch(/'\/assets\/js\/community\/admin\.js': '18\.6\.2'/);
     const page = source('public/admin-community.html');
-    expect(page).toMatch(/community\/core\.js\?v=18\.6\.1/);
+    expect(page).toMatch(/community\/core\.js\?v=18\.6\.2/);
     expect(page).toMatch(/community\/admin\.js\?v=18\.6\.2/);
   });
 });

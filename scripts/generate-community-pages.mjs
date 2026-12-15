@@ -79,12 +79,13 @@ const ASSET_VERSIONS = {
   // 18.6.1: core.js's toast fell back to a global showToast that does not exist on admin pages, so
   // moderators saw no feedback; admin.js now also lists in-review/escalated reports and quarantined
   // replies. Without a bump a returning moderator keeps the old copies.
-  '/assets/js/community/core.js': '18.6.1',
+  '/assets/js/community/core.js': '18.6.2',
+  '/assets/js/community/discussions.js': '18.3.1',
   '/assets/js/community/admin.js': '18.6.2',
-  '/assets/js/community/home.js': '18.6.0',
-  '/assets/js/community/thread.js': '18.6.0',
+  '/assets/js/community/home.js': '18.6.1',
+  '/assets/js/community/thread.js': '18.6.1',
   '/assets/js/community/member.js': '18.6.0',
-  '/assets/js/community/composer.js': '18.5.2',
+  '/assets/js/community/composer.js': '18.5.3',
 };
 
 /**
