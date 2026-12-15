@@ -26,7 +26,7 @@ describe('public build marker and launch-state guardrails', () => {
   test('public/build-meta.json exists and matches package version', () => {
     const meta = JSON.parse(readPublic('build-meta.json'));
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-    expect(meta.app).toBe('EventFlow');
+    expect(meta.app).toBe('Event-Flow.co.uk');
     expect(meta.version).toBe(pkg.version);
     expect(meta.marker).toBe('pr-1230-production-render-path-fix');
     expect(meta.createdFor).toBe('production-render-path-fix-pr-1230');

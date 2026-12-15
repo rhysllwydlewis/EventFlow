@@ -2,11 +2,11 @@
 (function () {
   function issueUrl(widget) {
     const slug = widget.dataset.guideSlug || window.location.pathname.split('/').pop();
-    const title = encodeURIComponent(`[Report] Guide: ${slug}`);
-    const body = encodeURIComponent(
+    const subject = encodeURIComponent(`Guide report: ${slug}`);
+    const message = encodeURIComponent(
       `I found an issue in ${window.location.href}:\n\nWhat looks outdated or incorrect?\n\nSuggested update:\n`
     );
-    return `https://github.com/rhysllwydlewis/EventFlow/issues/new?title=${title}&labels=content,guides&body=${body}`;
+    return `/contact?subject=${subject}&message=${message}`;
   }
 
   function track(eventName, params) {

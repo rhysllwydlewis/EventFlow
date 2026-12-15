@@ -653,7 +653,7 @@
       "tools",
       "planning"
     ],
-    "href": "/articles/hiring-suppliers-on-eventflow-guide",
+    "href": "/articles/hiring-suppliers-guide",
     "readingMins": 7,
     "publishedDate": "2026-03-15",
     "featured": false,
@@ -711,7 +711,7 @@
       "wedding",
       "tools"
     ],
-    "href": "/articles/wedding-website-on-eventflow-guide",
+    "href": "/articles/wedding-website-guide",
     "readingMins": 2,
     "publishedDate": "2026-06-14",
     "featured": false,
@@ -1183,7 +1183,7 @@
     "affiliate": false,
     "tool": {
       "label": "Build wedding website",
-      "href": "/articles/wedding-website-on-eventflow-guide"
+      "href": "/articles/wedding-website-guide"
     },
     "author": "Event-Flow.co.uk Team",
     "summary": "Wedding favour and gift ideas for every budget, from under £1 to splurge-worthy.",

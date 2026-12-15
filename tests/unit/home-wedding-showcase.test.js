@@ -86,10 +86,10 @@ describe('homepage wedding showcase section', () => {
       expect(href).toMatch(/^\//);
       expect(href).not.toMatch(/^\/suppliers\?/);
     });
-    expect(hrefs).toContain('/articles/wedding-website-on-eventflow-guide');
+    expect(hrefs).toContain('/articles/wedding-website-guide');
     expect(hrefs).toContain('/auth?tab=create&role=customer');
     expect(
-      fs.existsSync(path.join(PUBLIC_DIR, 'articles/wedding-website-on-eventflow-guide.html'))
+      fs.existsSync(path.join(PUBLIC_DIR, 'articles/wedding-website-guide.html'))
     ).toBe(true);
   });
 

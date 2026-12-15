@@ -1061,6 +1061,20 @@ adminPages.forEach(page => {
   // existing E2E tests that navigate to /<page>.html are not broken.
 });
 
+// Renamed guides: the old addresses redirect permanently (mirrors server.js).
+const RENAMED_ARTICLE_SLUGS = {
+  'wedding-website-on-eventflow-guide': 'wedding-website-guide',
+  'hiring-suppliers-on-eventflow-guide': 'hiring-suppliers-guide',
+};
+app.get(/^\/articles\/([a-z0-9-]+?)(?:\.html)?\/?$/i, (req, res, next) => {
+  const target = RENAMED_ARTICLE_SLUGS[req.params[0].toLowerCase()];
+  if (!target) {
+    return next();
+  }
+  const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  return res.redirect(301, `/articles/${target}${qs}`);
+});
+
 // Article pages — serve clean URLs and redirect .html to canonical
 app.get('/articles/:slug', (req, res, next) => {
   const slug = req.params.slug;

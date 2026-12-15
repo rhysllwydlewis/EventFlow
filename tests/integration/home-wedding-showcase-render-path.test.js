@@ -11,7 +11,7 @@ describe('homepage wedding showcase render path', () => {
     expect(res.text).toContain('id="wedding-website-rsvp"');
     expect(res.text).toContain('Your wedding website, RSVPs and seating plan, all in one place');
     expect(res.text).toContain('Create your free wedding website');
-    expect(res.text).toContain('/articles/wedding-website-on-eventflow-guide');
+    expect(res.text).toContain('/articles/wedding-website-guide');
     expect(res.text).toContain('home-wedding-showcase.css');
     expect(res.text).toContain('/assets/js/pages/home-wedding-showcase.js');
     expect(res.text).toContain('"@type": "FAQPage"');
