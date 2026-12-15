@@ -22,10 +22,11 @@ jobs:
         env:
           HUSKY: '0'
       - run: npx playwright install --with-deps chromium
-      - name: Regenerate the marketplace mobile baseline in the CI image
+      - name: Regenerate the marketplace mobile baseline (CI image)
         env:
           CI: 'true'
-        run: npx playwright test --config=playwright-visual.config.js --update-snapshots --project=mobile-chromium -g "baseline: marketplace visual snapshot"
+        run: |
+          npx playwright test --config=playwright-visual.config.js --update-snapshots --project=mobile-chromium -g "baseline: marketplace visual snapshot"
       - name: Print the regenerated image
         run: |
           f=tests/visual/__screenshots__/visual-regression.spec.mjs/marketplace-mobile-chromium.png
