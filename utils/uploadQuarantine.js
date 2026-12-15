@@ -125,7 +125,7 @@ async function discardQuarantined(files, options = {}) {
       }
       try {
         await fsImpl.unlink(source);
-      } catch (error) {
+      } catch {
         // Already moved or already gone: nothing to clean up.
       }
     })
