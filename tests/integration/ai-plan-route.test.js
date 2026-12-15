@@ -75,7 +75,7 @@ describe('Retired AI Plan Route', () => {
   test('replaces the retired planner controls with a JadeAssist handoff', () => {
     const planHtml = fs.readFileSync(path.join(__dirname, '../../public/plan.html'), 'utf8');
 
-    expect(planHtml).toContain('JadeAssist is now the supported EventFlow assistant.');
+    expect(planHtml).toContain('JadeAssist is now the supported Event-Flow.co.uk assistant.');
     expect(planHtml).not.toContain('id="ai-plan-run"');
     expect(planHtml).not.toContain('id="ai-plan-input"');
     expect(planHtml).not.toContain('Generate suggestions');

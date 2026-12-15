@@ -67,7 +67,7 @@ const TINY_PNG_BASE64 =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
 
 describe('supplier banner upload', () => {
-  test('stores a real EventFlow URL, stamps updatedAt, and busts the catalogue cache', async () => {
+  test('stores a real Event-Flow.co.uk URL, stamps updatedAt, and busts the catalogue cache', async () => {
     const existingSupplier = {
       id: 'sup_1',
       ownerUserId: 'user_1',

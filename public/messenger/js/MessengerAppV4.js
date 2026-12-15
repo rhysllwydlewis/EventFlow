@@ -209,7 +209,7 @@ class MessengerAppV4 {
 
     // Notification bridge
     if (window.NotificationBridgeV4) {
-      this.notificationBridge = new NotificationBridgeV4({ titlePrefix: 'EventFlow' });
+      this.notificationBridge = new NotificationBridgeV4({ titlePrefix: 'Event-Flow.co.uk' });
     }
 
     // Wire up global event bus

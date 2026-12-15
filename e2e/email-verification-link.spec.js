@@ -61,7 +61,7 @@ test.describe('Verification email link @backend', () => {
         { message: 'the verification email was produced' }
       )
       .toBeGreaterThan(0);
-    expect(mail).toMatch(/^Subject: Confirm your EventFlow account/im);
+    expect(mail).toMatch(/^Subject: Confirm your Event-Flow\.co\.uk account/im);
 
     const link = mail.match(/https?:\/\/[^\s"'<>]*verify[^\s"'<>]*token=[^\s"'<>]+/i);
     expect(link, 'the email has a verification link').toBeTruthy();

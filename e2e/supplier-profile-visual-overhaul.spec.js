@@ -328,8 +328,8 @@ test.describe('Supplier profile visual overhaul', () => {
       list.innerHTML = `
         <div class="reviews-empty">
           <div class="empty-icon">⭐</div>
-          <h3 class="empty-title">No EventFlow reviews yet</h3>
-          <p class="empty-message">Be the first to share your experience with this supplier on EventFlow.</p>
+          <h3 class="empty-title">No Event-Flow.co.uk reviews yet</h3>
+          <p class="empty-message">Be the first to share your experience with this supplier on Event-Flow.co.uk.</p>
           <a class="reviews-empty__signin-cta" href="/auth">Sign in to write a review</a>
         </div>`;
     });

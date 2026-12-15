@@ -69,7 +69,7 @@ router.post('/send-code', csrfProtection, writeLimiter, authRequired, async (req
     if (twilioClient && process.env.TWILIO_PHONE_NUMBER) {
       try {
         await twilioClient.messages.create({
-          body: `Your EventFlow verification code is: ${code}`,
+          body: `Your Event-Flow.co.uk verification code is: ${code}`,
           from: process.env.TWILIO_PHONE_NUMBER,
           to: phoneNumber,
         });

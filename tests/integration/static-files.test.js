@@ -32,7 +32,7 @@ describe('Static File Serving', () => {
       expect(content).toContain('<!DOCTYPE html>');
       expect(content).toContain('<html');
       expect(content).toContain('Verify your account');
-      expect(content).toContain('EventFlow');
+      expect(content).toContain('Event-Flow.co.uk');
     });
   });
 

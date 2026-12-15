@@ -210,7 +210,7 @@ if (!MessengerV4Service.__deleteArchiveLifecyclePatched) {
       'participants.userId': userId,
     };
 
-    query.status = filters.status || 'active';
+    query.status = filters.status ? String(filters.status) : 'active';
 
     const participantFilters = [];
     const baseParticipantFilter = {
@@ -265,7 +265,7 @@ if (!MessengerV4Service.__deleteArchiveLifecyclePatched) {
     }
 
     if (filters.search) {
-      const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedSearch = String(filters.search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const searchRegex = new RegExp(escapedSearch, 'i');
       query.$or = [
         { 'participants.displayName': searchRegex },

@@ -222,7 +222,7 @@ describe('structured data — dynamic generators already use JSON.stringify and 
   } = require('../../services/publicListingSeo.service');
 
   const supplierTemplate = `<!doctype html><html><head>
-    <title>Supplier Profile — EventFlow</title>
+    <title>Supplier Profile — Event-Flow.co.uk</title>
     <meta name="description" content="Generic supplier profile">
   </head><body><main><h1 id="supplier-name">Loading supplier</h1></main></body></html>`;
 

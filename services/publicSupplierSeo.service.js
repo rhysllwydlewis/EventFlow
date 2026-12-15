@@ -230,7 +230,7 @@ function numericValue(...values) {
 function defaultSupplierDescription(name, category, location) {
   const categoryPart = category ? `, a ${category} supplier` : '';
   const locationPart = location ? ` based in ${location}` : '';
-  return `${name}${categoryPart}${locationPart} on EventFlow — compare packages, pricing and reviews from UK event suppliers.`;
+  return `${name}${categoryPart}${locationPart} on Event-Flow.co.uk — compare packages, pricing and reviews from UK event suppliers.`;
 }
 
 function supplierCategory(supplier) {
@@ -341,7 +341,7 @@ function buildSupplierSeoModel(supplier, options = {}) {
   const name = supplierDisplayName(supplier) || 'Event supplier';
   const category = supplierCategory(supplier);
   const location = supplierLocation(supplier);
-  const title = truncate([name, category, 'EventFlow'].filter(Boolean).join(' | '), 70);
+  const title = truncate([name, category, 'Event-Flow.co.uk'].filter(Boolean).join(' | '), 70);
   const description = supplierDescription(supplier, name, category, location);
   const image = supplierImage(supplier, baseUrl);
   const structuredData = buildSupplierStructuredData(supplier, {
@@ -364,7 +364,8 @@ function buildSupplierSeoModel(supplier, options = {}) {
 }
 
 function removeExistingSupplierSeoTags(html) {
-  return String(html || '')
+  let current = String(html || '');
+  current = current
     .replace(
       new RegExp(
         `\\s*<!-- ${SEO_BLOCK_MARKER}:start -->[\\s\\S]*?<!-- ${SEO_BLOCK_MARKER}:end -->`,
@@ -384,12 +385,26 @@ function removeExistingSupplierSeoTags(html) {
     .replace(
       /<meta\b[^>]*(?:name=["']twitter:(?:card|url|title|description|image)["'])[^>]*>\s*/gi,
       ''
-    )
-    .replace(
+    );
+
+  // Repeat each script removal until nothing changes, so a tag rebuilt out of the pieces left
+  // behind is removed too.
+  let previous = null;
+  do {
+    previous = current;
+    current = current.replace(
       /<script\b[^>]*src=["']\/assets\/js\/supplier-route-context\.js["'][^>]*><\/script>\s*/gi,
       ''
-    )
-    .replace(/<script\b[^>]*id=["']supplier-structured-data["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    );
+  } while (current !== previous);
+  do {
+    previous = current;
+    current = current.replace(
+      /<script\b[^>]*id=["']supplier-structured-data["'][^>]*>[\s\S]*?<\/script>\s*/gi,
+      ''
+    );
+  } while (current !== previous);
+  return current;
 }
 
 // supplier-profile.js always does `container.innerHTML = ''` before rebuilding

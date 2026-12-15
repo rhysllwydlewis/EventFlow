@@ -133,8 +133,11 @@ describe('guides SEO and UX assets', () => {
     expect(html).toContain('"@type": "Article"');
     expect(html).toContain('"@type": "BreadcrumbList"');
     expect(html).toContain('data-guide-feedback');
-    expect(html).toContain('Guide%3A%20event-travel-costs-guide');
-    expect(html).toContain('labels=content,guides');
+    expect(html).toContain('class="guide-feedback__link" href="/contact" data-report-outdated');
+    expect(html).not.toContain('github.com/rhysllwydlewis');
+    const feedbackScript = readPublic('assets/js/guide-feedback.js');
+    expect(feedbackScript).toContain('Guide report: ${slug}');
+    expect(feedbackScript).toContain('/contact?subject=');
     expect(html).toContain('data-share-channel="copy"');
     expect(html).toContain(`data-share-url="https://event-flow.co.uk${guide.href}"`);
 

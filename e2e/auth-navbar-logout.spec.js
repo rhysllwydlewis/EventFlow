@@ -28,7 +28,7 @@ test.describe('Authentication Navbar and Logout Flow @backend', () => {
 });
 
 test.describe('Logout storage contract (simulated) @backend', () => {
-  test('logout clears EventFlow local and session storage', async ({ page }) => {
+  test('logout clears Event-Flow.co.uk local and session storage', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await page.evaluate(() => {

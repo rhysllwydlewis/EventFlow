@@ -241,7 +241,7 @@
       {
         id: 'welcome',
         title: 'Welcome to your dashboard',
-        text: 'This is where you look after your EventFlow listing: your profile, packages, messages and reviews. A few short steps will get you ready for customers. You can skip them and come back from the Setup guide link.',
+        text: 'This is where you look after your Event-Flow.co.uk listing: your profile, packages, messages and reviews. A few short steps will get you ready for customers. You can skip them and come back from the Setup guide link.',
         note: '',
         cta: null,
       },

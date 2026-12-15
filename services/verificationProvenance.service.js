@@ -148,7 +148,7 @@ function inferVerifiedBy(user, method) {
     return { type: 'owner', reason: 'Owner/system account does not require email verification' };
   }
   if (method === 'eventflow_email') {
-    return { type: 'user', reason: 'User completed EventFlow email verification' };
+    return { type: 'user', reason: 'User completed Event-Flow.co.uk email verification' };
   }
   return null;
 }

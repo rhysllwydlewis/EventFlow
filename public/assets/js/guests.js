@@ -1164,10 +1164,7 @@
         toast('There are no guests to export yet', 'warn');
         return;
       }
-      download(
-        `eventflow-guests-${new Date().toISOString().slice(0, 10)}.csv`,
-        buildCsv(state.guests)
-      );
+      download(`ef-guests-${new Date().toISOString().slice(0, 10)}.csv`, buildCsv(state.guests));
       toast('Guest list exported');
     }
 
@@ -1197,7 +1194,7 @@
         .querySelector('[data-template]')
         .addEventListener('click', () =>
           download(
-            'eventflow-guest-template.csv',
+            'ef-guest-template.csv',
             [
               CSV_HEADERS,
               [

@@ -44,9 +44,10 @@ const contentConfig = {
   // will trigger a startup warning.
   // ─────────────────────────────────────────────────────────────────────────────
   company: {
-    name: 'EventFlow Limited',
-    nameLegal: 'EventFlow Limited',
-    legalName: 'EventFlow Limited',
+    // Not a registered company: the site is operated by VEXI, a sole trader.
+    name: 'Event-Flow.co.uk',
+    nameLegal: 'VEXI (sole trader)',
+    legalName: 'VEXI (sole trader)',
 
     // Company registration details
     // Set via environment variables in production
@@ -60,7 +61,7 @@ const contentConfig = {
     vatNumber: '[Not currently VAT registered]', // Update if/when VAT registered
 
     placeOfRegistration: 'England and Wales',
-    tradingName: 'EventFlow',
+    tradingName: 'Event-Flow.co.uk',
   },
 
   // Contact Information

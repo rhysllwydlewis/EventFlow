@@ -89,7 +89,7 @@ export const BOTTOM_NAV_MARKUP = `<nav aria-label="Mobile bottom navigation" cla
 
 export const FOOTER_MARKUP = `<footer class="footer" role="contentinfo">
 <div class="container ef-footer-content">
-<div><strong>EventFlow</strong><br/><span class="small">Event planning made simple.</span></div>
+<div><strong>Event-Flow.co.uk</strong><br/><span class="small">Event planning made simple.</span></div>
 <div class="small">
 <a href="/guides">Guides</a> ·
 <a href="/marketplace">Marketplace</a> ·
@@ -130,7 +130,7 @@ export const NOTIFICATION_DROPDOWN_MARKUP = `<!-- Notification dropdown: pre-ren
 export const HEADER_SCRIPTS = [
   '/assets/js/utils/auth-state.js?v=1.0.4',
   '/assets/js/burger-menu.js?v=1.1.0',
-  '/assets/js/navbar.js?v=1.3.1',
+  '/assets/js/navbar.js?v=1.3.2',
   '/assets/js/notifications.js?v=2.0.4',
 ];
 

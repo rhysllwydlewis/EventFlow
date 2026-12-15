@@ -65,19 +65,19 @@ describe('SEOHelper.setTitle — deduplication', () => {
   test('appends brand suffix to a plain unbranded title', () => {
     const h = makeHelper();
     h.setTitle('Plan your event the simple way');
-    expect(document.title).toBe('Plan your event the simple way — EventFlow');
+    expect(document.title).toBe('Plan your event the simple way — Event-Flow.co.uk');
   });
 
-  test('does NOT duplicate brand when title already ends with "— EventFlow"', () => {
+  test('does NOT duplicate brand when title already ends with "— Event-Flow.co.uk"', () => {
     const h = makeHelper();
-    h.setTitle('EventFlow — Plan your event the simple way');
-    expect(document.title).toBe('EventFlow — Plan your event the simple way');
+    h.setTitle('Event-Flow.co.uk — Plan your event the simple way');
+    expect(document.title).toBe('Event-Flow.co.uk — Plan your event the simple way');
   });
 
-  test('does NOT duplicate brand when title ends with "| EventFlow"', () => {
+  test('does NOT duplicate brand when title ends with "| Event-Flow.co.uk"', () => {
     const h = makeHelper();
-    h.setTitle('Find UK Suppliers | EventFlow');
-    expect(document.title).toBe('Find UK Suppliers | EventFlow');
+    h.setTitle('Find UK Suppliers | Event-Flow.co.uk');
+    expect(document.title).toBe('Find UK Suppliers | Event-Flow.co.uk');
   });
 
   test('does NOT duplicate brand (case-insensitive check)', () => {
@@ -86,10 +86,10 @@ describe('SEOHelper.setTitle — deduplication', () => {
     expect(document.title).toBe('Something — eventflow');
   });
 
-  test('does NOT duplicate brand when title starts with "EventFlow —"', () => {
+  test('does NOT duplicate brand when title starts with "Event-Flow.co.uk —"', () => {
     const h = makeHelper();
-    h.setTitle('EventFlow — Plan your event');
-    expect(document.title).toBe('EventFlow — Plan your event');
+    h.setTitle('Event-Flow.co.uk — Plan your event');
+    expect(document.title).toBe('Event-Flow.co.uk — Plan your event');
   });
 
   test('skips suffix entirely when includeSiteName=false', () => {
@@ -107,6 +107,6 @@ describe('SEOHelper.setTitle — deduplication', () => {
   test('setAll appends brand for plain title when includeSiteName is omitted', () => {
     const h = makeHelper();
     h.setAll({ title: 'My Page' });
-    expect(document.title).toBe('My Page — EventFlow');
+    expect(document.title).toBe('My Page — Event-Flow.co.uk');
   });
 });

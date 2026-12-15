@@ -242,9 +242,9 @@ function buildRagHtml(report, baseUrl) {
     <tr>
       <td style="background:linear-gradient(135deg,#0B8073 0%,#0d9488 55%,#13B6A2 100%);border-radius:14px;padding:22px 24px;">
         <p style="margin:0 0 6px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:rgba(255,255,255,0.75);">&#128161; Did you know?</p>
-        <p style="margin:0 0 16px;font-size:15px;font-weight:700;color:#ffffff;line-height:1.5;">Suppliers with complete profiles and active packages receive up to <span style="text-decoration:underline;">3&times; more enquiries</span> on EventFlow.</p>
+        <p style="margin:0 0 16px;font-size:15px;font-weight:700;color:#ffffff;line-height:1.5;">Suppliers with complete profiles and active packages receive up to <span style="text-decoration:underline;">3&times; more enquiries</span> on Event-Flow.co.uk.</p>
         <p style="margin:0 0 18px;font-size:13px;color:rgba(255,255,255,0.88);line-height:1.6;">Every detail counts &mdash; from your description to your photos. Event planners compare profiles before reaching out, so make yours unmissable.</p>
-        <a href="${baseUrl}" style="display:inline-block;padding:10px 22px;background-color:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:0.2px;">Explore EventFlow &#8594;</a>
+        <a href="${baseUrl}" style="display:inline-block;padding:10px 22px;background-color:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:0.2px;">Explore Event-Flow.co.uk &#8594;</a>
       </td>
     </tr>
   </table>`;
@@ -315,12 +315,12 @@ function generateActionPromptUnsubscribeToken(userId, email) {
  */
 function getEmailSubject(report, sendCount) {
   if (sendCount === 0) {
-    return 'A quick note on your EventFlow supplier profile';
+    return 'A quick note on your Event-Flow.co.uk supplier profile';
   }
   if (report.ragStatus === 'red') {
-    return '\u26a0\ufe0f Action required on your EventFlow supplier profile';
+    return '\u26a0\ufe0f Action required on your Event-Flow.co.uk supplier profile';
   }
-  return '\ud83d\udca1 Here\u2019s how to get more from EventFlow';
+  return '\ud83d\udca1 Here\u2019s how to get more from Event-Flow.co.uk';
 }
 
 /**

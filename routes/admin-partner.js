@@ -432,7 +432,7 @@ router.get('/:id', async (req, res) => {
       };
     });
 
-    const baseUrl = process.env.BASE_URL || 'https://eventflow.app';
+    const baseUrl = process.env.BASE_URL || 'https://event-flow.co.uk';
     const refLink = `${baseUrl}/auth?ref=${partner.refCode}&role=supplier`;
 
     res.json({

@@ -81,7 +81,7 @@
       });
     } catch (err) {
       // Sentry init failure should never break the page
-      console.warn('[EventFlow] Sentry browser init failed:', err);
+      console.warn('[Event-Flow.co.uk] Sentry browser init failed:', err);
     }
   }
 

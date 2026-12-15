@@ -7,6 +7,8 @@
 
 const path = require('path');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
+const { resolveInside } = require('../utils/safePath');
 const { getSafeStripeSecretKey } = require('../utils/previewSafety');
 const { priceFields, packagePriceText } = require('../utils/packagePrice');
 const { dropLiveSessions } = require('../utils/accountRestriction');
@@ -421,9 +423,9 @@ function parseDuration(str) {
   if (!str) {
     return 0;
   }
-  const days = str.match(/(\d+)\s*d(ay)?s?/i);
-  const hours = str.match(/(\d+)\s*h(our)?s?/i);
-  const minutes = str.match(/(\d+)\s*m(in(ute)?)?s?/i);
+  const days = str.match(/(\d{1,9})\s{0,10}d(ay)?s?/i);
+  const hours = str.match(/(\d{1,9})\s{0,10}h(our)?s?/i);
+  const minutes = str.match(/(\d{1,9})\s{0,10}m(in(ute)?)?s?/i);
   return (
     (days ? Number(days[1]) * 86400000 : 0) +
     (hours ? Number(hours[1]) * 3600000 : 0) +
@@ -520,7 +522,7 @@ router.get('/export/all', authRequired, roleRequired('admin'), async (req, res) 
   });
   const json = JSON.stringify(payload, null, 2);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="eventflow-export.json"');
+  res.setHeader('Content-Disposition', 'attachment; filename="ef-export.json"');
   res.send(json);
 });
 
@@ -2817,8 +2819,11 @@ router.post(
       // Optionally resize image using sharp if available
       try {
         const sharp = require('sharp');
-        const outputPath = path.join(heroImageUploadDir, req.file.filename);
-        await sharp(req.file.path)
+        const outputPath = resolveInside(heroImageUploadDir, req.file.filename);
+        if (!outputPath) {
+          throw new Error('Upload path is outside the hero image folder');
+        }
+        await sharp(outputPath)
           .resize(1920, 1080, { fit: 'cover', position: 'center' })
           .jpeg({ quality: 85 })
           .toFile(`${outputPath}.optimized`);
@@ -3392,10 +3397,10 @@ router.get('/settings/site', authRequired, roleRequired('admin'), async (req, re
   try {
     const settings = (await dbUnified.read('settings')) || {};
     const site = settings.site || {
-      name: 'EventFlow',
+      name: 'Event-Flow.co.uk',
       tagline: 'Event planning made simple',
-      contactEmail: 'hello@eventflow.com',
-      supportEmail: 'support@eventflow.com',
+      contactEmail: 'hello@event-flow.co.uk',
+      supportEmail: 'support@event-flow.co.uk',
     };
     res.json(site);
   } catch (error) {
@@ -3419,10 +3424,10 @@ router.put(
 
       const settings = (await dbUnified.read('settings')) || {};
       settings.site = {
-        name: name || 'EventFlow',
+        name: name || 'Event-Flow.co.uk',
         tagline: tagline || 'Event planning made simple',
-        contactEmail: contactEmail || 'hello@eventflow.com',
-        supportEmail: supportEmail || 'support@eventflow.com',
+        contactEmail: contactEmail || 'hello@event-flow.co.uk',
+        supportEmail: supportEmail || 'support@event-flow.co.uk',
         updatedAt: new Date().toISOString(),
         updatedBy: req.user.email,
       };
@@ -3562,7 +3567,10 @@ router.put(
       for (const flag of featureFlags) {
         const value = req.body[flag];
         if (value !== undefined && typeof value !== 'boolean') {
-          logger.error(`[${requestId}] Invalid ${flag} value:`, value);
+          logger.error(
+            `[${requestId}] Invalid ${logSafe(flag)} value:`,
+            logSafe(JSON.stringify(value))
+          );
           return res.status(400).json({
             error: `Invalid feature flag value: ${flag} must be boolean`,
             field: flag,
@@ -4664,7 +4672,7 @@ router.post(
           await postmark.sendMail({
             to: ticket.senderEmail,
             from: process.env.POSTMARK_FROM_SUPPORT || process.env.POSTMARK_FROM,
-            subject: `Reply to your EventFlow support ticket: ${subjectText}`,
+            subject: `Reply to your Event-Flow.co.uk support ticket: ${subjectText}`,
             template: 'support-ticket-reply',
             templateData: {
               name: senderName,
@@ -4672,7 +4680,7 @@ router.post(
               replyMessageHtml: safeLineBreakHtml(message),
               ticketUrl,
               supportEmail: process.env.POSTMARK_FROM_SUPPORT || process.env.POSTMARK_FROM,
-              preheader: 'The EventFlow Support Team has replied to your ticket.',
+              preheader: 'The Event-Flow.co.uk Support Team has replied to your ticket.',
             },
             text: [
               `Hi ${senderName},`,
@@ -4685,7 +4693,7 @@ router.post(
               `To view and respond to your ticket, please visit:`,
               ticketUrl,
               '',
-              '— The EventFlow Support Team',
+              '— The Event-Flow.co.uk Support Team',
             ].join('\n'),
             messageStream: 'outbound',
           });
@@ -4890,14 +4898,14 @@ router.post(
             text: [
               `Hi ${senderName},`,
               '',
-              `Thank you for contacting EventFlow. We have a reply to your enquiry: "${subjectText}"`,
+              `Thank you for contacting Event-Flow.co.uk. We have a reply to your enquiry: "${subjectText}"`,
               '',
               message,
               '',
               'If you have any further questions, please visit our contact page:',
               `${baseUrl}/contact`,
               '',
-              '— The EventFlow Team',
+              '— The Event-Flow.co.uk Team',
             ].join('\n'),
             messageStream: 'outbound',
           });
@@ -6002,7 +6010,7 @@ router.get('/public/pexels-collage', async (req, res) => {
         });
       } catch (apiError) {
         logger.warn(
-          `⚠️  Pexels API failed for ${category} (${apiError.type || 'unknown'}): ${apiError.message}`
+          `⚠️  Pexels API failed for ${logSafe(category)} (${logSafe(apiError.type || 'unknown')}): ${logSafe(apiError.message)}`
         );
         logger.warn('💡 Falling back to curated URLs');
         // Fall through to fallback logic below
@@ -6155,7 +6163,7 @@ router.get('/public/pexels-video', async (req, res) => {
     if (pexels.isConfigured()) {
       try {
         if (isCollageDebugEnabled()) {
-          logger.info(`🎥 Searching videos with query: "${query}"`);
+          logger.info(`🎥 Searching videos with query: "${logSafe(query)}"`);
         }
 
         const results = await pexels.searchVideos(query, 5, 1);
@@ -6191,10 +6199,10 @@ router.get('/public/pexels-video', async (req, res) => {
         }
 
         // If no videos found, fall through to fallback
-        logger.warn(`⚠️  No videos found for query "${query}", using fallback`);
+        logger.warn(`⚠️  No videos found for query "${logSafe(query)}", using fallback`);
       } catch (apiError) {
         logger.warn(
-          `⚠️  Pexels API failed for video query "${query}" (${apiError.type || 'unknown'}): ${apiError.message}`
+          `⚠️  Pexels API failed for video query "${logSafe(query)}" (${logSafe(apiError.type || 'unknown')}): ${logSafe(apiError.message)}`
         );
         logger.warn('💡 Falling back to curated video URLs');
         // Fall through to fallback logic below
@@ -6519,9 +6527,9 @@ router.post(
       }
 
       const backupsDir = path.join(__dirname, '..', 'backups');
-      const filepath = path.join(backupsDir, filename);
+      const filepath = resolveInside(backupsDir, filename);
 
-      if (!fs.existsSync(filepath)) {
+      if (!filepath || !fs.existsSync(filepath)) {
         return res.status(404).json({ error: 'Backup file not found' });
       }
 

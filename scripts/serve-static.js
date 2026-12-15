@@ -11,6 +11,7 @@
 
 const express = require('express');
 const fs = require('fs');
+const { resolveInside } = require('../utils/safePath');
 const path = require('path');
 const rateLimit = require('express-rate-limit');
 
@@ -132,8 +133,10 @@ const protectedStaticPaths = [
 ];
 
 app.use((req, res, next) => {
-  const path = req.path.replace(/\.html$/, '');
-  const isProtected = protectedStaticPaths.some(p => path === p || path.startsWith(`${p}/`));
+  const requestPath = req.path.replace(/\.html$/, '');
+  const isProtected = protectedStaticPaths.some(
+    p => requestPath === p || requestPath.startsWith(`${p}/`)
+  );
   if (!isProtected) {
     return next();
   }
@@ -759,7 +762,7 @@ const mockPublicCalendarEvents = [
     eventType: 'Wedding Fayre',
     priceType: 'free',
     bookingRequired: true,
-    organiserName: 'EventFlow Venues Collective',
+    organiserName: 'Event-Flow.co.uk Venues Collective',
     status: 'published',
     featuredImageUrl: '/assets/images/collage-venue.jpg',
     externalBookingUrl: 'https://example.com/spring-wedding-fayre',
@@ -1061,6 +1064,13 @@ adminPages.forEach(page => {
   // existing E2E tests that navigate to /<page>.html are not broken.
 });
 
+const {
+  RENAMED_ARTICLE_PATH,
+  redirectRenamedArticle,
+} = require('../middleware/renamedArticleSlugs');
+// Renamed guides: the old addresses redirect permanently (mirrors server.js).
+app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle);
+
 // Article pages — serve clean URLs and redirect .html to canonical
 app.get('/articles/:slug', (req, res, next) => {
   const slug = req.params.slug;
@@ -1069,7 +1079,12 @@ app.get('/articles/:slug', (req, res, next) => {
     next();
     return;
   }
-  res.sendFile(path.join(PUBLIC_DIR, 'articles', `${slug}.html`), err => {
+  const articleFile = resolveInside(path.join(PUBLIC_DIR, 'articles'), `${slug}.html`);
+  if (!articleFile) {
+    next();
+    return;
+  }
+  res.sendFile(articleFile, err => {
     if (err) {
       next();
     }
@@ -1086,45 +1101,45 @@ app.get('/articles/:slug.html', (req, res) => {
 // browser suite can exercise navigation, layout and accessibility without a
 // database.
 const communityPages = [
-  { route: '/community', file: 'community.html', title: 'EventFlow Community' },
+  { route: '/community', file: 'community.html', title: 'Event-Flow.co.uk Community' },
   {
     route: '/community/discussions',
     file: 'community-discussions.html',
-    title: 'All discussions — EventFlow Community',
+    title: 'All discussions — Event-Flow.co.uk Community',
   },
   {
     route: '/community/new',
     file: 'community-new.html',
-    title: 'Start a discussion — EventFlow Community',
+    title: 'Start a discussion — Event-Flow.co.uk Community',
     noindex: true,
   },
   {
     route: '/community/search',
     file: 'community-search.html',
-    title: 'Search — EventFlow Community',
+    title: 'Search — Event-Flow.co.uk Community',
     noindex: true,
   },
   {
     route: '/community/saved',
     file: 'community-saved.html',
-    title: 'Saved discussions — EventFlow Community',
+    title: 'Saved discussions — Event-Flow.co.uk Community',
     noindex: true,
   },
   {
     route: '/community/following',
     file: 'community-following.html',
-    title: 'Following — EventFlow Community',
+    title: 'Following — Event-Flow.co.uk Community',
     noindex: true,
   },
   {
     route: '/community/guidelines',
     file: 'community-guidelines.html',
-    title: 'Community guidelines — EventFlow',
+    title: 'Community guidelines — Event-Flow.co.uk',
   },
   {
     route: '/community/help',
     file: 'community-help.html',
-    title: 'Community help and appeals — EventFlow',
+    title: 'Community help and appeals — Event-Flow.co.uk',
   },
 ];
 
@@ -1160,8 +1175,8 @@ function sendCommunityShell(res, page) {
   const title = escapeCommunityHtml(page.title);
   const canonical = escapeCommunityHtml(`https://event-flow.co.uk${page.route || '/community'}`);
   const head = [
-    `<title>${title} | EventFlow</title>`,
-    '<meta name="description" content="Ask questions, share experiences and get practical advice from people planning events and approved EventFlow supplier listings." />',
+    `<title>${title} | Event-Flow.co.uk</title>`,
+    '<meta name="description" content="Ask questions, share experiences and get practical advice from people planning events and approved Event-Flow.co.uk supplier listings." />',
     `<link rel="canonical" href="${canonical}" />`,
     `<meta property="og:title" content="${title}" />`,
     page.noindex ? '<meta name="robots" content="noindex,follow" />' : '',

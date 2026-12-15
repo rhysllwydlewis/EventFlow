@@ -224,7 +224,7 @@ describe('Payment Routes', () => {
           {
             price_data: {
               currency: 'gbp',
-              product_data: { name: 'EventFlow Payment' },
+              product_data: { name: 'Event-Flow.co.uk Payment' },
               unit_amount: 1000,
             },
             quantity: 1,

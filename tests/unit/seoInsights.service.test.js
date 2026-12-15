@@ -112,7 +112,7 @@ describe('seoInsights.service — uplift & financial estimate', () => {
 
 describe('models/SeoInsights — branded query detection', () => {
   it('flags queries containing the brand, case-insensitively', () => {
-    expect(isBrandedQuery('Event Flow London')).toBe(true);
+    expect(isBrandedQuery('Event-Flow.co.uk London')).toBe(true);
     expect(isBrandedQuery('eventflow reviews')).toBe(true);
     expect(isBrandedQuery('wedding photographer london')).toBe(false);
   });

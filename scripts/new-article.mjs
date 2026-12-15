@@ -126,6 +126,8 @@ function document_(opts) {
   const { slug, title, description, kicker, numbered, today } = opts;
   const url = `${SITE}/articles/${slug}`;
   const safeTitle = escapeHtml(title);
+  // Keep <title> within 60 characters: use the short brand when the long one would overflow.
+  const brandSuffix = `${safeTitle} | Event-Flow.co.uk`.length > 60 ? ' | EF' : ' | Event-Flow.co.uk';
   const safeDescription = escapeHtml(description);
   const sections = [
     { id: 'first-section', nav: 'First section', heading: 'The first thing to say' },
@@ -145,18 +147,17 @@ function document_(opts) {
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" name="viewport"/>
 <meta content="#0B8073" name="theme-color"/>
-<title>${safeTitle} | EventFlow</title>
+<title>${safeTitle}${brandSuffix}</title>
 <meta content="${safeDescription}" name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="${url}" rel="canonical"/>
 <meta content="article" property="og:type"/>
-<meta content="${safeTitle} | EventFlow" property="og:title"/>
+<meta content="${safeTitle}${brandSuffix}" property="og:title"/>
 <meta content="${safeDescription}" property="og:description"/>
 <meta content="${url}" property="og:url"/>
-<meta content="EventFlow" property="og:site_name"/>
+<meta content="Event-Flow.co.uk" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="@EventFlowUK" name="twitter:site"/>
 <meta content="${safeTitle}" name="twitter:title"/>
 <meta content="${safeDescription}" name="twitter:description"/>
 <meta content="${today}" property="article:published_time"/>
@@ -185,19 +186,14 @@ ${serializeJsonLd({
   description,
   datePublished: today,
   dateModified: today,
-  author: { '@type': 'Organization', name: 'EventFlow Team', url: `${SITE}/about` },
+  author: { '@type': 'Organization', name: 'Event-Flow.co.uk Team', url: `${SITE}/about` },
   publisher: {
     '@type': 'Organization',
-    name: 'EventFlow',
+    name: 'Event-Flow.co.uk',
     url: SITE,
     description:
       'UK event planning platform connecting customers with approved event suppliers for weddings, parties and corporate events',
     logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
-    sameAs: [
-      'https://twitter.com/EventFlowUK',
-      'https://www.facebook.com/eventflowuk',
-      'https://www.instagram.com/eventflowuk',
-    ],
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
 })}
@@ -228,7 +224,7 @@ ${serializeJsonLd({
 <h1 class="gp-title">${safeTitle}</h1>
 <p class="gp-lead">${safeDescription}</p>
 <div class="gp-meta article-header__meta">
-<span class="gp-meta__item"><strong>EventFlow Team</strong></span>
+<span class="gp-meta__item"><strong>Event-Flow.co.uk Team</strong></span>
 <span class="gp-meta__item">Published: ${today}</span>
 </div>
 </div>
@@ -326,7 +322,7 @@ Print
 <!--CHROME_BOTTOM_NAV-->
 <!--CHROME_HEADER_SCRIPTS-->
 <script src="/assets/js/cookie-consent.js?v=3.0.2"></script>
-<script src="/assets/js/app.js?v=18.5.7"></script>
+<script src="/assets/js/app.js?v=18.5.8"></script>
 <script defer="" src="/assets/js/article-progress.js"></script>
 <script defer="" src="/assets/js/pages/guide-premium.js?v=1.1.0"></script>
 </body>

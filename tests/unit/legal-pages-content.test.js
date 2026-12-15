@@ -70,7 +70,7 @@ describe('unclaimed supplier listings', () => {
   });
 
   it('states in the Terms that an unclaimed listing creates no contract or fee', () => {
-    expect(terms).toMatch(/does not create a contract between EventFlow and the business/);
+    expect(terms).toMatch(/does not create a contract between Event-Flow\.co\.uk and the business/);
     expect(terms).toMatch(/gives rise to no fee or subscription/);
     expect(terms).toMatch(/Nothing in these Terms binds a business that has not registered/);
   });

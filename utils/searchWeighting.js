@@ -633,7 +633,7 @@ function getRankingReason(item, query = '', context = {}) {
   if (item.createdAt) {
     const daysOld = (Date.now() - new Date(item.createdAt)) / (1000 * 60 * 60 * 24);
     if (daysOld < NEW_SUPPLIER_DAYS) {
-      return 'New on EventFlow';
+      return 'New on Event-Flow.co.uk';
     }
   }
   if (item.verified) {

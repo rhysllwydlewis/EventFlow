@@ -12,7 +12,7 @@
       id: 'public-liability-verified',
       key: 'publicLiability',
       label: 'Public Liability Insurance',
-      help: 'Only confirm after EventFlow has reviewed appropriate public liability insurance evidence.',
+      help: 'Only confirm after Event-Flow.co.uk has reviewed appropriate public liability insurance evidence.',
     },
     {
       id: 'dbs-checked',
@@ -24,7 +24,7 @@
       id: 'licence-verified',
       key: 'licence',
       label: 'Relevant Licence',
-      help: 'Only confirm where a relevant licence has been independently reviewed by EventFlow.',
+      help: 'Only confirm where a relevant licence has been independently reviewed by Event-Flow.co.uk.',
     },
   ];
 
@@ -262,7 +262,7 @@
         <div>
           <h3 style="margin:0;">Trust &amp; Safety</h3>
           <p class="small" style="margin:0.4rem 0 0;color:#566176;max-width:820px;">
-            These are EventFlow-confirmed trust signals, separate from normal profile approval. Do not confirm PLI, DBS or licence badges from supplier-entered text alone. No DBS contents or sensitive certificate details are stored in these badges.
+            These are trust signals confirmed by Event-Flow.co.uk, separate from normal profile approval. Do not confirm PLI, DBS or licence badges from supplier-entered text alone. No DBS contents or sensitive certificate details are stored in these badges.
           </p>
         </div>
         ${publicProfileUrl ? `<a class="ef-cta btn btn-secondary btn-small" href="${publicProfileUrl}" target="_blank" rel="noopener noreferrer">Open public profile</a>` : ''}
@@ -305,7 +305,7 @@
     const confirmed = await AdminShared.showConfirmModal({
       title: awarding ? `Confirm ${config.label}` : `Remove ${config.label}`,
       message: awarding
-        ? `Confirm that EventFlow has reviewed sufficient evidence for ${config.label}. This will show a trust signal on the public supplier profile and create an admin audit record.`
+        ? `Confirm that Event-Flow.co.uk has reviewed sufficient evidence for ${config.label}. This will show a trust signal on the public supplier profile and create an admin audit record.`
         : `Remove the public ${config.label} trust signal from this supplier? This change will be audited.`,
       confirmText: awarding ? 'Confirm verified' : 'Remove',
       cancelText: 'Cancel',

@@ -29,7 +29,7 @@ function notFoundHandler(req, res) {
     <!DOCTYPE html>
     <html>
     <head>
-      <title>Page Not Found - EventFlow</title>
+      <title>Page Not Found - Event-Flow.co.uk</title>
       <style>
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

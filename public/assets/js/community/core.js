@@ -259,7 +259,7 @@
     }
     const badges = [];
     if (author.isOfficial) {
-      badges.push('<span class="efc-badge efc-badge--official">EventFlow team</span>');
+      badges.push('<span class="efc-badge efc-badge--official">Event-Flow.co.uk team</span>');
     }
     if (author.isModerator && !author.isOfficial) {
       badges.push('<span class="efc-badge efc-badge--moderator">Moderator</span>');

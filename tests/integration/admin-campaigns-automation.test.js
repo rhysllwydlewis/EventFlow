@@ -115,7 +115,7 @@ describe('PUT /api/admin/campaigns/automation', () => {
         cadence: 'weekly',
         dayOfWeek: 1,
         audience: 'both',
-        subject: 'This week at EventFlow',
+        subject: 'This week at Event-Flow.co.uk',
         bodyHtml: '<p>hello</p>',
       })
       .expect(200);
@@ -124,7 +124,7 @@ describe('PUT /api/admin/campaigns/automation', () => {
       enabled: true,
       cadence: 'weekly',
       dayOfWeek: 1,
-      subject: 'This week at EventFlow',
+      subject: 'This week at Event-Flow.co.uk',
     });
     expect(settings.newsletterAutomation).toMatchObject({ enabled: true, cadence: 'weekly' });
   });

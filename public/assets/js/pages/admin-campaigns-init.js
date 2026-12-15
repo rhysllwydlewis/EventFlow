@@ -389,14 +389,14 @@
 
     // Initial default content
     if (subjectEl) {
-      subjectEl.value = 'News from EventFlow';
+      subjectEl.value = 'News from Event-Flow.co.uk';
       updateCharCounter();
     }
     if (titleEl) {
-      titleEl.value = 'Welcome to EventFlow';
+      titleEl.value = 'Welcome to Event-Flow.co.uk';
     }
     if (introEl) {
-      introEl.value = 'We have useful updates to share from the EventFlow team.';
+      introEl.value = 'We have useful updates to share from the Event-Flow.co.uk team.';
     }
     if (bodyTextEl) {
       bodyTextEl.value =

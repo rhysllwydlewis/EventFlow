@@ -11,7 +11,7 @@ function validateWithInstalledBullMq(jobId) {
 }
 
 describe('BullMQ custom job ID compatibility', () => {
-  it('accepts EventFlow notification and email IDs with the installed BullMQ version', () => {
+  it('accepts Event-Flow.co.uk notification and email IDs with the installed BullMQ version', () => {
     expect(validateWithInstalledBullMq(notificationJobId('message-1'))).not.toThrow();
     expect(validateWithInstalledBullMq(emailJobId('message-1', 'recipient-1'))).not.toThrow();
   });

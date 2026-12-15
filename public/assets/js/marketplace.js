@@ -1604,7 +1604,7 @@ window.shareOnFacebook = function (listingId) {
 
 window.shareOnTwitter = function (title, listingId) {
   const url = `${window.location.origin}/marketplace?listing=${listingId}`;
-  const text = `Check out this item on EventFlow Marketplace: ${title}`;
+  const text = `Check out this item on Event-Flow.co.uk Marketplace: ${title}`;
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
   window.open(shareUrl, '_blank', 'width=600,height=400');
 };

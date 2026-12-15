@@ -140,7 +140,7 @@ describe('admin debug mobile improvements', () => {
     `);
   });
 
-  test('only reclassifies EventFlow auth warnings that point to authentication routes', () => {
+  test('only reclassifies Event-Flow.co.uk auth warnings that point to authentication routes', () => {
     const script = read('public/assets/js/pages/admin-debug-mobile-improvements.js');
     expect(script).toContain('AUTH_REDIRECT_PATTERN');
     expect(script).toContain('/^Auth redirect\\b/i');

@@ -300,12 +300,12 @@ function shell({ title, strip = STRIP, heroSpec, body, footerNotes = [], footerE
             <td class="email-footer pad" align="center" style="background-color:#062B33;padding:34px 40px 30px;">
               <img src="${asset('eventflow-mark-white.png')}" width="44" height="28" alt="" style="display:block;margin:0 auto 14px;width:44px;height:auto;">
               <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#ffffff;letter-spacing:0.1px;">Plan brilliantly. Book confidently.</p>
-              <p style="margin:0 0 20px;font-size:12px;color:#7FA3A8;">EventFlow &middot; Operated by VEXI</p>
+              <p style="margin:0 0 20px;font-size:12px;color:#7FA3A8;">Event-Flow.co.uk &middot; Operated by VEXI</p>
               ${footerNotes.map(footerNote).join('\n              ')}
               <p style="margin:0 0 18px;font-size:13px;line-height:1.9;">
             ${links}
               </p>
-              <p style="margin:0;font-size:12px;line-height:1.7;color:#7BA0A6;">&copy; 2025&ndash;{{year}} EventFlow. All rights reserved.<br>${footerLink('{{baseUrl}}', 'event-flow.co.uk', '#7BA0A6').replace('text-decoration:none', 'text-decoration:underline')}</p>${footerExtra}
+              <p style="margin:0;font-size:12px;line-height:1.7;color:#7BA0A6;">&copy; 2025&ndash;{{year}} Event-Flow.co.uk. All rights reserved.<br>${footerLink('{{baseUrl}}', 'event-flow.co.uk', '#7BA0A6').replace('text-decoration:none', 'text-decoration:underline')}</p>${footerExtra}
             </td>
           </tr>
 
@@ -340,17 +340,17 @@ const TIP = (html, tone = 'amber') => panel(tone, html, { mb: 24 });
 const TEMPLATES = {
   verification: () =>
     shell({
-      title: 'Verify Your Email - EventFlow',
+      title: 'Verify Your Email - Event-Flow.co.uk',
       heroSpec: {
         pill: ['One quick step', 'brand'],
         h1: 'Verify your email address',
-        sub: 'Hi {{name}}, thanks for creating your EventFlow account. Verify your email address to complete your registration and unlock all features.',
+        sub: 'Hi {{name}}, thanks for creating your Event-Flow.co.uk account. Verify your email address to complete your registration and unlock all features.',
       },
       body: [
         buttonBlock('{{verificationLink}}', 'Verify email address', { mb: 28 }),
         panel(
           'teal',
-          '<strong>Security note.</strong> This link expires in 24 hours. If you didn’t create an EventFlow account, you can safely ignore this email.',
+          '<strong>Security note.</strong> This link expires in 24 hours. If you didn’t create an Event-Flow.co.uk account, you can safely ignore this email.',
           { mb: 26 }
         ),
         fallbackLink('{{verificationLink}}'),
@@ -359,11 +359,11 @@ const TEMPLATES = {
 
   'password-reset': () =>
     shell({
-      title: 'Reset Your Password - EventFlow',
+      title: 'Reset Your Password - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Account security', 'brand'],
         h1: 'Reset your password',
-        sub: 'Hi {{name}}, we received a request to reset the password for your EventFlow account. Use the button below to choose a new one.',
+        sub: 'Hi {{name}}, we received a request to reset the password for your Event-Flow.co.uk account. Use the button below to choose a new one.',
       },
       body: [
         buttonBlock('{{resetLink}}', 'Reset password', { mb: 28 }),
@@ -378,11 +378,11 @@ const TEMPLATES = {
 
   'password-reset-confirmation': () =>
     shell({
-      title: 'Password Changed - EventFlow',
+      title: 'Password Changed - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Password updated', 'success'],
         h1: 'Password successfully changed',
-        sub: 'Hi {{name}}, your EventFlow password was changed. You can now log in with your new password.',
+        sub: 'Hi {{name}}, your Event-Flow.co.uk password was changed. You can now log in with your new password.',
       },
       body: [
         para('Changed at {{resetTime}}. If that wasn’t you, see the notice below.', {
@@ -402,10 +402,10 @@ const TEMPLATES = {
 
   welcome: () =>
     shell({
-      title: 'Welcome to EventFlow!',
+      title: 'Welcome to Event-Flow.co.uk!',
       heroSpec: {
         pill: ['Welcome aboard', 'brand'],
-        h1: 'Welcome to EventFlow',
+        h1: 'Welcome to Event-Flow.co.uk',
         sub: 'Hi {{name}}, your account is ready. You’re all set to start planning your perfect event.',
       },
       body: [
@@ -430,7 +430,7 @@ const TEMPLATES = {
 
   'welcome-customer': () =>
     shell({
-      title: 'Welcome to EventFlow',
+      title: 'Welcome to Event-Flow.co.uk',
       heroSpec: {
         pill: ['Welcome aboard', 'brand'],
         h1: 'Let’s plan something great',
@@ -462,7 +462,7 @@ const TEMPLATES = {
 
   'welcome-supplier': () =>
     shell({
-      title: 'Welcome to EventFlow Supplier Hub',
+      title: 'Welcome to Event-Flow.co.uk Supplier Hub',
       heroSpec: {
         pill: ['Supplier hub', 'brand'],
         h1: 'Welcome aboard, {{name}}',
@@ -496,11 +496,11 @@ const TEMPLATES = {
 
   'partner-welcome': () =>
     shell({
-      title: 'Welcome to the EventFlow Partner Programme',
+      title: 'Welcome to the Event-Flow.co.uk Partner Programme',
       heroSpec: {
         pill: ['Partner programme', 'brand'],
         h1: 'Welcome to the Partner Programme, {{name}}',
-        sub: 'You now have everything you need to start referring suppliers to EventFlow and earn rewards for each one who joins.',
+        sub: 'You now have everything you need to start referring suppliers to Event-Flow.co.uk and earn rewards for each one who joins.',
       },
       body: [
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td class="refbox" align="center" style="background-color:#EAF8F7;background:linear-gradient(135deg,#EAF8F7,#DDF3F1);border:1px solid #BFE7E1;border-radius:14px;padding:22px 28px;text-align:center;">${label('Your referral code')}<p class="refcode" style="margin:0 0 16px;font-size:28px;font-weight:800;color:${C.brandDark};letter-spacing:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">{{refCode}}</p>${label('Your unique referral link')}<p style="margin:0;font-size:13px;font-weight:600;word-break:break-all;"><a class="lnk" href="{{refLink}}" style="color:${C.brandDark};text-decoration:none;">{{refLink}}</a></p></td></tr></table>`,
@@ -509,7 +509,7 @@ const TEMPLATES = {
         steps([
           [
             'Share your referral link',
-            'Share your personal referral link with any supplier you’d like to invite to EventFlow.',
+            'Share your personal referral link with any supplier you’d like to invite to Event-Flow.co.uk.',
           ],
           [
             'They sign up and join',
@@ -528,11 +528,11 @@ const TEMPLATES = {
 
   'newsletter-confirm': () =>
     shell({
-      title: 'Confirm Your Newsletter Subscription - EventFlow',
+      title: 'Confirm Your Newsletter Subscription - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Newsletter', 'brand'],
         h1: 'Confirm your subscription',
-        sub: 'Thanks for subscribing to the EventFlow newsletter. Confirm below to stay up to date with:',
+        sub: 'Thanks for subscribing to the Event-Flow.co.uk newsletter. Confirm below to stay up to date with:',
       },
       body: [
         checklist([
@@ -552,11 +552,11 @@ const TEMPLATES = {
 
   'newsletter-welcome': () =>
     shell({
-      title: 'Welcome to the EventFlow Newsletter!',
+      title: 'Welcome to the Event-Flow.co.uk Newsletter!',
       heroSpec: {
         pill: ['You’re in', 'success'],
         h1: 'You’re subscribed',
-        sub: 'You’re now part of the EventFlow community. Here’s what you’ll receive:',
+        sub: 'You’re now part of the Event-Flow.co.uk community. Here’s what you’ll receive:',
       },
       body: [
         checklist(NEWSLETTER_BENEFITS),
@@ -573,15 +573,15 @@ const TEMPLATES = {
 
   marketing: () =>
     shell({
-      title: '{{title}} — EventFlow',
-      heroSpec: { pill: ['From EventFlow', 'brand'], h1: '{{title}}' },
+      title: '{{title}} — Event-Flow.co.uk',
+      heroSpec: { pill: ['From Event-Flow.co.uk', 'brand'], h1: '{{title}}' },
       body: [
         para('Hi {{name}},', { mb: 16 }),
         `<div class="msg txt" style="margin:0 0 28px;font-size:15px;line-height:1.7;color:${C.body};">
                 {{message}}
               </div>`,
         para(
-          'You’re receiving this email because you opted in to marketing communications from EventFlow. We respect your inbox: emails are infrequent and relevant.',
+          'You’re receiving this email because you opted in to marketing communications from Event-Flow.co.uk. We respect your inbox: emails are infrequent and relevant.',
           { mb: 0, size: 13, tone: 'muted' }
         ),
       ].join('\n              '),
@@ -591,7 +591,7 @@ const TEMPLATES = {
 
   notification: () =>
     shell({
-      title: '{{title}} - EventFlow',
+      title: '{{title}} - Event-Flow.co.uk',
       heroSpec: { pill: ['Account update', 'brand'], h1: '{{title}}' },
       body: [
         para('Hi {{name}},', { mb: 16 }),
@@ -606,7 +606,7 @@ const TEMPLATES = {
 
   'new-message': () =>
     shell({
-      title: 'New message on EventFlow',
+      title: 'New message on Event-Flow.co.uk',
       heroSpec: { pill: ['New message', 'brand'], h1: 'You have a new message' },
       body: [
         para(`${strong('{{senderName}}')} sent you a message{{contextSuffix}}:`, { mb: 18 }),
@@ -620,18 +620,18 @@ const TEMPLATES = {
 
   'support-ticket-reply': () =>
     shell({
-      title: 'We’ve replied to your support ticket — EventFlow',
+      title: 'We’ve replied to your support ticket — Event-Flow.co.uk',
       heroSpec: {
         pill: ['Support', 'brand'],
         h1: 'We’ve replied to your support ticket',
-        sub: 'Hi {{name}}, a member of the EventFlow Support Team has replied to your ticket.',
+        sub: 'Hi {{name}}, a member of the Event-Flow.co.uk Support Team has replied to your ticket.',
       },
       body: [
         subjectBlock('Ticket subject', '{{ticketSubject}}'),
         quote('Reply from support', '{{replyMessageHtml}}', { mb: 28 }),
         buttonBlock('{{ticketUrl}}', 'View your ticket', { mb: 28 }),
         fallbackLink('{{ticketUrl}}'),
-        para('The EventFlow Support Team', { mb: 0, size: 14, extra: 'margin-top:24px;' }),
+        para('The Event-Flow.co.uk Support Team', { mb: 0, size: 14, extra: 'margin-top:24px;' }),
       ].join('\n              '),
       footerNotes: [
         `Need more help? Email ${footerLink('mailto:{{supportEmail}}', '{{supportEmail}}')}`,
@@ -640,21 +640,21 @@ const TEMPLATES = {
 
   'contact-enquiry-reply': () =>
     shell({
-      title: 'We’ve replied to your enquiry — EventFlow',
+      title: 'We’ve replied to your enquiry — Event-Flow.co.uk',
       heroSpec: {
         pill: ['Enquiry reply', 'brand'],
         h1: 'We’ve replied to your enquiry',
-        sub: 'Hi {{name}}, thank you for contacting EventFlow. A member of our team has replied to your enquiry.',
+        sub: 'Hi {{name}}, thank you for contacting Event-Flow.co.uk. A member of our team has replied to your enquiry.',
       },
       body: [
         subjectBlock('Your enquiry', '{{enquirySubject}}'),
-        quote('Reply from EventFlow', '{{replyMessageHtml}}', { mb: 24 }),
+        quote('Reply from Event-Flow.co.uk', '{{replyMessageHtml}}', { mb: 24 }),
         para('If you have any further questions, feel free to get in touch again.', {
           mb: 24,
           size: 14,
         }),
         buttonBlock('{{baseUrl}}/contact', 'Contact us again', { mb: 24 }),
-        para('The EventFlow Team', { mb: 0, size: 14 }),
+        para('The Event-Flow.co.uk Team', { mb: 0, size: 14 }),
       ].join('\n              '),
       footerNotes: [
         `Need more help? Email ${footerLink('mailto:{{supportEmail}}', '{{supportEmail}}')}`,
@@ -663,21 +663,21 @@ const TEMPLATES = {
 
   'review-request': () =>
     shell({
-      title: 'Review request from {{supplierName}} — EventFlow',
+      title: 'Review request from {{supplierName}} — Event-Flow.co.uk',
       heroSpec: {
         pill: ['Review request', 'brand'],
         h1: 'How was your experience with {{supplierName}}?',
-        sub: 'Hi {{name}}, {{supplierName}} has invited you to leave an honest review on EventFlow. Your feedback helps future customers choose with confidence.',
+        sub: 'Hi {{name}}, {{supplierName}} has invited you to leave an honest review on Event-Flow.co.uk. Your feedback helps future customers choose with confidence.',
       },
       body: [
         buttonBlock('{{reviewLink}}', 'Leave a review', { mb: 28 }),
         panel(
           'teal',
-          'This secure link expires in {{expiresInDays}} days and is intended for the email address that received it. You may be asked to sign in or create an EventFlow account before submitting your review.',
+          'This secure link expires in {{expiresInDays}} days and is intended for the email address that received it. You may be asked to sign in or create an Event-Flow.co.uk account before submitting your review.',
           { mb: 20 }
         ),
         para(
-          'Only leave a review if you have genuine experience with this supplier. EventFlow may moderate reviews to protect customers and suppliers.',
+          'Only leave a review if you have genuine experience with this supplier. Event-Flow.co.uk may moderate reviews to protect customers and suppliers.',
           { mb: 0, size: 13, tone: 'muted' }
         ),
       ].join('\n              '),
@@ -688,11 +688,11 @@ const TEMPLATES = {
 
   'action-prompts': () =>
     shell({
-      title: 'Your EventFlow Profile — Action Required',
+      title: 'Your Event-Flow.co.uk Profile — Action Required',
       heroSpec: {
         pill: ['Profile check', 'brand'],
         h1: 'Hi {{name}}',
-        sub: 'We’ve done a quick check on your EventFlow supplier profile and put together a summary below. A few minutes spent on these items can noticeably improve how often customers discover and choose your business.',
+        sub: 'We’ve done a quick check on your Event-Flow.co.uk supplier profile and put together a summary below. A few minutes spent on these items can noticeably improve how often customers discover and choose your business.',
       },
       body: [
         '<!-- RAG summary injected by the backend -->\n              {{actionsHtml}}',
@@ -707,7 +707,7 @@ const TEMPLATES = {
 
   'supplier-verification-status': () =>
     shell({
-      title: '{{statusTitle}} — EventFlow',
+      title: '{{statusTitle}} — Event-Flow.co.uk',
       strip: '{{headerGradient}}',
       heroSpec: { pill: ['Supplier verification', 'brand'], h1: '{{statusTitle}}' },
       body: [
@@ -723,11 +723,11 @@ const TEMPLATES = {
 
   'subscription-activated': () =>
     shell({
-      title: 'Subscription Activated - EventFlow',
+      title: 'Subscription Activated - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Subscription active', 'success'],
         h1: 'Subscription activated',
-        sub: 'Hi {{name}}, your {{planName}} subscription is active. Thank you for choosing EventFlow.',
+        sub: 'Hi {{name}}, your {{planName}} subscription is active. Thank you for choosing Event-Flow.co.uk.',
       },
       body: [
         detailsCard(
@@ -749,7 +749,7 @@ const TEMPLATES = {
 
   'subscription-cancelled': () =>
     shell({
-      title: 'Subscription Cancelled - EventFlow',
+      title: 'Subscription Cancelled - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Subscription cancelled', 'warn'],
         h1: 'Your subscription has been cancelled',
@@ -781,11 +781,11 @@ const TEMPLATES = {
 
   'subscription-upgraded': () =>
     shell({
-      title: 'Plan Upgraded - EventFlow',
+      title: 'Plan Upgraded - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Plan upgraded', 'success'],
         h1: 'Your plan has been upgraded',
-        sub: 'Hi {{name}}, your EventFlow subscription has been upgraded from {{previousPlan}} to {{newPlan}}. Your new features are now active.',
+        sub: 'Hi {{name}}, your Event-Flow.co.uk subscription has been upgraded from {{previousPlan}} to {{newPlan}}. Your new features are now active.',
       },
       body: [
         detailsCard(
@@ -807,11 +807,11 @@ const TEMPLATES = {
 
   'subscription-downgrade-scheduled': () =>
     shell({
-      title: 'Plan Change Scheduled - EventFlow',
+      title: 'Plan Change Scheduled - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Plan change scheduled', 'warn'],
         h1: 'Your plan change has been scheduled',
-        sub: 'Hi {{name}}, your EventFlow plan will change from {{currentPlan}} to {{newPlan}} on {{effectiveDate}}.',
+        sub: 'Hi {{name}}, your Event-Flow.co.uk plan will change from {{currentPlan}} to {{newPlan}} on {{effectiveDate}}.',
       },
       body: [
         panel(
@@ -839,7 +839,7 @@ const TEMPLATES = {
 
   'subscription-payment-failed': () =>
     shell({
-      title: 'Payment Failed - EventFlow',
+      title: 'Payment Failed - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Action required', 'danger'],
         h1: 'Payment failed',
@@ -869,7 +869,7 @@ const TEMPLATES = {
 
   'subscription-renewal-reminder': () =>
     shell({
-      title: 'Subscription Renewal Reminder - EventFlow',
+      title: 'Subscription Renewal Reminder - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Renewal reminder', 'brand'],
         h1: 'Your subscription renews soon',
@@ -892,7 +892,7 @@ const TEMPLATES = {
 
   'subscription-trial-ending': () =>
     shell({
-      title: 'Your Trial is Ending Soon - EventFlow',
+      title: 'Your Trial is Ending Soon - Event-Flow.co.uk',
       heroSpec: {
         pill: ['Trial ending', 'warn'],
         h1: 'Your trial is ending soon',

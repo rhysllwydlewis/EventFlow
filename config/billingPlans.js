@@ -56,7 +56,7 @@ const PLAN_PRESENTATION = {
     // downgrade by subscriptionService, so they are a real difference between
     // the plans rather than a marketing line.
     highlights: [
-      'Public supplier profile — a page on EventFlow with your services, photos and contact details',
+      'Public supplier profile — a page on Event-Flow.co.uk with your services, photos and contact details',
       'Up to 3 package listings — publish set packages with prices so customers can see what you offer',
       'Up to 10 portfolio photos — show your work on your profile',
       'Up to 10 enquiry replies a day — answer the enquiries that come in, at no cost',
@@ -102,7 +102,8 @@ const PLAN_PRESENTATION = {
   },
   pro_plus: {
     marketingName: 'Professional Plus',
-    description: 'Take the most valuable positions on EventFlow, with hands-on help to use them.',
+    description:
+      'Take the most valuable positions on Event-Flow.co.uk, with hands-on help to use them.',
     audience: 'For established suppliers with capacity to fill',
     badge: 'Maximum exposure',
     featured: false,
@@ -112,8 +113,8 @@ const PLAN_PRESENTATION = {
     upgradePrompt:
       'Designed for established suppliers with the capacity and booking value to benefit from premium exposure.',
     highlights: [
-      'Homepage featured placement — your packages appear on the EventFlow homepage, in front of customers before they start searching',
-      'Top search placement — the strongest ranking boost EventFlow gives, above Professional profiles',
+      'Homepage featured placement — your packages appear on the Event-Flow.co.uk homepage, in front of customers before they start searching',
+      'Top search placement — the strongest ranking boost Event-Flow.co.uk gives, above Professional profiles',
       'Unlimited package listings — no cap on how much of your range you publish',
       'Unlimited portfolio photos — a complete portfolio, however large it gets',
       'Up to 10 areas you serve — add towns, branches or claim the whole UK, so customers everywhere can find you',

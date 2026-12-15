@@ -126,7 +126,7 @@ async function sendDigest(created, settings) {
         postmark
           .sendMail({
             to: admin.email,
-            subject: 'EventFlow content and policy reviews are due',
+            subject: 'Event-Flow.co.uk content and policy reviews are due',
             text: `${created.map(task => `- ${task.title}`).join('\n')}\n\nReview: ${baseUrl}${actionUrl}`,
             tags: ['admin', 'content-review'],
           })

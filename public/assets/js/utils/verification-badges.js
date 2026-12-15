@@ -272,7 +272,7 @@ export function renderVerificationSection(supplier) {
     verifications.push({
       icon: '⭐',
       title: 'Founding Supplier',
-      description: 'Early supporter of the EventFlow platform',
+      description: 'Early supporter of the Event-Flow.co.uk platform',
       verified: true,
       class: 'founding',
     });

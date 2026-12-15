@@ -1,4 +1,4 @@
-# EventFlow robots.txt
+# Event-Flow.co.uk robots.txt
 #
 # NOTE: production does not serve this file. The live app's /robots.txt route
 # (routes/static.js) generates one dynamically via sitemap.js#generateRobotsTxt

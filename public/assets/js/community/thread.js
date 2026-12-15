@@ -119,7 +119,7 @@
             .join(' · ')}
           <p><a class="btn btn-primary" href="/suppliers${
             d.region ? `?region=${EFC.esc(d.region)}` : ''
-          }">View matching EventFlow suppliers</a></p>
+          }">View matching Event-Flow.co.uk suppliers</a></p>
         </div>`
       : '';
 
@@ -252,7 +252,7 @@
       // A pill is a status at a glance; a whole sentence in one is neither
       // glanceable nor able to wrap where the space is tight.
       reply.isOfficialAnswer
-        ? `<span class="efc-badge efc-badge--official">Official EventFlow answer</span>${
+        ? `<span class="efc-badge efc-badge--official">Official Event-Flow.co.uk answer</span>${
             reply.officialAnswerVerifiedAt
               ? `<span class="efc-verified">Last verified ${EFC.esc(
                   EFC.shortDate(reply.officialAnswerVerifiedAt)
@@ -344,7 +344,7 @@
     if (!viewer) {
       return `<div class="efc-notice efc-notice--info"><a href="/auth?next=${encodeURIComponent(
         window.location.pathname
-      )}">Log in or join EventFlow</a> to reply. Anyone can read the community.</div>`;
+      )}">Log in or join Event-Flow.co.uk</a> to reply. Anyone can read the community.</div>`;
     }
     if (viewer.restriction) {
       return `<div class="efc-notice efc-notice--danger" role="alert">
@@ -452,7 +452,7 @@
               <li><a href="/suppliers">Find suppliers</a></li>
               <li><a href="/public-calendar">Upcoming public events</a></li>
               <li><a href="/marketplace">Marketplace listings</a></li>
-              <li><a href="/guides">EventFlow guides</a></li>
+              <li><a href="/guides">Event-Flow.co.uk guides</a></li>
             </ul>
           </section>
         </aside>

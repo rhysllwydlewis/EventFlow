@@ -108,11 +108,11 @@ function buildCategoryDirectoryMetadata(input) {
   const supplierCount = rankedSuppliers.length;
   const nameLower = category.name.toLowerCase();
 
-  const title = truncate(`${category.name} suppliers | EventFlow`, 70);
+  const title = truncate(`${category.name} suppliers | Event-Flow.co.uk`, 70);
   const description = truncate(
     supplierCount
-      ? `Compare ${supplierCount} ${nameLower} ${supplierCount === 1 ? 'supplier' : 'suppliers'} across the UK on EventFlow. Browse profiles and message suppliers directly.`
-      : `Find ${nameLower} suppliers across the UK on EventFlow. Browse profiles and message suppliers directly.`,
+      ? `Compare ${supplierCount} ${nameLower} ${supplierCount === 1 ? 'supplier' : 'suppliers'} across the UK on Event-Flow.co.uk. Browse profiles and message suppliers directly.`
+      : `Find ${nameLower} suppliers across the UK on Event-Flow.co.uk. Browse profiles and message suppliers directly.`,
     160
   );
 
@@ -132,15 +132,15 @@ function buildCategoryDirectoryMetadata(input) {
  */
 const AUTOMATIC_INTRO_TEMPLATES = [
   ({ category, supplierCount, supplierNoun, packageCount }) =>
-    `EventFlow lists ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} across the UK${
+    `Event-Flow.co.uk lists ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} across the UK${
       packageCount
         ? `, with ${packageCount} ${packageCount === 1 ? 'package' : 'packages'} you can book directly`
         : ''
-    }. Compare profiles and message suppliers through EventFlow.`,
+    }. Compare profiles and message suppliers through Event-Flow.co.uk.`,
   ({ category, supplierCount, supplierNoun }) =>
-    `Looking for ${category.name.toLowerCase()} for your event? EventFlow currently lists ${supplierCount} ${supplierNoun} from across the UK. Browse profiles and get in touch directly.`,
+    `Looking for ${category.name.toLowerCase()} for your event? Event-Flow.co.uk currently lists ${supplierCount} ${supplierNoun} from across the UK. Browse profiles and get in touch directly.`,
   ({ category, supplierCount, supplierNoun, packageCount }) =>
-    `EventFlow connects you with ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun}${
+    `Event-Flow.co.uk connects you with ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun}${
       packageCount
         ? `, including ${packageCount} ready-made ${packageCount === 1 ? 'package' : 'packages'}`
         : ''
@@ -180,42 +180,42 @@ function composeCategoryDirectoryIntro(category, { rankedSuppliers = [], package
  */
 const CATEGORY_NAMED_FAQS = Object.freeze({
   cake: Object.freeze({
-    question: 'Does EventFlow list wedding cake suppliers?',
+    question: 'Does Event-Flow.co.uk list wedding cake suppliers?',
     answer:
       'Yes — wedding cake makers are listed under the Cake category. Browse profiles, portfolios and pricing, then message a supplier directly to discuss your design and delivery.',
   }),
   entertainment: Object.freeze({
-    question: 'Does EventFlow list photo booth suppliers?',
+    question: 'Does Event-Flow.co.uk list photo booth suppliers?',
     answer:
       'Yes — photo booth operators are listed under Entertainment alongside bands and DJs. Filter by price and postcode to compare photo booth suppliers near your venue.',
   }),
   transport: Object.freeze({
-    question: 'Does EventFlow list wedding car hire suppliers?',
+    question: 'Does Event-Flow.co.uk list wedding car hire suppliers?',
     answer:
       'Yes — wedding car hire, limousines and other event transport are listed under Transport. Compare vehicles and prices, then message a supplier directly to check availability for your date.',
   }),
   videography: Object.freeze({
-    question: 'Does EventFlow list wedding videographers?',
+    question: 'Does Event-Flow.co.uk list wedding videographers?',
     answer:
       'Yes — wedding videographers are listed under Videography, separate from Photography. Browse show-reels and packages, then message a supplier directly to check availability for your date.',
   }),
   florist: Object.freeze({
-    question: 'Does EventFlow list wedding florists?',
+    question: 'Does Event-Flow.co.uk list wedding florists?',
     answer:
       'Yes — wedding florists and flower suppliers are listed under Florist. Browse portfolios and pricing, then message a supplier directly about your colour scheme and flower choices.',
   }),
   'music-dj': Object.freeze({
-    question: 'Does EventFlow list wedding DJs and bands?',
+    question: 'Does Event-Flow.co.uk list wedding DJs and bands?',
     answer:
       'Yes — wedding DJs and live bands are both listed under Music/DJ. Compare set styles and pricing, then message a supplier directly to check availability for your date.',
   }),
   catering: Object.freeze({
-    question: 'Does EventFlow list hog roasts, ice cream vans and other novelty catering?',
+    question: 'Does Event-Flow.co.uk list hog roasts, ice cream vans and other novelty catering?',
     answer:
       'Yes — hog roasts, ice cream vans, candy floss machines and other novelty catering are listed under Catering alongside traditional caterers. Filter by price and postcode to compare suppliers near your venue.',
   }),
   stationery: Object.freeze({
-    question: 'Does EventFlow list wedding invitation suppliers?',
+    question: 'Does Event-Flow.co.uk list wedding invitation suppliers?',
     answer:
       'Yes — wedding invitation and stationery designers are listed under Stationery. Browse portfolios and pricing, then message a supplier directly about your save-the-dates and invitations.',
   }),

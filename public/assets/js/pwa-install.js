@@ -195,11 +195,11 @@
     const banner = document.createElement('div');
     banner.id = BANNER_ID;
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Install EventFlow app');
+    banner.setAttribute('aria-label', 'Install Event-Flow.co.uk app');
     banner.innerHTML = `
       <span class="ef-pwa-icon" aria-hidden="true">📲</span>
       <span class="ef-pwa-text">
-        <strong>Install EventFlow</strong>
+        <strong>Install Event-Flow.co.uk</strong>
         Install on your computer for quick access
       </span>
       <button class="ef-cta ef-pwa-install-btn" type="button">Install</button>

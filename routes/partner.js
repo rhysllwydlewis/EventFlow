@@ -168,7 +168,7 @@ router.post('/register', authLimiter, csrfProtection, async (req, res) => {
     postmark
       .sendMail({
         to: user.email,
-        subject: 'Welcome to the EventFlow Partner Programme',
+        subject: 'Welcome to the Event-Flow.co.uk Partner Programme',
         template: 'partner-welcome',
         templateData: {
           name: user.firstName,

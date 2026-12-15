@@ -107,7 +107,7 @@ describe('auth service provenance', () => {
     await expect(bcrypt.compare('NewPassword123!', users[0].passwordHash)).resolves.toBe(true);
   });
 
-  test('verifyEmail stores EventFlow email verification provenance', async () => {
+  test('verifyEmail stores Event-Flow.co.uk email verification provenance', async () => {
     const tokenUtils = require('../../utils/token');
     const user = { id: 'usr_2', email: 'verify@example.com', role: 'customer', verified: false };
     const verificationToken = tokenUtils.generateVerificationToken(user, { expiresInHours: 24 });

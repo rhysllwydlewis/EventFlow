@@ -76,7 +76,7 @@ router.post(
     if (!to) {
       return res.status(400).json({ ok: false, error: 'Missing required field: to.' });
     }
-    if (/[;,\s]/.test(to.replace(/\s+$/, '')) || !validator.isEmail(to)) {
+    if (/[;,\s]/.test(to.trimEnd()) || !validator.isEmail(to)) {
       return res.status(422).json({ ok: false, error: 'Enter one valid recipient email address.' });
     }
 
@@ -84,7 +84,7 @@ router.post(
     try {
       await postmark.sendMail({
         to,
-        subject: `[TEST] EventFlow ${detail.purpose}`,
+        subject: `[TEST] Event-Flow.co.uk ${detail.purpose}`,
         template: templateName,
         templateData: detail.sampleData,
         text: renderPlainTextTemplate(templateName, detail.sampleData),

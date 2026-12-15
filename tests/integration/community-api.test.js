@@ -169,7 +169,7 @@ const users = {
     adultDeclaration: true,
     createdAt: '2023-01-01T00:00:00.000Z',
     communityHandle: 'eventflowteam',
-    displayName: 'EventFlow Team',
+    displayName: 'Event-Flow.co.uk Team',
   },
 };
 

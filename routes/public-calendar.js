@@ -10,6 +10,7 @@
 const express = require('express');
 const router = express.Router();
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const {
   authRequired,
   userExtractionMiddleware,
@@ -463,17 +464,10 @@ router.get('/events', apiLimiter, userExtractionMiddleware, async (req, res) => 
       const type = String(req.query.eventType).trim().toLowerCase();
       events = events.filter(e => (e.eventType || '').toLowerCase() === type);
     }
+    // `location` matches the venue, town, county and postcode together.
     if (req.query.location) {
       const loc = String(req.query.location).trim().toLowerCase();
       events = events.filter(e => locationSummary(e).toLowerCase().includes(loc));
-    }
-    if (req.query.county) {
-      const county = String(req.query.county).trim().toLowerCase();
-      events = events.filter(e => (e.county || '').toLowerCase().includes(county));
-    }
-    if (req.query.postcode) {
-      const postcode = String(req.query.postcode).trim().toLowerCase();
-      events = events.filter(e => (e.postcode || '').toLowerCase().includes(postcode));
     }
     if (req.query.q) {
       const q = String(req.query.q).trim().toLowerCase();
@@ -588,7 +582,7 @@ router.get('/events/:id/ics', apiLimiter, userExtractionMiddleware, async (req, 
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//EventFlow//Public Calendar//EN',
+      'PRODID:-//Event-Flow.co.uk//Public Calendar//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
@@ -603,7 +597,7 @@ router.get('/events/:id/ics', apiLimiter, userExtractionMiddleware, async (req, 
     ];
     if (event.organiserName || event.contactEmail) {
       lines.push(
-        `ORGANIZER${event.contactEmail ? `;CN=${escapeIcs(event.organiserName || 'EventFlow supplier')}:mailto:${escapeIcs(event.contactEmail)}` : `:${escapeIcs(event.organiserName)}`}`
+        `ORGANIZER${event.contactEmail ? `;CN=${escapeIcs(event.organiserName || 'Event-Flow.co.uk supplier')}:mailto:${escapeIcs(event.contactEmail)}` : `:${escapeIcs(event.organiserName)}`}`
       );
     }
     lines.push('END:VEVENT', 'END:VCALENDAR');
@@ -814,7 +808,7 @@ router.delete(
         return res.status(earlyExit.status).json(earlyExit.body);
       }
       logger.info(
-        `Public calendar event deleted: ${req.params.id} by user ${req.user.id}; ${cascadeCount} save(s) cascaded`
+        `Public calendar event deleted: ${logSafe(req.params.id)} by user ${logSafe(req.user.id)}; ${cascadeCount} save(s) cascaded`
       );
       res.json({ ok: true, message: 'Event deleted' });
     } catch (err) {
@@ -1113,7 +1107,8 @@ router.post(
         id: uid(),
         senderId: req.user.id,
         senderType: req.user.role === 'supplier' ? 'supplier' : 'customer',
-        senderName: req.user.name || req.user.firstName || req.user.email || 'EventFlow user',
+        senderName:
+          req.user.name || req.user.firstName || req.user.email || 'Event-Flow.co.uk user',
         senderEmail: req.user.email || '',
         subject: ticketSubject,
         message: ticketMessage,

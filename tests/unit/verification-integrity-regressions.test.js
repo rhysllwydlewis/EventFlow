@@ -76,7 +76,7 @@ describe('verification integrity regressions', () => {
         {
           id: 'email_log_old',
           to: 'old@example.com',
-          subject: 'Confirm your EventFlow account',
+          subject: 'Confirm your Event-Flow.co.uk account',
           template: 'verification',
           status: 'sent',
           provider: 'postmark',

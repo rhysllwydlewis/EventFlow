@@ -51,7 +51,7 @@ describe('technical SEO audit utilities', () => {
   test('validates canonical, title, description, robots and listing-specific JSON-LD', () => {
     const url = `${base}/package/photo`;
     const html = `<!doctype html><html><head>
-      <title>Photo Package | Cwm Events | EventFlow</title>
+      <title>Photo Package | Cwm Events | Event-Flow.co.uk</title>
       <meta name="description" content="A full day photography service.">
       <meta name="robots" content="index,follow">
       <meta name="ef-server-seo" content="package">
@@ -71,7 +71,7 @@ describe('technical SEO audit utilities', () => {
 
   test('rejects generic, noindex and canonical-mismatched pages', () => {
     const html = `<!doctype html><html><head>
-      <title>Package Details — EventFlow</title>
+      <title>Package Details — Event-Flow.co.uk</title>
       <meta name="description" content="Generic">
       <meta name="robots" content="noindex">
       <link rel="canonical" href="${base}/package/other">

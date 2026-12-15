@@ -8,6 +8,7 @@
 const path = require('path');
 const logger = require('./logger');
 const fs = require('fs').promises;
+const { resolveInside } = require('./safePath');
 const { getPlaceholders } = require('../config/content-config');
 const {
   getActiveHomepageVersion,
@@ -311,7 +312,7 @@ function sanitiseHomepage(content) {
         `<h3 class="ef-card__title">Verified Suppliers<\\/h3>\\s*<p class="ef-card__text">${HOMEPAGE_DIRTY_COPY.supplierClaim}<\\/p>`,
         'i'
       ),
-      '<h3 class="ef-card__title">Suppliers opening in stages</h3><p class="ef-card__text">New supplier profiles are being added as EventFlow opens across the UK</p>'
+      '<h3 class="ef-card__title">Suppliers opening in stages</h3><p class="ef-card__text">New supplier profiles are being added as Event-Flow.co.uk opens across the UK</p>'
     )
     .replace(new RegExp(HOMEPAGE_DIRTY_COPY.testimonialsHeading, 'gi'), '')
     .replace(/Real experiences from real event planners/gi, '')
@@ -493,8 +494,18 @@ function shouldProcessFile(filePath) {
 }
 
 async function getFile(filePath, requestPath, req) {
+  // Stat and read through one open handle, so the file cannot change between the two.
+  const handle = await fs.open(filePath, 'r');
+  try {
+    return await getFileFromHandle(handle, filePath, requestPath, req);
+  } finally {
+    await handle.close();
+  }
+}
+
+async function getFileFromHandle(handle, filePath, requestPath, req) {
   const cachingEnabled = isCachingEnabled();
-  const stats = await fs.stat(filePath);
+  const stats = await handle.stat();
   const mtime = stats.mtime.getTime();
   const configPath = path.join(__dirname, '..', 'config', 'content-config.js');
   const policyMetadataPath = path.join(__dirname, '..', 'config', 'policyMetadata.js');
@@ -525,7 +536,7 @@ async function getFile(filePath, requestPath, req) {
     }
   }
 
-  const content = await fs.readFile(filePath, 'utf8');
+  const content = await handle.readFile('utf8');
   const processedContent = injectGlobalAnalyticsScripts(
     sanitizeAnonymousPublicHtml(replacePlaceholders(content), requestPath, req),
     requestPath
@@ -565,7 +576,10 @@ function templateMiddleware() {
     }
 
     const publicDir = path.join(__dirname, '..', 'public');
-    const filePath = path.join(publicDir, requestPath);
+    const filePath = resolveInside(publicDir, requestPath);
+    if (!filePath) {
+      return next();
+    }
 
     try {
       const { content } = await getFile(filePath, requestPath, req);

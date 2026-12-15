@@ -1,5 +1,5 @@
 /**
- * EventFlow UK locations — browser suite.
+ * Event-Flow.co.uk locations — browser suite.
  *
  * These pages are server-rendered from database state: a city page only exists
  * once an editor has published it. The static E2E server has no database, so

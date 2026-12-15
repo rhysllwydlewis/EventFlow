@@ -58,7 +58,7 @@ const MOCK_CHARGES = [
     currency: 'gbp',
     status: 'succeeded',
     created: Math.floor(Date.now() / 1000) - SECONDS_PER_DAY,
-    description: 'EventFlow Pro subscription',
+    description: 'Event-Flow.co.uk Pro subscription',
     customer: 'cus_001',
   },
   {
@@ -68,7 +68,7 @@ const MOCK_CHARGES = [
     currency: 'gbp',
     status: 'succeeded',
     created: Math.floor(Date.now() / 1000) - 2 * SECONDS_PER_DAY,
-    description: 'EventFlow Pro+ subscription',
+    description: 'Event-Flow.co.uk Pro+ subscription',
     customer: 'cus_002',
   },
   {
@@ -78,7 +78,7 @@ const MOCK_CHARGES = [
     currency: 'gbp',
     status: 'refunded',
     created: Math.floor(Date.now() / 1000) - 3 * SECONDS_PER_DAY,
-    description: 'EventFlow Pro subscription (refunded)',
+    description: 'Event-Flow.co.uk Pro subscription (refunded)',
     customer: 'cus_003',
   },
 ];

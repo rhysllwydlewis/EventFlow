@@ -17,6 +17,30 @@ const { csrfProtection } = require('../middleware/csrf');
 const { writeLimiter } = require('../middleware/rateLimits');
 const { encrypt, decrypt, hash, verifyHash } = require('../utils/encryption');
 
+/**
+ * Check a six-digit authenticator code against an encrypted secret. A missing or non-string code
+ * simply fails, so callers never branch on what the user sent before the check runs.
+ */
+function verifyTotpCode(encryptedSecret, token) {
+  if (!encryptedSecret) {
+    return false;
+  }
+  return speakeasy.totp.verify({
+    secret: decrypt(encryptedSecret),
+    encoding: 'base32',
+    token: typeof token === 'string' ? token : '',
+    window: 2, // Allow 2 time steps before/after for clock skew
+  });
+}
+
+/**
+ * Check a backup code against the stored hashes. A missing or non-string code fails.
+ */
+function verifyBackupCode(backupCode, hashedCodes) {
+  const code = typeof backupCode === 'string' ? backupCode.toUpperCase() : '';
+  return (Array.isArray(hashedCodes) ? hashedCodes : []).some(hashed => verifyHash(code, hashed));
+}
+
 const router = express.Router();
 
 /**
@@ -29,8 +53,8 @@ router.post('/setup', csrfProtection, writeLimiter, authRequired, async (req, re
 
     // Generate 2FA secret
     const secret = speakeasy.generateSecret({
-      name: `EventFlow (${req.user.email})`,
-      issuer: 'EventFlow',
+      name: `Event-Flow.co.uk (${req.user.email})`,
+      issuer: 'Event-Flow.co.uk',
     });
 
     // Generate QR code
@@ -83,13 +107,6 @@ router.post('/verify', csrfProtection, writeLimiter, authRequired, async (req, r
     const userId = req.user.id;
     const { token } = req.body;
 
-    if (!token) {
-      return res.status(400).json({
-        ok: false,
-        error: 'Token is required',
-      });
-    }
-
     // Get user with 2FA secret
     const user = await dbUnified.findOne('users', { id: userId });
 
@@ -100,21 +117,13 @@ router.post('/verify', csrfProtection, writeLimiter, authRequired, async (req, r
       });
     }
 
-    // Decrypt secret
-    const secret = decrypt(user.twoFactorSecret);
-
     // Verify token
-    const verified = speakeasy.totp.verify({
-      secret,
-      encoding: 'base32',
-      token,
-      window: 2, // Allow 2 time steps before/after for clock skew
-    });
+    const verified = verifyTotpCode(user.twoFactorSecret, token);
 
     if (!verified) {
       return res.status(400).json({
         ok: false,
-        error: 'Invalid token',
+        error: token ? 'Invalid token' : 'Token is required',
         message: 'The code you entered is incorrect. Please try again.',
       });
     }
@@ -151,13 +160,6 @@ router.post('/disable', csrfProtection, writeLimiter, authRequired, async (req, 
     const userId = req.user.id;
     const { token, backupCode } = req.body;
 
-    if (!token && !backupCode) {
-      return res.status(400).json({
-        ok: false,
-        error: 'Token or backup code is required',
-      });
-    }
-
     const user = await dbUnified.findOne('users', { id: userId });
 
     if (!user || !user.twoFactorEnabled) {
@@ -167,33 +169,16 @@ router.post('/disable', csrfProtection, writeLimiter, authRequired, async (req, 
       });
     }
 
-    let verified = false;
-
-    // Verify with token
-    if (token && user.twoFactorSecret) {
-      const secret = decrypt(user.twoFactorSecret);
-      verified = speakeasy.totp.verify({
-        secret,
-        encoding: 'base32',
-        token,
-        window: 2,
-      });
-    }
-
-    // Verify with backup code
-    if (!verified && backupCode && user.twoFactorBackupCodes) {
-      for (const hashedCode of user.twoFactorBackupCodes) {
-        if (verifyHash(backupCode.toUpperCase(), hashedCode)) {
-          verified = true;
-          break;
-        }
-      }
-    }
+    // Verify with the authenticator code first, then with a backup code
+    const verified =
+      verifyTotpCode(user.twoFactorSecret, token) ||
+      verifyBackupCode(backupCode, user.twoFactorBackupCodes);
 
     if (!verified) {
       return res.status(400).json({
         ok: false,
-        error: 'Invalid token or backup code',
+        error:
+          token || backupCode ? 'Invalid token or backup code' : 'Token or backup code is required',
       });
     }
 

@@ -13,6 +13,7 @@ const router = express.Router();
 
 const multer = require('multer');
 const path = require('path');
+const { resolveInside } = require('../utils/safePath');
 const fs = require('fs').promises;
 const crypto = require('crypto');
 
@@ -34,7 +35,12 @@ const {
 const community = require('../services/community.service');
 const moderation = require('../services/communityModeration.service');
 const { stripHtml } = require('../services/contentSanitizer');
-const { validateMessengerAttachment } = require('../utils/messengerAttachmentValidation');
+const {
+  createQuarantineStorage,
+  validateQuarantinedAttachment,
+  moveQuarantined,
+  cleanupQuarantineOnClose,
+} = require('../utils/uploadQuarantine');
 const {
   COLLECTIONS,
   CONTENT_STATES,
@@ -348,7 +354,7 @@ router.get('/home', publicReadLimiter, requireCommunityEnabled, async (req, res)
       .slice(0, 6)
       .map(item => ({
         handle: item.handle || null,
-        displayName: item.displayName || 'EventFlow member',
+        displayName: item.displayName || 'Event-Flow.co.uk member',
         helpfulAnswers: Number(item.helpfulAnswers || 0),
         level: item.level || 'contributor',
       }))
@@ -768,8 +774,9 @@ function normaliseStructuredFields(body) {
 
 // ─── Attachments ─────────────────────────────────────────────────────────────
 
+// Uploads wait in a private holding folder until they pass validation (see utils/uploadQuarantine).
 const attachmentUpload = multer({
-  storage: multer.memoryStorage(),
+  storage: createQuarantineStorage(),
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },
 });
 
@@ -788,6 +795,7 @@ router.post(
   requirePostingRights,
   csrfProtection,
   uploadLimiter,
+  cleanupQuarantineOnClose,
   attachmentUpload.single('image'),
   async (req, res) => {
     try {
@@ -795,7 +803,7 @@ router.post(
         return res.status(400).json({ error: 'No image supplied' });
       }
 
-      const validation = validateMessengerAttachment(req.file);
+      const validation = await validateQuarantinedAttachment(req.file);
       if (!validation.ok || !validation.mimetype.startsWith('image/')) {
         return res.status(400).json({
           error: validation.ok ? 'Only image attachments are supported' : validation.reason,
@@ -805,7 +813,11 @@ router.post(
       const uploadsDir = path.join(__dirname, '..', 'uploads', 'community');
       await fs.mkdir(uploadsDir, { recursive: true });
       const filename = `${crypto.randomUUID()}${validation.extension}`;
-      await fs.writeFile(path.join(uploadsDir, filename), req.file.buffer);
+      const target = resolveInside(uploadsDir, filename);
+      if (!target) {
+        return res.status(400).json({ error: 'Invalid attachment name' });
+      }
+      await moveQuarantined(req.file, target);
 
       res.status(201).json({
         attachment: {

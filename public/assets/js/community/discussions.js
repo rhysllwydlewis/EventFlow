@@ -195,7 +195,7 @@
             }
             ${
               payload.category.marketplaceSafetyNotice
-                ? '<div class="efc-notice"><strong>Buying or selling?</strong> Use the <a href="/marketplace">EventFlow marketplace</a> so you keep its protections. Do not arrange private sales in a thread.</div>'
+                ? '<div class="efc-notice"><strong>Buying or selling?</strong> Use the <a href="/marketplace">Event-Flow.co.uk marketplace</a> so you keep its protections. Do not arrange private sales in a thread.</div>'
                 : ''
             }
             <p class="efc-meta">${payload.category.discussionCount} discussions · ${

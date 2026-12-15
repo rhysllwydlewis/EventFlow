@@ -53,7 +53,7 @@ function normaliseSlug(value) {
     .replace(/[\u2019'`]/g, '')
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .replace(/^-|-$/g, '')
     .slice(0, MAX_SLUG_LENGTH);
 }
 

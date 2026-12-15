@@ -146,7 +146,7 @@
     } else if (/usually responds/i.test(note.textContent || '')) {
       updateResponseNote(
         note,
-        'Send a message and the supplier will reply through EventFlow.',
+        'Send a message and the supplier will reply through Event-Flow.co.uk.',
         'false'
       );
     }
@@ -225,7 +225,7 @@
           badge.textContent = 'Approved listing';
         }
         badge.title =
-          'This listing has been approved by EventFlow. It does not confirm the ' +
+          'This listing has been approved by Event-Flow.co.uk. It does not confirm the ' +
           "supplier's identity, insurance or licensing.";
         badge.setAttribute('aria-label', 'Approved listing');
       } else {

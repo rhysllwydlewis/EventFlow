@@ -120,7 +120,7 @@ describe('loading a record into the editor', () => {
     const value = outcome('showsTheAutomaticIntroNoteForACityWithNothingWritten');
     expect(value.hidden).toBe(false);
     expect(value.note).toContain('generated automatically from real supplier data');
-    expect(value.note).toContain('EventFlow lists 8 suppliers');
+    expect(value.note).toContain('Event-Flow.co.uk lists 8 suppliers');
   });
 
   it('hides the automatic-introduction note the moment an editor starts typing', () => {

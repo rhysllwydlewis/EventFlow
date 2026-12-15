@@ -56,6 +56,7 @@ require('dotenv').config();
 
 // Configuration modules
 const logger = require('./utils/logger');
+const { logSafe } = require('./utils/logSafe');
 const { createTrustProxy } = require('./utils/trustProxy');
 const databaseConfig = require('./config/database');
 const emailConfig = require('./config/email');
@@ -578,7 +579,7 @@ app.get('/package', (req, res, next) => {
 // /package/:slug — support clean package detail URLs used by package cards and
 // older audit-reported links such as /package/full-day-capture. The client reads
 // the final path segment and resolves it through the same API as query URLs.
-app.get('/package/:slug', (req, res) => {
+app.get('/package/:slug', apiLimiter, (req, res) => {
   if (!req.params.slug) {
     return res.redirect(301, '/suppliers');
   }
@@ -674,8 +675,9 @@ app.get('/package/:slug', (req, res) => {
 // Admin pages — redirect .html to canonical clean URL
 app.get(/^\/admin(-[\w]+)*\.html$/, (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  const cleanPath = req.path.replace(/\.html$/, '');
-  res.redirect(301, `${cleanPath}${qs}`);
+  // The route pattern guarantees the path starts with /admin, so only the part after it is reused.
+  const rest = req.path.replace(/\.html$/, '').slice('/admin'.length);
+  res.redirect(301, `/admin${rest}${qs}`);
 });
 
 // Supplier subdirectory pages — redirect .html to canonical clean URL
@@ -705,6 +707,14 @@ app.get('/newsletter/confirm', (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(302, `/api/newsletter/confirm${qs}`);
 });
+
+const {
+  RENAMED_ARTICLE_PATH,
+  redirectRenamedArticle,
+} = require('./middleware/renamedArticleSlugs');
+// Guides that were renamed when the brand name left their web addresses. The old
+// addresses are indexed and linked from elsewhere, so they redirect permanently.
+app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle);
 
 // Article pages — serve clean URLs and redirect .html to canonical
 app.get('/articles/:slug', (req, res, next) => {
@@ -1347,7 +1357,7 @@ if (apiDocsEnabled) {
     swaggerUi.serve,
     swaggerUi.setup(swaggerSpec, {
       customCss: '.swagger-ui .topbar { display: none }',
-      customSiteTitle: 'EventFlow API Documentation',
+      customSiteTitle: 'Event-Flow.co.uk API Documentation',
       swaggerOptions: {
         // Disable "Try it out" in production even when docs are explicitly enabled
         supportedSubmitMethods: isProduction ? [] : ['get', 'post', 'put', 'patch', 'delete'],
@@ -1383,7 +1393,7 @@ app.use((req, res) => {
 
   // Log 404 for debugging (but not for common static assets)
   if (!url.match(/\.(ico|png|jpg|jpeg|gif|svg|css|js|woff|woff2|ttf)$/i)) {
-    logger.warn(`404 Not Found: [${method}] ${url}`);
+    logger.warn(`404 Not Found: [${logSafe(method)}] ${logSafe(url)}`);
   }
 
   // Return JSON for API requests or if client accepts JSON
@@ -1613,7 +1623,7 @@ function startServer() {
 
   try {
     logger.info('='.repeat(60));
-    logger.info(`EventFlow ${APP_VERSION} - Starting Server`);
+    logger.info(`Event-Flow.co.uk ${APP_VERSION} - Starting Server`);
     logger.info('='.repeat(60));
     logger.info('');
 

@@ -8,6 +8,7 @@
 
 const express = require('express');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const router = express.Router();
 const crypto = require('crypto');
 const dbUnified = require('../db-unified');
@@ -364,10 +365,12 @@ router.get('/homepage-video', apiLimiter, async (req, res) => {
           });
         }
 
-        logger.warn(`[Homepage Video] No Pexels videos found for query "${query}", using fallback`);
+        logger.warn(
+          `[Homepage Video] No Pexels videos found for query "${logSafe(query)}", using fallback`
+        );
       } catch (apiError) {
         logger.warn(
-          `[Homepage Video] Pexels API failed for query "${query}" (${apiError.type || 'unknown'}): ${apiError.message}`
+          `[Homepage Video] Pexels API failed for query "${logSafe(query)}" (${logSafe(apiError.type || 'unknown')}): ${logSafe(apiError.message)}`
         );
       }
     }

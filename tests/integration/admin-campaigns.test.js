@@ -128,7 +128,7 @@ describe('Admin Campaigns — CSRF Enforcement', () => {
 
 describe('Admin Campaigns — Email validation & message stream', () => {
   it('test endpoint validates email format (422 for invalid)', () => {
-    expect(content).toContain('emailRegex');
+    expect(content).toContain('validator.isEmail');
     expect(content).toContain('422');
   });
 

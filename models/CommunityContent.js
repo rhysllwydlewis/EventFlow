@@ -454,14 +454,14 @@ const SEED_CATEGORIES = Object.freeze([
   {
     slug: 'ask-verified-suppliers',
     name: 'Ask approved suppliers',
-    description: 'Questions answered by approved EventFlow suppliers in their field.',
+    description: 'Questions answered by approved Event-Flow.co.uk suppliers in their field.',
     icon: '💬',
     order: 180,
   },
   {
     slug: 'marketplace-help-and-wanted',
     name: 'Marketplace help & wanted items',
-    description: 'Buying and selling safely through the EventFlow marketplace.',
+    description: 'Buying and selling safely through the Event-Flow.co.uk marketplace.',
     icon: '🏷️',
     order: 190,
     marketplaceSafetyNotice: true,
@@ -475,8 +475,9 @@ const SEED_CATEGORIES = Object.freeze([
   },
   {
     slug: 'feedback-to-eventflow',
-    name: 'Feedback to EventFlow',
-    description: 'Product questions, bug reports and ideas. The EventFlow team replies here.',
+    name: 'Feedback to Event-Flow.co.uk',
+    description:
+      'Product questions, bug reports and ideas. The Event-Flow.co.uk team replies here.',
     icon: '📣',
     order: 210,
     officialSupport: true,

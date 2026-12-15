@@ -38,7 +38,7 @@ function addPilotBanner(html, supplierId) {
       }
     </style>
     <aside id="supplier-bot-unclaimed-banner" role="status">
-      <span class="sbub-full">Unclaimed profile · This business has not claimed or verified this EventFlow profile yet.</span>
+      <span class="sbub-full">Unclaimed profile · This business has not claimed or verified this Event-Flow.co.uk profile yet.</span>
       <span class="sbub-short">Unclaimed profile — not yet verified.</span>
       <a href="${claimHref}" rel="nofollow">Is this your business? Claim it</a>
     </aside>`;

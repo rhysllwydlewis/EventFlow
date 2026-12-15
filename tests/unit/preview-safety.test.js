@@ -39,7 +39,7 @@ describe('isPreviewEnvironment: exact matching rule /^EventFlow-pr-\\d+$/i', () 
     ['production'],
     ['Production'],
     ['staging'],
-    ['EventFlow'],
+    ['Event-Flow.co.uk'],
     ['EventFlow-production'],
     ['EventFlow-pr-'],
     ['EventFlow-pr-12x'],

@@ -26,7 +26,7 @@ const ADMIN_PAGE = read('public/admin-settings.html');
 const HEADER_HTML = `
   <header class="ef-header">
     <div class="ef-container"><div class="ef-header-content">
-      <a href="/" class="ef-brand"><span class="ef-brand-text">EventFlow</span></a>
+      <a href="/" class="ef-brand"><span class="ef-brand-text">Event-Flow.co.uk</span></a>
       <nav><a class="ef-nav-link" href="/start">Plan</a></nav>
     </div></div>
   </header>`;

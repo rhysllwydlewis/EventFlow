@@ -29,7 +29,7 @@ class SEOHelper {
       description:
         'Find suppliers, build your plan and keep everything in one place — beautifully simple on mobile and desktop.',
       keywords: 'event planning, wedding planning, suppliers, venues, catering',
-      author: 'EventFlow',
+      author: 'Event-Flow.co.uk',
       type: 'website',
       image: '/assets/images/eventflow-og-image.png?v=5',
       twitterCard: 'summary_large_image',
@@ -48,8 +48,10 @@ class SEOHelper {
     if (includeSiteName) {
       // Avoid double-branding: skip the suffix when the title already ends with
       // "— EventFlow" / "| EventFlow" (any case) or starts with "EventFlow —".
-      const alreadyBranded = /[—|]\s*eventflow\s*$/i.test(title) || /^eventflow\s*[—]/i.test(title);
-      fullTitle = alreadyBranded ? title : `${title} — EventFlow`;
+      const alreadyBranded =
+        /[—|]\s*(event-flow\.co\.uk|eventflow)\s*$/iu.test(title) ||
+        /^(event-flow\.co\.uk|eventflow)\s*[—]/iu.test(title);
+      fullTitle = alreadyBranded ? title : `${title} — Event-Flow.co.uk`;
     } else {
       fullTitle = title;
     }

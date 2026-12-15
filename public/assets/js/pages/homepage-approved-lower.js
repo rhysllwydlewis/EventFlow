@@ -294,10 +294,10 @@
     section.className = 'ef-approved-benefits-section';
     section.innerHTML = `
       <div class="container">
-        <div class="ef-approved-benefits" aria-label="EventFlow benefits">
+        <div class="ef-approved-benefits" aria-label="Event-Flow.co.uk benefits">
           <article>
             <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg></span>
-            <div><h3>Suppliers opening in stages</h3><p>New suppliers are joining as EventFlow expands across the UK.</p></div>
+            <div><h3>Suppliers opening in stages</h3><p>New suppliers are joining as Event-Flow.co.uk expands across the UK.</p></div>
           </article>
           <article>
             <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path></svg></span>
@@ -322,7 +322,7 @@
       <div class="container">
         <div class="ef-approved-heading">
           <span class="ef-approved-kicker">Early access</span>
-          <h2>EventFlow is opening across the UK</h2>
+          <h2>Event-Flow.co.uk is opening across the UK</h2>
           <p>Start planning now. Browse available suppliers, keep your ideas in one place, and manage enquiries all in one secure platform.</p>
         </div>
         <div class="ef-approved-step-grid">
@@ -621,7 +621,7 @@
           <div class="ef-approved-supplier-copy">
             <span class="ef-approved-kicker">For Suppliers</span>
             <h2>Are you an event supplier?</h2>
-            <p>Join EventFlow and connect with customers planning their next event. Get discovered by people actively looking for services like yours, with no commission on bookings.</p>
+            <p>Join Event-Flow.co.uk and connect with customers planning their next event. Get discovered by people actively looking for services like yours, with no commission on bookings.</p>
             <div class="ef-approved-supplier-benefits">
               <article><span aria-hidden="true">✓</span><div><h3>No Commission</h3><p>Keep 100% of your booking fees.</p></div></article>
               <article><span aria-hidden="true">✓</span><div><h3>Verified Leads</h3><p>Connect with serious customers.</p></div></article>
@@ -630,7 +630,7 @@
             <div class="ef-approved-supplier-actions"><a href="/pricing">Join as a Supplier</a><a href="/for-suppliers">Learn more</a></div>
           </div>
           <img src="/assets/images/hero-video-poster-960.webp" alt="Event supplier preparing floral arrangements" loading="lazy">
-          <div class="ef-approved-supplier-stats" aria-label="EventFlow supplier features">
+          <div class="ef-approved-supplier-stats" aria-label="Event-Flow.co.uk supplier features">
             <article><strong>Growing network</strong><span>Across the UK</span></article>
             <article><strong>100%</strong><span>Your booking fees</span></article>
             <article><strong>Direct</strong><span>Customer enquiries</span></article>

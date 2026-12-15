@@ -101,7 +101,7 @@ describe('public supplier SEO routes', () => {
     const response = await request(app).get(`/supplier/${slug}`).expect(200);
 
     expect(slug).toMatch(/^dragon-events-wales--[a-f0-9]{16}$/);
-    expect(response.text).toContain('Dragon Events Wales | Photography | EventFlow');
+    expect(response.text).toContain('Dragon Events Wales | Photography | Event-Flow.co.uk');
     expect(response.text).toContain('Legacy supplier profile description.');
   });
 

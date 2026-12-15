@@ -91,7 +91,7 @@ function applyMeta(html, meta) {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:site_name" content="EventFlow" />`,
+    '<meta property="og:site_name" content="Event-Flow.co.uk" />',
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
 
@@ -303,16 +303,17 @@ router.get(['/community', '/community.html'], publicReadLimiter, async (req, res
 
     const html = applyContent(
       applyMeta(shell, {
-        title: 'EventFlow Community — event planning questions and advice',
+        title: 'Event-Flow.co.uk Community — event planning questions and advice',
         description:
-          'Ask questions, share experiences and get practical advice from people planning weddings, parties, corporate events and more, plus approved EventFlow supplier listings.',
+          'Ask questions, share experiences and get practical advice from people planning weddings, parties, corporate events and more, plus approved Event-Flow.co.uk supplier listings.',
         canonical: `${BASE_URL}/community`,
         structuredData: {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'EventFlow Community',
+          name: 'Event-Flow.co.uk Community',
           url: `${BASE_URL}/community`,
-          description: 'Event planning questions, answers and advice from the EventFlow community.',
+          description:
+            'Event planning questions, answers and advice from the Event-Flow.co.uk community.',
         },
       }),
       content
@@ -385,7 +386,7 @@ router.get(['/community/discussions'], publicReadLimiter, async (req, res, next)
     const canonical = `${BASE_URL}/community/discussions${page > 1 ? `?page=${page}` : ''}`;
     const content = `
       ${fallbackHeading(shell, 'All discussions')}
-      <p>Every published discussion in the EventFlow Community, most recently active first.</p>
+      <p>Every published discussion in the Event-Flow.co.uk Community, most recently active first.</p>
       ${renderDiscussionList(cards)}
       <p class="ef-community-pagination">Page ${page} of ${totalPages}</p>
     `;
@@ -396,10 +397,10 @@ router.get(['/community/discussions'], publicReadLimiter, async (req, res, next)
         applyMeta(shell, {
           title:
             page > 1
-              ? `All discussions (page ${page}) — EventFlow Community`
-              : 'All discussions — EventFlow Community',
+              ? `All discussions (page ${page}) — Event-Flow.co.uk Community`
+              : 'All discussions — Event-Flow.co.uk Community',
           description:
-            'Browse every discussion in the EventFlow Community. Filter by category, event type, UK region, freshness and whether a question has been answered.',
+            'Browse every discussion in the Event-Flow.co.uk Community. Filter by category, event type, UK region, freshness and whether a question has been answered.',
           canonical,
           noindex: !indexable,
           // Page one is the bare URL, not `?page=1`: pointing rel=prev at a
@@ -443,49 +444,49 @@ const SIMPLE_PAGES = [
   {
     routes: ['/community/new'],
     file: 'community-new.html',
-    title: 'Start a discussion — EventFlow Community',
-    description: 'Start a new discussion in the EventFlow Community.',
+    title: 'Start a discussion — Event-Flow.co.uk Community',
+    description: 'Start a new discussion in the Event-Flow.co.uk Community.',
     canonical: '/community/new',
     noindex: true,
   },
   {
     routes: ['/community/search'],
     file: 'community-search.html',
-    title: 'Search — EventFlow Community',
-    description: 'Search discussions, replies and members across the EventFlow Community.',
+    title: 'Search — Event-Flow.co.uk Community',
+    description: 'Search discussions, replies and members across the Event-Flow.co.uk Community.',
     canonical: '/community/search',
     noindex: true,
   },
   {
     routes: ['/community/saved'],
     file: 'community-saved.html',
-    title: 'Saved discussions — EventFlow Community',
-    description: 'Discussions you have saved in the EventFlow Community.',
+    title: 'Saved discussions — Event-Flow.co.uk Community',
+    description: 'Discussions you have saved in the Event-Flow.co.uk Community.',
     canonical: '/community/saved',
     noindex: true,
   },
   {
     routes: ['/community/following'],
     file: 'community-following.html',
-    title: 'Following — EventFlow Community',
-    description: 'Categories and discussions you follow in the EventFlow Community.',
+    title: 'Following — Event-Flow.co.uk Community',
+    description: 'Categories and discussions you follow in the Event-Flow.co.uk Community.',
     canonical: '/community/following',
     noindex: true,
   },
   {
     routes: ['/community/guidelines'],
     file: 'community-guidelines.html',
-    title: 'Community guidelines — EventFlow',
+    title: 'Community guidelines — Event-Flow.co.uk',
     description:
-      'The rules for taking part in the EventFlow Community, including our supplier code of conduct and how moderation works.',
+      'The rules for taking part in the Event-Flow.co.uk Community, including our supplier code of conduct and how moderation works.',
     canonical: '/community/guidelines',
   },
   {
     routes: ['/community/help'],
     file: 'community-help.html',
-    title: 'Community help and appeals — EventFlow',
+    title: 'Community help and appeals — Event-Flow.co.uk',
     description:
-      'How to report content, how moderation decisions are made, and how to appeal a decision in the EventFlow Community.',
+      'How to report content, how moderation decisions are made, and how to appeal a decision in the Event-Flow.co.uk Community.',
     canonical: '/community/help',
   },
 ];
@@ -577,10 +578,10 @@ router.get('/community/category/:slug', publicReadLimiter, async (req, res, next
       res,
       applyContent(
         applyMeta(shell, {
-          title: `${category.name} — EventFlow Community`,
+          title: `${category.name} — Event-Flow.co.uk Community`,
           description:
             category.description ||
-            `Discussions about ${category.name.toLowerCase()} in the EventFlow Community.`,
+            `Discussions about ${category.name.toLowerCase()} in the Event-Flow.co.uk Community.`,
           canonical,
           noindex: !indexable,
           prev: page > 1 ? `${BASE_URL}/community/category/${slug}?page=${page - 1}` : null,
@@ -628,7 +629,7 @@ function discussionStructuredData(discussion, replies, canonical) {
     dateModified: discussion.lastActivityAt || discussion.createdAt,
     author: {
       '@type': 'Person',
-      name: (discussion.author && discussion.author.displayName) || 'EventFlow member',
+      name: (discussion.author && discussion.author.displayName) || 'Event-Flow.co.uk member',
     },
     articleBody: community.buildExcerpt(discussion.bodyText, 500),
     interactionStatistic: [
@@ -744,8 +745,8 @@ router.get(
       const repliesHtml = replies
         .map(
           reply => `<article class="ef-community-reply" id="reply-${escapeHtml(reply.id)}">
-            <h3>${escapeHtml((reply.author || {}).displayName || 'EventFlow member')}${
-              reply.isOfficialAnswer ? ' — official EventFlow answer' : ''
+            <h3>${escapeHtml((reply.author || {}).displayName || 'Event-Flow.co.uk member')}${
+              reply.isOfficialAnswer ? ' — official Event-Flow.co.uk answer' : ''
             }${reply.isHelpfulAnswer ? ' — marked helpful' : ''}</h3>
             ${
               reply.supplierDisclosure && reply.supplierDisclosure.selfRecommendation
@@ -768,7 +769,7 @@ router.get(
         ${ageNotice}
         ${lockedNotice}
         <p class="ef-community-card__meta">Started by ${escapeHtml(
-          (discussion.author || {}).displayName || 'EventFlow member'
+          (discussion.author || {}).displayName || 'Event-Flow.co.uk member'
         )} on ${escapeHtml(new Date(discussion.createdAt).toISOString().slice(0, 10))}${
           contextBits ? ` · ${contextBits}` : ''
         }</p>
@@ -781,7 +782,7 @@ router.get(
         res,
         applyContent(
           applyMeta(shell, {
-            title: `${discussion.title} — EventFlow Community`,
+            title: `${discussion.title} — Event-Flow.co.uk Community`,
             description: community.buildExcerpt(discussion.bodyText, 155),
             canonical,
             ogType: 'article',
@@ -845,8 +846,8 @@ router.get('/community/member/:handle', publicReadLimiter, async (req, res, next
       res,
       applyContent(
         applyMeta(shell, {
-          title: `${handle} — EventFlow Community`,
-          description: `Community profile for ${handle} on EventFlow.`,
+          title: `${handle} — Event-Flow.co.uk Community`,
+          description: `Community profile for ${handle} on Event-Flow.co.uk.`,
           canonical: `${BASE_URL}/community/member/${handle}`,
           ogType: 'profile',
           noindex: !hasActivity,
@@ -872,7 +873,7 @@ router.get(['/admin/community', '/admin-community'], apiLimiter, async (req, res
     res,
     applyContent(
       applyMeta(shell, {
-        title: 'Community centre — EventFlow admin',
+        title: 'Community centre — Event-Flow.co.uk admin',
         description: 'Moderation, categories, reports and community health.',
         canonical: `${BASE_URL}/admin/community`,
         noindex: true,

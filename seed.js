@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const logger = require('./utils/logger');
+const { logSafe } = require('./utils/logSafe');
 const dbUnified = require('./db-unified');
 const { uid } = require('./store');
 const { priceFields } = require('./utils/packagePrice');
@@ -26,7 +27,7 @@ async function getPexelsPhoto(query, size = 'medium', fallback = '') {
     }
     return fallback;
   } catch (error) {
-    logger.warn(`Failed to fetch Pexels photo for "${query}":`, error.message);
+    logger.warn(`Failed to fetch Pexels photo for "${logSafe(query)}":`, logSafe(error.message));
     return fallback;
   }
 }
@@ -128,7 +129,7 @@ async function seed(options = {}) {
       if (!ownerExists) {
         const owner = {
           id: uid('usr'),
-          name: 'EventFlow Owner',
+          name: 'Event-Flow.co.uk Owner',
           email: ownerEmail.toLowerCase(), // normalise so findOne({ email }) exact-match works
           role: 'admin',
           passwordHash: bcrypt.hashSync(ownerPassword, 10),

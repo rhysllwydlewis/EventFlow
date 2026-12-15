@@ -6,6 +6,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  // Links such as "Report outdated" on the guides open this form with the
+  // subject and message already filled in. Only plain text is ever set.
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const presetSubject = params.get('subject');
+    const presetMessage = params.get('message');
+    const subjectField = document.getElementById('contact-subject');
+    const messageField = document.getElementById('contact-message');
+    if (presetSubject && subjectField && !subjectField.value) {
+      subjectField.value = presetSubject.slice(0, 150);
+    }
+    if (presetMessage && messageField && !messageField.value) {
+      messageField.value = presetMessage.slice(0, 2000);
+    }
+  } catch {
+    // A malformed address leaves the form empty, which is fine.
+  }
+
   // Handle async widget initialisation: show a loading placeholder until the
   // altcha-widget custom element is defined, then replace it with a live widget.
   const altchaContainer = document.getElementById('contact-altcha-container');

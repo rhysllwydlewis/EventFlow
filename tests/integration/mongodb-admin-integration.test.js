@@ -101,7 +101,7 @@ describe('MongoDB Integration — db-unified CRUD with mocked MongoDB', () => {
         {
           id: 'system',
           maintenance: { enabled: false, message: '' },
-          siteName: 'EventFlow',
+          siteName: 'Event-Flow.co.uk',
         },
       ]),
       audit_logs: makeMongoCollectionMock([]),
@@ -451,7 +451,7 @@ describe('MongoDB Integration — Settings Collection (special handling)', () =>
   beforeEach(() => {
     settingsStore = {
       maintenance: { enabled: false, message: '' },
-      siteName: 'EventFlow',
+      siteName: 'Event-Flow.co.uk',
       featureFlags: { newUI: true },
     };
 

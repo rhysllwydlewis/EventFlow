@@ -779,10 +779,7 @@ router.get(
       ]);
 
       res.setHeader('Content-Type', 'application/json');
-      res.setHeader(
-        'Content-Disposition',
-        'attachment; filename="eventflow-community-export.json"'
-      );
+      res.setHeader('Content-Disposition', 'attachment; filename="ef-community-export.json"');
       res.json({
         exportedAt: new Date().toISOString(),
         discussions: (discussions || []).map(community.stripInternalFields),

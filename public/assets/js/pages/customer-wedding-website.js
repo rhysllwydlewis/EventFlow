@@ -1087,7 +1087,7 @@
     ).join('');
     return `<div class="ww-shell">
       <aside class="ww-side">
-        <div class="ww-brand"><span class="ww-brand__mark">${icon('heart', 18)}</span><div><p class="ww-brand__eyebrow">EventFlow</p><h2 class="ww-brand__title" id="ww-app-title">Wedding Website &amp; RSVPs</h2></div></div>
+        <div class="ww-brand"><span class="ww-brand__mark">${icon('heart', 18)}</span><div><p class="ww-brand__eyebrow">Event-Flow.co.uk</p><h2 class="ww-brand__title" id="ww-app-title">Wedding Website &amp; RSVPs</h2></div></div>
         <nav class="ww-nav" role="tablist" aria-orientation="vertical" aria-label="Wedding Website sections">${nav}</nav>
         <p class="ww-side__note">${icon('lock', 14)}<span>Private to you. Guests only see what you publish.</span></p>
       </aside>

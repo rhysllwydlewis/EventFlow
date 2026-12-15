@@ -45,7 +45,7 @@ function loadHandler(fetchImplementation) {
 }
 
 describe('global network error scope', () => {
-  it('does not present a third-party request failure as an EventFlow outage', async () => {
+  it('does not present a third-party request failure as an Event-Flow.co.uk outage', async () => {
     const nativeFetch = jest.fn().mockRejectedValue(new TypeError('Failed to fetch'));
     const context = loadHandler(nativeFetch);
 
@@ -57,7 +57,7 @@ describe('global network error scope', () => {
     expect(context.captureException).not.toHaveBeenCalled();
   });
 
-  it('still reports a failed EventFlow API request', async () => {
+  it('still reports a failed Event-Flow.co.uk API request', async () => {
     const nativeFetch = jest.fn().mockRejectedValue(new TypeError('Failed to fetch'));
     const context = loadHandler(nativeFetch);
 

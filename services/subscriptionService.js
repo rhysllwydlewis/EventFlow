@@ -77,8 +77,8 @@ async function sendPlanChangeEmail(userId, kind, templateData) {
       kind === 'upgraded' ? 'subscription-upgraded' : 'subscription-downgrade-scheduled';
     const subject =
       kind === 'upgraded'
-        ? 'Your EventFlow plan has been upgraded'
-        : 'Your EventFlow plan change has been scheduled';
+        ? 'Your Event-Flow.co.uk plan has been upgraded'
+        : 'Your Event-Flow.co.uk plan change has been scheduled';
     await postmark.sendMail({
       to: user.email,
       subject,

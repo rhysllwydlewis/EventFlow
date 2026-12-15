@@ -19,6 +19,7 @@
 
 const jwt = require('jsonwebtoken');
 const logger = require('./logger');
+const { logSafe } = require('./logSafe');
 const crypto = require('crypto');
 
 // Configuration
@@ -78,8 +79,8 @@ function generateVerificationToken(user, options = {}) {
     algorithm: 'HS256',
   });
 
-  logger.info(`🔐 Generated ${type} token for ${maskEmail(user.email)}`);
-  logger.info(`   User ID: ${user.id}`);
+  logger.info(`🔐 Generated ${logSafe(type)} token for ${logSafe(maskEmail(user.email))}`);
+  logger.info(`   User ID: ${logSafe(user.id)}`);
   logger.info(`   Expires: ${expiresInHours}h`);
   logger.info(`   Version: ${TOKEN_VERSION}`);
 

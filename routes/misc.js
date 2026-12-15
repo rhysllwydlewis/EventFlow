@@ -52,7 +52,7 @@ router.get('/tools/qr.png', async (req, res) => {
     if (url.origin !== origin || !url.pathname.startsWith('/wedding/')) {
       return res
         .status(400)
-        .json({ error: 'QR codes are only available for EventFlow wedding links.' });
+        .json({ error: 'QR codes are only available for Event-Flow.co.uk wedding links.' });
     }
 
     const png = await QRCode.toBuffer(url.toString(), {

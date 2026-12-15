@@ -196,8 +196,8 @@
         notice.dataset.tone = '';
         notice.textContent =
           currentSupplier && currentSupplier.publicCalendarPublisherOverride === true
-            ? 'An administrator has allowed you to publish public events. They appear on the EventFlow public calendar. Your private entries stay private.'
-            : 'You can publish public events to the EventFlow public calendar and manage the ones you created. Your private entries stay private.';
+            ? 'An administrator has allowed you to publish public events. They appear on the Event-Flow.co.uk public calendar. Your private entries stay private.'
+            : 'You can publish public events to the Event-Flow.co.uk public calendar and manage the ones you created. Your private entries stay private.';
       }
       publisherBtns.forEach(el => {
         el.hidden = false;

@@ -183,7 +183,7 @@ window.__EF_PAGE__ = 'support';
             .map(
               reply => `
             <div class="reply-item ${reply.isStaff || reply.authorRole === 'admin' ? 'reply-staff' : 'reply-user'}">
-              <div class="reply-meta">${reply.isStaff || reply.authorRole === 'admin' ? '🛡 EventFlow Support' : '👤 You'} &nbsp;·&nbsp; ${fmtDate(reply.createdAt)}</div>
+              <div class="reply-meta">${reply.isStaff || reply.authorRole === 'admin' ? '🛡 Event-Flow.co.uk Support' : '👤 You'} &nbsp;·&nbsp; ${fmtDate(reply.createdAt)}</div>
               <div style="white-space:pre-wrap;">${escHtml(reply.message || reply.content || '')}</div>
             </div>
           `

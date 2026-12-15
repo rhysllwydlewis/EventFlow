@@ -13,7 +13,7 @@ const PACKAGE_TEMPLATE = `<!doctype html>
     <h2>Package not found</h2>
   </div>
   <div id="package-content" style="display: none;"></div>
-  <script src="/assets/js/pages/package-init.js?v=19.2.1"></script>
+  <script src="/assets/js/pages/package-init.js?v=19.2.2"></script>
 </body>
 </html>`;
 
@@ -29,7 +29,7 @@ const EVENT_TEMPLATE = `<!doctype html>
       <div class="skeleton-event-detail" aria-hidden="true">loading…</div>
     </article>
   </main>
-  <script src="/assets/js/pages/event-detail-init.js?v=18.3.1" defer></script>
+  <script src="/assets/js/pages/event-detail-init.js?v=18.3.2" defer></script>
 </body>
 </html>`;
 
@@ -52,7 +52,7 @@ describe('renderStaticNotFound', () => {
 
   test('returns null instead of serving a live-scripted page when the package bootstrap markup is unrecognised', () => {
     const changedTemplate = PACKAGE_TEMPLATE.replace(
-      '<script src="/assets/js/pages/package-init.js?v=19.2.1"></script>',
+      '<script src="/assets/js/pages/package-init.js?v=19.2.2"></script>',
       '<script type="module" src="/assets/js/pages/package-init.mjs"></script>'
     );
     expect(renderStaticNotFound(changedTemplate, 'package')).toBeNull();
@@ -60,7 +60,7 @@ describe('renderStaticNotFound', () => {
 
   test('returns null instead of serving a live-scripted page when the event bootstrap markup is unrecognised', () => {
     const changedTemplate = EVENT_TEMPLATE.replace(
-      '<script src="/assets/js/pages/event-detail-init.js?v=18.3.1" defer></script>',
+      '<script src="/assets/js/pages/event-detail-init.js?v=18.3.2" defer></script>',
       '<script type="module" src="/assets/js/pages/event-detail-init.mjs"></script>'
     );
     expect(renderStaticNotFound(changedTemplate, 'event')).toBeNull();

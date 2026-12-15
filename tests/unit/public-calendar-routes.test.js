@@ -880,6 +880,39 @@ describe('Public calendar lifecycle, richer fields, export and publishing reques
     expect(res.body.events[0].slug).toMatch(/^spring-wedding-fayre-/);
   });
 
+  it('finds events by county or postcode through the location filter', async () => {
+    const published = { ...SAMPLE_EVENT, status: 'published' };
+    setupReadMock({
+      events: [
+        {
+          ...published,
+          id: 'pce_north',
+          title: 'North Fayre',
+          county: 'Greater Manchester',
+          postcode: 'M1 1AE',
+        },
+        {
+          ...published,
+          id: 'pce_south',
+          title: 'South Fayre',
+          county: 'Kent',
+          postcode: 'CT1 2AA',
+        },
+      ],
+    });
+
+    const byCounty = await request(app)
+      .get('/api/public-calendar/events')
+      .query({ location: 'greater manchester', includePast: 'true' });
+    expect(byCounty.status).toBe(200);
+    expect(byCounty.body.events.map(e => e.id)).toEqual(['pce_north']);
+
+    const byPostcode = await request(app)
+      .get('/api/public-calendar/events')
+      .query({ location: 'ct1 2aa', includePast: 'true' });
+    expect(byPostcode.body.events.map(e => e.id)).toEqual(['pce_south']);
+  });
+
   it('supports richer event fields on creation', async () => {
     setupReadMock({ events: [], suppliers: [PUBLISHER_SUPPLIER_DOC] });
     const res = await withAuth(

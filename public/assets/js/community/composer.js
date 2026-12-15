@@ -52,7 +52,7 @@
     if (!viewer) {
       root.innerHTML = `<div class="efc-notice efc-notice--info">
         <${headingTag} id="efc-composer-title">Start a discussion</${headingTag}>
-        <p>You need an EventFlow account to post. Anyone can read the community.</p>
+        <p>You need an Event-Flow.co.uk account to post. Anyone can read the community.</p>
         <p><a class="btn btn-primary" href="/auth?next=/community/new">Log in or join</a></p>
       </div>`;
       return;
@@ -60,7 +60,7 @@
     if (!viewer.emailVerified) {
       root.innerHTML = `<div class="efc-notice" role="alert">
         <${headingTag} id="efc-composer-title">Verify your email first</${headingTag}>
-        <p>Check your inbox for the EventFlow verification link, then come back and post.</p>
+        <p>Check your inbox for the Event-Flow.co.uk verification link, then come back and post.</p>
       </div>`;
       return;
     }
@@ -115,7 +115,7 @@
         ${
           !viewer.adultDeclared
             ? `<div class="efc-notice efc-notice--age" role="note" id="efc-adult">
-                <p class="efc-notice__title"><strong>EventFlow is an 18+ service.</strong></p>
+                <p class="efc-notice__title"><strong>Event-Flow.co.uk is an 18+ service.</strong></p>
                 <label class="efc-check" for="efc-adult-confirm">
                   <input type="checkbox" id="efc-adult-confirm" />
                   <span>I confirm I am 18 or over.</span>
@@ -277,12 +277,12 @@
     }
     if (category.marketplaceSafetyNotice) {
       parts.push(
-        '<p><strong>Buying or selling?</strong> List it on the <a href="/marketplace">EventFlow marketplace</a> so you keep its protections. Do not arrange private sales in a thread.</p>'
+        '<p><strong>Buying or selling?</strong> List it on the <a href="/marketplace">Event-Flow.co.uk marketplace</a> so you keep its protections. Do not arrange private sales in a thread.</p>'
       );
     }
     if (category.officialSupport) {
       parts.push(
-        '<p>The EventFlow team reads this category. If your question involves your account details, we will move it to a private support ticket rather than answer here.</p>'
+        '<p>The Event-Flow.co.uk team reads this category. If your question involves your account details, we will move it to a private support ticket rather than answer here.</p>'
       );
     }
     target.innerHTML = parts.length

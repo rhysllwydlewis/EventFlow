@@ -66,7 +66,7 @@ describe('canonical skeleton loader contract', () => {
     expect(css).toMatch(/\.skeleton,\s*\.skeleton-card,/);
   });
 
-  it('does not override EventFlow light mode from the operating-system preference', () => {
+  it('does not override Event-Flow.co.uk light mode from the operating-system preference', () => {
     expect(css).not.toContain('@media (prefers-color-scheme: dark)');
   });
 });

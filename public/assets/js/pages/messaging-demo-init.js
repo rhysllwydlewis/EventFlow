@@ -1,7 +1,7 @@
 // Legacy messaging.js has been removed – this demo page is superseded by Messenger v4.
 // Navigate to /messenger/ for the current messaging experience.
 console.info(
-  '[EventFlow] messaging-demo.html: legacy messaging.js removed. Use /messenger/ instead.'
+  '[Event-Flow.co.uk] messaging-demo.html: legacy messaging.js removed. Use /messenger/ instead.'
 );
 
 // Stub functions so demo buttons do not throw

@@ -9,6 +9,7 @@ const express = require('express');
 const { ObjectId } = require('mongodb');
 const multer = require('multer');
 const path = require('path');
+const { resolveInside } = require('../utils/safePath');
 const fs = require('fs').promises;
 const crypto = require('crypto');
 const { writeLimiter, messengerReadLimiter } = require('../middleware/rateLimits');
@@ -18,7 +19,13 @@ const { MESSENGER_CONTACT_SEARCHABLE_ROLES } = require('../utils/messengerContex
 const NotificationService = require('../services/notification.service');
 const messengerMetrics = require('../services/messengerMetrics');
 const { setQueueContext } = require('../services/queue');
-const { validateMessengerAttachment } = require('../utils/messengerAttachmentValidation');
+const {
+  createQuarantineStorage,
+  validateQuarantinedAttachment,
+  moveQuarantined,
+  discardQuarantined,
+  cleanupQuarantineOnClose,
+} = require('../utils/uploadQuarantine');
 
 // Returns true if a string looks like an email address — used to prevent
 // email addresses from being stored as participant display names.
@@ -135,8 +142,9 @@ function applyCsrfProtection(req, res, next) {
   return csrfProtection(req, res, next);
 }
 
-// Configure multer for attachments
-const attachmentStorage = multer.memoryStorage();
+// Configure multer for attachments: uploads land in a private holding folder and are only moved
+// into the public uploads folder once they have passed validation.
+const attachmentStorage = createQuarantineStorage();
 
 function createBadAttachmentError(reason) {
   const error = new Error(reason || 'Invalid attachment');
@@ -151,16 +159,17 @@ async function persistValidatedMessengerAttachments(files, options = {}) {
     return [];
   }
 
-  // Validate every in-memory multer file before creating directories or writing
-  // bytes. This prevents spoofed/oversized files from leaving partial uploads
-  // behind when a later file in the batch fails validation.
-  const validatedFiles = incomingFiles.map(file => {
-    const validation = validateMessengerAttachment(file);
+  // Check every held upload before moving any of them. This prevents spoofed/oversized files
+  // from leaving partial uploads behind when a later file in the batch fails validation.
+  const validatedFiles = [];
+  for (const file of incomingFiles) {
+    const validation = await validateQuarantinedAttachment(file, options);
     if (!validation.ok) {
+      await discardQuarantined(incomingFiles, options);
       throw createBadAttachmentError(validation.reason);
     }
-    return { file, validation };
-  });
+    validatedFiles.push({ file, validation });
+  }
 
   const fsImpl = options.fsImpl || fs;
   const cryptoImpl = options.cryptoImpl || crypto;
@@ -171,8 +180,11 @@ async function persistValidatedMessengerAttachments(files, options = {}) {
   for (const { file, validation } of validatedFiles) {
     const ext = validation.extension;
     const filename = `${cryptoImpl.randomBytes(16).toString('hex')}${ext}`;
-    const filepath = path.join(uploadsDir, filename);
-    await fsImpl.writeFile(filepath, file.buffer);
+    const filepath = resolveInside(uploadsDir, filename);
+    if (!filepath) {
+      throw new Error('Attachment path is outside the uploads folder');
+    }
+    await moveQuarantined(file, filepath, options);
 
     attachments.push({
       url: `/uploads/messenger/${filename}`,
@@ -877,6 +889,7 @@ router.post(
   applyRequireApprovedSupplier,
   applyCsrfProtection,
   writeLimiter,
+  cleanupQuarantineOnClose,
   upload.array('attachments', 10),
   async (req, res) => {
     const startMs = Date.now();
@@ -1604,7 +1617,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
     // Conversations with messageCount 0 were created but abandoned —
     // they should not appear in the admin moderation view.
     const query = { messageCount: { $gt: 0 } };
-    if (search && search.trim()) {
+    if (search?.trim()) {
       const escapedSearch = search
         .substring(0, 200)
         .trim()
@@ -1642,7 +1655,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
       collection.countDocuments(query),
     ]);
 
-    res.json({
+    return res.json({
       success: true,
       conversations: conversations.map(conversation => ({
         ...conversation,
@@ -1652,7 +1665,7 @@ router.get('/admin/conversations', applyAuthRequired, messengerReadLimiter, asyn
     });
   } catch (error) {
     logger.error('Admin: error listing conversations:', error);
-    res.status(500).json({ error: 'Failed to list conversations' });
+    return res.status(500).json({ error: 'Failed to list conversations' });
   }
 });
 
@@ -1673,14 +1686,14 @@ router.get('/admin/conversations/:id', applyAuthRequired, writeLimiter, async (r
 
     const conversation = await (await getMessengerService()).getConversationAsAdmin(id);
 
-    res.json({ success: true, conversation });
+    return res.json({ success: true, conversation });
   } catch (error) {
     logger.error('Admin: error fetching conversation:', error);
     const msg = error.message || '';
     if (msg.includes('not found')) {
       return res.status(404).json({ error: msg });
     }
-    res.status(500).json({ error: 'Failed to fetch conversation' });
+    return res.status(500).json({ error: 'Failed to fetch conversation' });
   }
 });
 
@@ -1718,14 +1731,14 @@ router.get(
 
       const result = await (await getMessengerService()).getMessagesAsAdmin(id, options);
 
-      res.json({ success: true, ...result });
+      return res.json({ success: true, ...result });
     } catch (error) {
       logger.error('Admin: error fetching messages:', error);
       const msg = error.message || '';
       if (msg.includes('not found')) {
         return res.status(404).json({ error: msg });
       }
-      res.status(500).json({ error: 'Failed to fetch messages' });
+      return res.status(500).json({ error: 'Failed to fetch messages' });
     }
   }
 );
@@ -1740,7 +1753,7 @@ router.get('/admin/metrics', applyAuthRequired, writeLimiter, (req, res, next) =
       return res.status(403).json({ error: 'Forbidden: admin access required' });
     }
 
-    res.json({
+    return res.json({
       success: true,
       metrics: messengerMetrics.getAll(),
       collectedAt: new Date().toISOString(),
@@ -1748,7 +1761,7 @@ router.get('/admin/metrics', applyAuthRequired, writeLimiter, (req, res, next) =
     });
   } catch (error) {
     logger.error('Admin: error fetching metrics:', error);
-    next(error);
+    return next(error);
   }
 });
 

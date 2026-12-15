@@ -10,7 +10,7 @@ describe('supplier public trust asset wiring', () => {
     const html = fs.readFileSync(path.join(root, 'public/supplier.html'), 'utf8');
 
     expect(html).toContain('id="supplier-profile-public-polish-script"');
-    expect(html).toContain('/assets/js/pages/supplier-profile-public-polish.js?v=2.0.0');
+    expect(html).toContain('/assets/js/pages/supplier-profile-public-polish.js?v=2.0.1');
     expect(html).toContain('/assets/js/pages/supplier-init.js?v=2.0.0');
   });
 

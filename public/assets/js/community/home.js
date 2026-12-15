@@ -344,7 +344,7 @@
             <ul class="efc-side__list">
               <li><a href="/community/guidelines">Community guidelines</a></li>
               <li><a href="/community/help">Reporting and appeals</a></li>
-              <li><a href="/guides">EventFlow guides</a></li>
+              <li><a href="/guides">Event-Flow.co.uk guides</a></li>
             </ul>
           </section>
         </aside>

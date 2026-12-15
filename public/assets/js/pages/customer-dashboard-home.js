@@ -459,7 +459,7 @@
   /** The one-line greeting under the page heading for the focus plan. */
   function ledeFor(plan, atLimit) {
     if (!plan) {
-      return 'Start with a plan and EventFlow will keep your budget, guests and suppliers together.';
+      return 'Start with a plan and Event-Flow.co.uk will keep your budget, guests and suppliers together.';
     }
     const name = planName(plan);
     const date = planDate(plan);

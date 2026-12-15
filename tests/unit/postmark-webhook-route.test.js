@@ -63,7 +63,7 @@ describe('postmark webhook route', () => {
     jest.clearAllMocks();
   });
 
-  test('normalizes Postmark provider RecordType values to EventFlow statuses', () => {
+  test('normalizes Postmark provider RecordType values to Event-Flow.co.uk statuses', () => {
     const { route } = loadApp();
 
     expect(route.normalizePostmarkPayload({ RecordType: 'Delivery' }).RecordType).toBe('Delivered');

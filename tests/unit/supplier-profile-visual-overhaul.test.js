@@ -12,7 +12,7 @@ const themeCss = read('public/assets/css/supplier-profile-theme.css');
 const categoryCss = read('public/assets/css/supplier-profile-v2.css');
 
 describe('supplier profile visual overhaul contracts', () => {
-  test('resolves the profile accent from explicit mode, legacy values, category, then EventFlow default', () => {
+  test('resolves the profile accent from explicit mode, legacy values, category, then Event-Flow.co.uk default', () => {
     const resolve = supplier => sharedTheme.resolveSupplierTheme(supplier);
     expect(resolve({ themeMode: 'custom', themeColor: '#ec4899' })).toMatchObject({
       accent: '#EC4899',
@@ -87,7 +87,9 @@ describe('supplier profile visual overhaul contracts', () => {
   });
 
   test('replaces generic response claims and emoji detail icons with data-aware polish', () => {
-    expect(themeJs).toContain('Send a message and the supplier will reply through EventFlow.');
+    expect(themeJs).toContain(
+      'Send a message and the supplier will reply through Event-Flow.co.uk.'
+    );
     expect(themeJs).toContain('Typically responds in around');
     expect(themeJs).toContain('icon.innerHTML = DETAIL_ICONS[label]');
     expect(themeCss).toMatch(/\.sp-detail-row__icon svg/);

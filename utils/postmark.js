@@ -50,6 +50,7 @@
 
 const path = require('path');
 const logger = require('./logger');
+const { logSafe } = require('./logSafe');
 const {
   getPreheader,
   renderPlainTextTemplate,
@@ -210,7 +211,7 @@ const CONTROL_CHARS = /[\u0000-\u001f\u007f\u2028\u2029]+/gu;
  */
 function singleLine(value) {
   return String(value === null || value === undefined ? '' : value)
-    .replace(/[\r\n]/g, ' ')
+    .replace(/\n|\r/g, '')
     .replace(CONTROL_CHARS, ' ');
 }
 
@@ -742,11 +743,11 @@ GET /__e2e/mail route.)
 async function sendVerificationEmail(user, verificationToken) {
   const verificationLink = `${APP_BASE_URL}/verify?token=${encodeURIComponent(verificationToken)}`;
 
-  logger.info(`📧 Sending verification email to ${user.email}`);
+  logger.info(`📧 Sending verification email to ${logSafe(user.email)}`);
 
   return sendMail({
     to: user.email,
-    subject: 'Confirm your EventFlow account',
+    subject: 'Confirm your Event-Flow.co.uk account',
     template: 'verification',
     templateData: {
       name: user.name || 'there',
@@ -774,7 +775,7 @@ async function sendPasswordResetEmail(user, resetToken) {
 
   return sendMail({
     to: user.email,
-    subject: 'Reset your EventFlow password',
+    subject: 'Reset your Event-Flow.co.uk password',
     template: 'password-reset',
     templateData: {
       name: user.name || 'there',
@@ -807,7 +808,7 @@ async function sendWelcomeEmail(user) {
 
   return sendMail({
     to: user.email,
-    subject: 'Welcome to EventFlow!',
+    subject: 'Welcome to Event-Flow.co.uk!',
     template: roleTemplate || template,
     templateData: {
       name: user.name || 'there',

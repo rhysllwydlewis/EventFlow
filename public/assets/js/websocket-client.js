@@ -285,7 +285,8 @@
       } else {
         // Fallback to browser notification
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification(notification.title || 'EventFlow', {
+          // skipcq: JS-R1002 - the constructor itself shows the notification
+          new Notification(notification.title || 'Event-Flow.co.uk', {
             body: notification.message,
             icon: '/favicon.svg',
           });

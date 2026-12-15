@@ -43,14 +43,14 @@ const NOT_FOUND_SCRIPT_STRIPPERS = {
 const SAFE_NOT_FOUND_FALLBACK = {
   package:
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-    '<title>Package not found | EventFlow</title></head><body>' +
+    '<title>Package not found | Event-Flow.co.uk</title></head><body>' +
     '<h1>Package not found</h1>' +
     '<p>Sorry, we could not find that package. It may have been updated, removed, or be awaiting approval.</p>' +
     '<p><a href="/suppliers">Browse suppliers</a> · <a href="/">Return home</a></p>' +
     '</body></html>',
   event:
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-    '<title>Event not found | EventFlow</title></head><body>' +
+    '<title>Event not found | Event-Flow.co.uk</title></head><body>' +
     '<h1>Event not found</h1>' +
     '<p>This event is unavailable or no longer public.</p>' +
     '<p><a href="/public-calendar">Back to public calendar</a></p>' +
@@ -117,7 +117,7 @@ function addUnclaimedPackageBanner(html, supplierId) {
   }`;
   const banner = `
     <aside id="supplier-bot-unclaimed-package-banner" role="status" style="margin:0;padding:10px 16px;text-align:center;background:#f3f4f6;color:#374151;border-bottom:1px solid #e5e7eb;font:600 14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-      Unclaimed package · This package belongs to a business that has not claimed or verified its EventFlow profile yet.
+      Unclaimed package · This package belongs to a business that has not claimed or verified its Event-Flow.co.uk profile yet.
       <a href="${claimHref}" rel="nofollow" style="color:#4338ca;text-decoration:underline;margin-left:6px">Is this your business? Claim it</a>
     </aside>`;
   return /<body\b[^>]*>/i.test(html)

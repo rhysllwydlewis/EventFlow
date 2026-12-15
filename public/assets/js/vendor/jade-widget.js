@@ -613,14 +613,14 @@
         e.includes('search') ||
         e.includes('recommend')
         ? {
-            content: `I'm in degraded demo mode. In live mode I can search EventFlow suppliers and website sections. For now, here is the supplier approach I would use for a ${s} in ${o}:
+            content: `I'm in degraded demo mode. In live mode I can search Event-Flow.co.uk suppliers and website sections. For now, here is the supplier approach I would use for a ${s} in ${o}:
 
 - Shortlist 3 options so you can compare like-for-like.
 - Ask for full written quotes, not headline prices.
 - Check insurance, cancellation terms, setup times and what is included.
 - For venues, confirm capacity, access, curfew and wet-weather options.
 
-In live mode, I would return actual supplier or website results from EventFlow where available.`,
+In live mode, I would return actual supplier or website results from Event-Flow.co.uk where available.`,
             quickReplies: [
               'Budget breakdown',
               'Venue checklist',
@@ -2033,9 +2033,9 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     searchSourceLabel(e) {
       switch (e) {
         case 'local-db':
-          return 'EventFlow profile';
+          return 'Event-Flow.co.uk profile';
         case 'eventflow-catalog':
-          return 'EventFlow catalog';
+          return 'Event-Flow.co.uk catalog';
         case 'google-places':
           return 'Google Places';
         case 'serpapi-maps':
@@ -2045,7 +2045,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
         case 'online-search':
           return 'Online fallback';
         default:
-          return 'EventFlow';
+          return 'Event-Flow.co.uk';
       }
     }
     renderMarkdown(e) {

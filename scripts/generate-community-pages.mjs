@@ -79,12 +79,13 @@ const ASSET_VERSIONS = {
   // 18.6.1: core.js's toast fell back to a global showToast that does not exist on admin pages, so
   // moderators saw no feedback; admin.js now also lists in-review/escalated reports and quarantined
   // replies. Without a bump a returning moderator keeps the old copies.
-  '/assets/js/community/core.js': '18.6.1',
+  '/assets/js/community/core.js': '18.6.2',
+  '/assets/js/community/discussions.js': '18.3.1',
   '/assets/js/community/admin.js': '18.6.2',
-  '/assets/js/community/home.js': '18.6.0',
-  '/assets/js/community/thread.js': '18.6.0',
+  '/assets/js/community/home.js': '18.6.1',
+  '/assets/js/community/thread.js': '18.6.1',
   '/assets/js/community/member.js': '18.6.0',
-  '/assets/js/community/composer.js': '18.5.2',
+  '/assets/js/community/composer.js': '18.5.3',
 };
 
 /**
@@ -177,9 +178,9 @@ ${
     <header class="ef-header" role="banner">
       <div class="ef-container">
         <div class="ef-header-content">
-          <a href="/" class="ef-brand" aria-label="EventFlow - Return to homepage">
+          <a href="/" class="ef-brand" aria-label="Event-Flow.co.uk - Return to homepage">
             <div class="ef-logo" aria-hidden="true"><div class="ef-logo-inner"></div></div>
-            <span class="ef-brand-text">EventFlow</span>
+            <span class="ef-brand-text">Event-Flow.co.uk</span>
           </a>
           <nav class="ef-nav-desktop" aria-label="Main navigation">
 ${desktopNav}
@@ -234,7 +235,7 @@ ${page.body}
 
     <footer class="footer" role="contentinfo">
       <div class="container ef-footer-content">
-        <div><strong>EventFlow</strong><br /><span class="small">${page.adminGuard ? 'Admin Panel' : 'Event planning made simple.'}</span></div>
+        <div><strong>Event-Flow.co.uk</strong><br /><span class="small">${page.adminGuard ? 'Admin Panel' : 'Event planning made simple.'}</span></div>
         <div class="small">
 ${
   page.adminGuard
@@ -307,17 +308,17 @@ ${
       </button>
     </nav>
 
-    <script src="/assets/js/components/eventflow-footer.js?v=4" defer></script>
+    <script src="/assets/js/components/eventflow-footer.js?v=6" defer></script>
 `
 }${
     page.adminGuard
       ? `    <script src="/assets/js/admin-shared.js?v=18.7.0"></script>
     <script src="/assets/js/components.js?v=18.7.0" defer></script>
-    <script src="/assets/js/admin-navbar.js?v=18.7.0" defer></script>
+    <script src="/assets/js/admin-navbar.js?v=18.7.1" defer></script>
 `
       : `    <script src="/assets/js/utils/auth-state.js?v=1.0.4" defer></script>
     <script src="/assets/js/burger-menu.js?v=1.1.0" defer></script>
-    <script src="/assets/js/navbar.js?v=1.3.1" defer></script>
+    <script src="/assets/js/navbar.js?v=1.3.2" defer></script>
     <script src="/assets/js/notifications.js?v=2.0.4" defer></script>
 `
   }    <script src="/assets/js/cookie-consent.js?v=3.0.2" defer></script>
@@ -410,8 +411,8 @@ const homeHero = `    <section class="efc-stage">
               <path d="M20 8a4 4 0 0 1 1 2.6V14a4 4 0 0 1-2 3.4" />
             </svg>
           </span>
-          <h1>EventFlow Community</h1>
-          <p>Ask questions, share experiences and get practical advice from people planning events and trusted EventFlow suppliers.</p>
+          <h1>Event-Flow.co.uk Community</h1>
+          <p>Ask questions, share experiences and get practical advice from people planning events and trusted Event-Flow.co.uk suppliers.</p>
           <form class="efc-stage__search" role="search" action="/community/search" method="GET">
             <label class="efc-sr-only" for="efc-hero-search">Search the community</label>
             <input id="efc-hero-search" type="search" name="q" placeholder="Search discussions, ideas or suppliers" />
@@ -476,7 +477,7 @@ const pages = [
     file: 'community-discussions.html',
     hero: stageHero({
       title: 'All discussions',
-      lead: 'Every discussion in the EventFlow Community. Filter by category, event type, UK region, freshness and whether a question has been answered.',
+      lead: 'Every discussion in the Event-Flow.co.uk Community. Filter by category, event type, UK region, freshness and whether a question has been answered.',
       searchForm: `          <form class="efc-stage__search" role="search" action="/community/search" method="GET">
             <label class="efc-sr-only" for="efc-search-input">Search the community</label>
             <input id="efc-search-input" type="search" name="q" placeholder="Search discussions, ideas or suppliers" />
@@ -560,7 +561,7 @@ ${listBody}
 const guidelines = `        <article class="efc-card efc-section">
           <h1>Community guidelines</h1>
           <p class="small">Updated {{POLICY_COMMUNITY_GUIDELINES_LAST_UPDATED}} · Version {{POLICY_COMMUNITY_GUIDELINES_VERSION}}</p>
-          <p>The EventFlow Community is for people planning events and the suppliers who work on
+          <p>The Event-Flow.co.uk Community is for people planning events and the suppliers who work on
             them. These guidelines apply to every discussion, reply and profile.</p>
 
           <h2>What we expect</h2>
@@ -578,17 +579,17 @@ const guidelines = `        <article class="efc-card efc-section">
             <li>Sexual or exploitative content, illegal goods, instructions for serious wrongdoing
               and anything else unlawful.</li>
             <li>Other people's personal information, including photographs of guests who have not agreed.</li>
-            <li>Impersonating EventFlow staff, a supplier or another member.</li>
+            <li>Impersonating Event-Flow.co.uk staff, a supplier or another member.</li>
             <li>Copyright-infringing content, malware, scams, manipulated engagement or malicious
               false reports.</li>
           </ul>
 
           <h2>Public posts and your rights</h2>
-          <p>Published profiles, discussions and replies are public and may appear in EventFlow
+          <p>Published profiles, discussions and replies are public and may appear in Event-Flow.co.uk
             search and external search engines. Do not post confidential information, private
             messages, exact addresses, guest details or somebody else's personal data without their
             permission.</p>
-          <p>You keep ownership of content you create. By posting it, you give EventFlow the limited
+          <p>You keep ownership of content you create. By posting it, you give Event-Flow.co.uk the limited
             licence described in our <a href="/terms">Terms</a> so we can host, display, search,
             format and moderate it. You can edit or withdraw your own content. A withdrawn post may
             leave a labelled placeholder so the surrounding conversation remains understandable,
@@ -596,7 +597,7 @@ const guidelines = `        <article class="efc-card efc-section">
             explained in our <a href="/privacy">Privacy notice</a>.</p>
 
           <h2>Supplier code of conduct</h2>
-          <p>Approved EventFlow suppliers are welcome and their badge is based only on facts we can
+          <p>Approved Event-Flow.co.uk suppliers are welcome and their badge is based only on facts we can
             verify: that the account is an approved supplier, and whether its email and phone are
             verified. A supplier badge is <strong>not</strong> a statement about insurance,
             qualifications, vetting or identity checks.</p>
@@ -614,7 +615,7 @@ const guidelines = `        <article class="efc-card efc-section">
             being read as current.</p>
 
           <h2>Age</h2>
-          <p>EventFlow is an 18+ service and you must confirm you are 18 or over before posting.</p>
+          <p>Event-Flow.co.uk is an 18+ service and you must confirm you are 18 or over before posting.</p>
 
           <h2>Moderation</h2>
           <p>Automated safety and anti-spam checks may reject a blocked link or hold a post for a
@@ -648,7 +649,7 @@ const help = `        <article class="efc-card efc-section">
             hidden while a senior moderator reviews it.</p>
           <p>If you believe content is illegal, you can also use the
             <a href="/legal">report illegal content</a> route, which reaches us whether or not you
-            have an EventFlow account.</p>
+            have an Event-Flow.co.uk account.</p>
 
           <h2 id="spam">Reporting a spam account</h2>
           <p>If an account has posted the same promotion across several threads, report one post and
@@ -656,7 +657,7 @@ const help = `        <article class="efc-card efc-section">
             individually.</p>
 
           <h2 id="official">Official answers</h2>
-          <p>An <strong>Official EventFlow answer</strong> comes from our team and carries the date
+          <p>An <strong>Official Event-Flow.co.uk answer</strong> comes from our team and carries the date
             it was last verified. A <strong>Helpful answer</strong> is chosen by the person who asked
             the question. They are deliberately different things: one is authoritative about the
             platform, the other is what actually solved someone's problem.</p>

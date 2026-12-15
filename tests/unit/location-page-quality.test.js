@@ -281,7 +281,7 @@ describe('metadata', () => {
     expect(metadata.description).toBe('Editor description');
   });
 
-  it('always builds an absolute canonical on the EventFlow origin', () => {
+  it('always builds an absolute canonical on the Event-Flow.co.uk origin', () => {
     const metadata = locationPages.buildCityMetadata({
       city: cardiff,
       page: null,
