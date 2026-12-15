@@ -308,7 +308,7 @@ ${
       </button>
     </nav>
 
-    <script src="/assets/js/components/eventflow-footer.js?v=5" defer></script>
+    <script src="/assets/js/components/eventflow-footer.js?v=6" defer></script>
 `
 }${
     page.adminGuard

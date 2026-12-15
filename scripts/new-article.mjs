@@ -158,7 +158,6 @@ function document_(opts) {
 <meta content="${url}" property="og:url"/>
 <meta content="Event-Flow.co.uk" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="@EventFlowUK" name="twitter:site"/>
 <meta content="${safeTitle}" name="twitter:title"/>
 <meta content="${safeDescription}" name="twitter:description"/>
 <meta content="${today}" property="article:published_time"/>
@@ -195,11 +194,6 @@ ${serializeJsonLd({
     description:
       'UK event planning platform connecting customers with approved event suppliers for weddings, parties and corporate events',
     logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
-    sameAs: [
-      'https://twitter.com/EventFlowUK',
-      'https://www.facebook.com/eventflowuk',
-      'https://www.instagram.com/eventflowuk',
-    ],
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
 })}
