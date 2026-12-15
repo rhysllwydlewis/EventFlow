@@ -48,7 +48,9 @@ describe('guides renamed to take the brand name out of their web addresses', () 
     } = require('../../middleware/renamedArticleSlugs');
     const app = express();
     app.get(RENAMED_ARTICLE_PATH, redirectRenamedArticle);
-    app.get('/articles/:slug', (req, res) => res.status(200).send(`page:${req.params.slug}`));
+    app.get('/articles/:slug', (_req, res) =>
+      res.status(200).type('text/plain').send('article page')
+    );
 
     test.each(Object.entries(OLD_TO_NEW))('%s redirects permanently to %s', async (o, n) => {
       const res = await request(app).get(`/articles/${o}`);
@@ -69,7 +71,7 @@ describe('guides renamed to take the brand name out of their web addresses', () 
     test('leaves every other article alone', async () => {
       const res = await request(app).get('/articles/budget-planner-guide');
       expect(res.status).toBe(200);
-      expect(res.text).toBe('page:budget-planner-guide');
+      expect(res.text).toBe('article page');
     });
   });
 
