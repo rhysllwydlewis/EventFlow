@@ -49,8 +49,8 @@ class SEOHelper {
       // Avoid double-branding: skip the suffix when the title already ends with
       // "— EventFlow" / "| EventFlow" (any case) or starts with "EventFlow —".
       const alreadyBranded =
-        /[—|]\s*(event-flow\.co\.uk|eventflow)\s*$/i.test(title) ||
-        /^(event-flow\.co\.uk|eventflow)\s*[—]/i.test(title);
+        /[—|]\s*(event-flow\.co\.uk|eventflow)\s*$/iu.test(title) ||
+        /^(event-flow\.co\.uk|eventflow)\s*[—]/iu.test(title);
       fullTitle = alreadyBranded ? title : `${title} — Event-Flow.co.uk`;
     } else {
       fullTitle = title;

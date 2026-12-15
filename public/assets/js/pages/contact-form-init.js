@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (presetMessage && messageField && !messageField.value) {
       messageField.value = presetMessage.slice(0, 2000);
     }
-  } catch (_error) {
+  } catch {
     // A malformed address leaves the form empty, which is fine.
   }
 
