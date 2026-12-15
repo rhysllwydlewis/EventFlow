@@ -1113,7 +1113,8 @@ router.post(
         id: uid(),
         senderId: req.user.id,
         senderType: req.user.role === 'supplier' ? 'supplier' : 'customer',
-        senderName: req.user.name || req.user.firstName || req.user.email || 'Event-Flow.co.uk user',
+        senderName:
+          req.user.name || req.user.firstName || req.user.email || 'Event-Flow.co.uk user',
         senderEmail: req.user.email || '',
         subject: ticketSubject,
         message: ticketMessage,

@@ -102,7 +102,8 @@ const PLAN_PRESENTATION = {
   },
   pro_plus: {
     marketingName: 'Professional Plus',
-    description: 'Take the most valuable positions on Event-Flow.co.uk, with hands-on help to use them.',
+    description:
+      'Take the most valuable positions on Event-Flow.co.uk, with hands-on help to use them.',
     audience: 'For established suppliers with capacity to fill',
     badge: 'Maximum exposure',
     featured: false,

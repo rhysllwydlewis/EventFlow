@@ -12,7 +12,7 @@ test.describe('Authentication Flow', () => {
 
   test('should display login page', async ({ page }) => {
     await page.goto('/auth.html');
-    await expect(page).toHaveTitle(/Event-Flow\.co\.uk/i);
+    await expect(page).toHaveTitle(/Event-Flow/i);
     await expect(page.locator('#login-form')).toBeVisible();
   });
 

@@ -1,5 +1,5 @@
 /**
- * EventFlow Community — browser suite.
+ * Event-Flow.co.uk Community — browser suite.
  *
  * Covers logged-out browsing, navigation integration, responsive behaviour,
  * keyboard access, the legacy /forum redirects and console health. These
@@ -59,7 +59,7 @@ test.describe('Community — logged-out browsing', () => {
     await page.goto('/community/help');
     await expect(page.locator('#reporting')).toBeVisible();
     await expect(page.locator('#appeals')).toBeVisible();
-    await expect(page.getByText(/official eventflow answer/i).first()).toBeVisible();
+    await expect(page.getByText(/official event-flow\.co\.uk answer/i).first()).toBeVisible();
   });
 
   test('a search from the hero lands on the search page with the query preserved', async ({

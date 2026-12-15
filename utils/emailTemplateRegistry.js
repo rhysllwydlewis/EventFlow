@@ -21,7 +21,8 @@ const CATEGORY_LABELS = {
 
 const PREHEADERS = {
   verification: 'Confirm your email address to finish setting up your Event-Flow.co.uk account.',
-  'password-reset': 'Use this secure link to reset your Event-Flow.co.uk password. It expires in 1 hour.',
+  'password-reset':
+    'Use this secure link to reset your Event-Flow.co.uk password. It expires in 1 hour.',
   'password-reset-confirmation': 'Your Event-Flow.co.uk password was changed successfully.',
   welcome: 'Your Event-Flow.co.uk account is ready.',
   'welcome-customer': 'Your event planning dashboard is ready.',

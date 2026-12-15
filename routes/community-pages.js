@@ -312,7 +312,8 @@ router.get(['/community', '/community.html'], publicReadLimiter, async (req, res
           '@type': 'CollectionPage',
           name: 'Event-Flow.co.uk Community',
           url: `${BASE_URL}/community`,
-          description: 'Event planning questions, answers and advice from the Event-Flow.co.uk community.',
+          description:
+            'Event planning questions, answers and advice from the Event-Flow.co.uk community.',
         },
       }),
       content

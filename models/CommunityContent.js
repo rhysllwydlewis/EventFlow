@@ -476,7 +476,8 @@ const SEED_CATEGORIES = Object.freeze([
   {
     slug: 'feedback-to-eventflow',
     name: 'Feedback to Event-Flow.co.uk',
-    description: 'Product questions, bug reports and ideas. The Event-Flow.co.uk team replies here.',
+    description:
+      'Product questions, bug reports and ideas. The Event-Flow.co.uk team replies here.',
     icon: '📣',
     order: 210,
     officialSupport: true,

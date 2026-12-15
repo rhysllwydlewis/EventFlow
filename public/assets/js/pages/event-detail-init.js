@@ -130,7 +130,10 @@
       },
       description: event.description,
       image: image ? [image] : undefined,
-      organizer: { '@type': 'Organization', name: event.organiserName || 'Event-Flow.co.uk supplier' },
+      organizer: {
+        '@type': 'Organization',
+        name: event.organiserName || 'Event-Flow.co.uk supplier',
+      },
     };
     const script = document.createElement('script');
     script.type = 'application/ld+json';

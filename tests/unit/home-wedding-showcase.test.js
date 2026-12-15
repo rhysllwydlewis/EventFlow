@@ -88,9 +88,7 @@ describe('homepage wedding showcase section', () => {
     });
     expect(hrefs).toContain('/articles/wedding-website-guide');
     expect(hrefs).toContain('/auth?tab=create&role=customer');
-    expect(
-      fs.existsSync(path.join(PUBLIC_DIR, 'articles/wedding-website-guide.html'))
-    ).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'articles/wedding-website-guide.html'))).toBe(true);
   });
 
   test('the static illustration is described once and hidden from assistive technology until the script upgrades it', () => {

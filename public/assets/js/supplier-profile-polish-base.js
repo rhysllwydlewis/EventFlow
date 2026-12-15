@@ -264,7 +264,8 @@ function enhanceReviewsState() {
     title.textContent = 'No Event-Flow.co.uk reviews yet';
   }
   if (message) {
-    message.textContent = 'Be the first to share your experience with this supplier on Event-Flow.co.uk.';
+    message.textContent =
+      'Be the first to share your experience with this supplier on Event-Flow.co.uk.';
   }
   if (action?.classList.contains('btn-write-review')) {
     action.textContent = 'Write a review';

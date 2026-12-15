@@ -87,7 +87,9 @@ describe('supplier profile visual overhaul contracts', () => {
   });
 
   test('replaces generic response claims and emoji detail icons with data-aware polish', () => {
-    expect(themeJs).toContain('Send a message and the supplier will reply through Event-Flow.co.uk.');
+    expect(themeJs).toContain(
+      'Send a message and the supplier will reply through Event-Flow.co.uk.'
+    );
     expect(themeJs).toContain('Typically responds in around');
     expect(themeJs).toContain('icon.innerHTML = DETAIL_ICONS[label]');
     expect(themeCss).toMatch(/\.sp-detail-row__icon svg/);
