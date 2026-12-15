@@ -19,7 +19,7 @@
   window.__efSeasonalTheme = true;
 
   const ENDPOINT = '/api/public/seasonal-theme';
-  const ASSET_VERSION = '1.0.0';
+  const ASSET_VERSION = '1.0.1';
   const THEME_KEY = /^[a-z]+(?:-[a-z]+)*$/;
   const HEADER_WAIT_MS = 6000;
 

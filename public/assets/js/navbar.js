@@ -14,7 +14,7 @@
 
     const brandStyles = document.createElement('link');
     brandStyles.rel = 'stylesheet';
-    brandStyles.href = '/assets/css/eventflow-brand.css?v=1.0.1';
+    brandStyles.href = '/assets/css/eventflow-brand.css?v=1.0.2';
     brandStyles.dataset.eventflowBrand = 'true';
     document.head.appendChild(brandStyles);
   }
@@ -30,7 +30,7 @@
     }
 
     const loader = document.createElement('script');
-    loader.src = '/assets/js/seasonal-theme.js?v=1.0.0';
+    loader.src = '/assets/js/seasonal-theme.js?v=1.0.1';
     loader.async = true;
     loader.dataset.eventflowSeasonal = 'true';
     document.head.appendChild(loader);

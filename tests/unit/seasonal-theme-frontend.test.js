@@ -273,9 +273,9 @@ describe('loader', () => {
 describe('navbar hook', () => {
   it('navbar.js loads the loader, at the version the new files ship with', () => {
     expect(read('public/assets/js/navbar.js')).toMatch(
-      /\/assets\/js\/seasonal-theme\.js\?v=1\.0\.0/
+      /\/assets\/js\/seasonal-theme\.js\?v=1\.0\.1/
     );
-    expect(read('public/assets/js/seasonal-theme.js')).toMatch(/const ASSET_VERSION = '1\.0\.0'/);
+    expect(read('public/assets/js/seasonal-theme.js')).toMatch(/const ASSET_VERSION = '1\.0\.1'/);
   });
 
   it('every page that loads navbar.js references one and the same version of it', () => {

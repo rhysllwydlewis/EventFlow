@@ -179,7 +179,7 @@ import {
       supplier.bannerUrl ||
       supplier.coverImage ||
       supplier.logo ||
-      'https://event-flow.co.uk/assets/images/eventflow-og-image.png?v=3';
+      'https://event-flow.co.uk/assets/images/eventflow-og-image.png?v=5';
     // Reuse the page's own canonical URL (set server-side for the clean slug
     // route) rather than reconstructing a URL from an internal id — this
     // page is only ever reached through the canonical URL now that the

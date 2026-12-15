@@ -147,7 +147,7 @@ ${page.adminGuard ? '    <script src="/assets/js/dashboard-guard.js?v=18.4.3"></
     <link rel="stylesheet" href="/assets/css/mobile-optimizations.css?v=${version('/assets/css/mobile-optimizations.css')}" />
     <script src="/assets/js/utils/auth-hint.js?v=1.0.0"></script>
     <link rel="stylesheet" href="/assets/css/navbar.css?v=${version('/assets/css/navbar.css')}" />
-    <link rel="stylesheet" href="/assets/css/eventflow-brand.css?v=1.0.1" data-eventflow-brand="true" />
+    <link rel="stylesheet" href="/assets/css/eventflow-brand.css?v=1.0.2" data-eventflow-brand="true" />
     <link rel="stylesheet" href="/assets/css/community.css?v=${version('/assets/css/community.css')}" />
 ${
   page.adminGuard
@@ -317,7 +317,7 @@ ${
 `
       : `    <script src="/assets/js/utils/auth-state.js?v=1.0.4" defer></script>
     <script src="/assets/js/burger-menu.js?v=1.1.0" defer></script>
-    <script src="/assets/js/navbar.js?v=1.3.0" defer></script>
+    <script src="/assets/js/navbar.js?v=1.3.1" defer></script>
     <script src="/assets/js/notifications.js?v=2.0.4" defer></script>
 `
   }    <script src="/assets/js/cookie-consent.js?v=3.0.2" defer></script>

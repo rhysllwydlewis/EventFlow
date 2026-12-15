@@ -745,10 +745,13 @@
           return;
         }
         const origin = brand.getBoundingClientRect();
-        mark.style.width = `${round1(box.width * 0.2)}px`;
-        mark.style.height = `${round1(box.width * 0.2)}px`;
+        // Sized from the box height, not its width: the wordmark is now the wider
+        // Event-Flow.co.uk artwork, and a width-based size made the sprig huge.
+        const size = box.height * 0.84;
+        mark.style.width = `${round1(size)}px`;
+        mark.style.height = `${round1(size)}px`;
         mark.style.left = `${round1(box.left - origin.left - brand.clientLeft + box.width * 1.012)}px`;
-        mark.style.top = `${round1(box.top - origin.top - brand.clientTop - box.width * 0.05)}px`;
+        mark.style.top = `${round1(box.top - origin.top - brand.clientTop - box.height * 0.21)}px`;
       };
       place();
       if (typeof window.ResizeObserver === 'function') {
