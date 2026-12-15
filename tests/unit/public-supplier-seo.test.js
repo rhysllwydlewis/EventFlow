@@ -62,6 +62,19 @@ describe('public supplier SEO service', () => {
     );
   });
 
+  test('falls back to the EventFlow share image when a supplier has no usable image', () => {
+    const fallback = 'https://event-flow.co.uk/assets/images/eventflow-og-image.png?v=5';
+    const withoutImage = { ...supplier, bannerUrl: undefined };
+
+    expect(buildSupplierSeoModel(withoutImage).image).toBe(fallback);
+    expect(buildSupplierSeoModel({ ...withoutImage, bannerUrl: 'javascript:alert(1)' }).image).toBe(
+      fallback
+    );
+    expect(buildSupplierSeoModel(supplier).image).toBe(
+      'https://event-flow.co.uk/uploads/banner.webp'
+    );
+  });
+
   test('resolves an old name slug by its stable supplier token', () => {
     const canonical = buildPublicSupplierSlug(supplier);
     const token = canonical.split('--')[1];
