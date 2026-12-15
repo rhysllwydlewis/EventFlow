@@ -411,6 +411,14 @@ self.addEventListener('notificationclick', event => {
  * Message event - handle messages from clients
  */
 self.addEventListener('message', event => {
+  // Only pages from this site may talk to the worker.
+  if (event.origin && event.origin !== self.location.origin) {
+    return;
+  }
+  if (!event.data || typeof event.data !== 'object') {
+    return;
+  }
+
   if (isDevelopment) {
     console.log('[Service Worker] Message received:', event.data);
   }

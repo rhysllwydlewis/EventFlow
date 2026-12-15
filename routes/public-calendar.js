@@ -10,6 +10,7 @@
 const express = require('express');
 const router = express.Router();
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const {
   authRequired,
   userExtractionMiddleware,
@@ -814,7 +815,7 @@ router.delete(
         return res.status(earlyExit.status).json(earlyExit.body);
       }
       logger.info(
-        `Public calendar event deleted: ${req.params.id} by user ${req.user.id}; ${cascadeCount} save(s) cascaded`
+        `Public calendar event deleted: ${logSafe(req.params.id)} by user ${logSafe(req.user.id)}; ${cascadeCount} save(s) cascaded`
       );
       res.json({ ok: true, message: 'Event deleted' });
     } catch (err) {

@@ -9,6 +9,7 @@ const express = require('express');
 const { ObjectId } = require('mongodb');
 const multer = require('multer');
 const path = require('path');
+const { resolveInside } = require('../utils/safePath');
 const fs = require('fs').promises;
 const crypto = require('crypto');
 const { writeLimiter, messengerReadLimiter } = require('../middleware/rateLimits');
@@ -171,8 +172,12 @@ async function persistValidatedMessengerAttachments(files, options = {}) {
   for (const { file, validation } of validatedFiles) {
     const ext = validation.extension;
     const filename = `${cryptoImpl.randomBytes(16).toString('hex')}${ext}`;
-    const filepath = path.join(uploadsDir, filename);
-    await fsImpl.writeFile(filepath, file.buffer);
+    const filepath = resolveInside(uploadsDir, filename);
+    if (!filepath) {
+      throw new Error('Attachment path is outside the uploads folder');
+    }
+    // 'wx' refuses to overwrite an existing file; the mode keeps the upload private to the app.
+    await fsImpl.writeFile(filepath, file.buffer, { flag: 'wx', mode: 0o640 });
 
     attachments.push({
       url: `/uploads/messenger/${filename}`,

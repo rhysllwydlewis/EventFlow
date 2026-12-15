@@ -447,16 +447,25 @@ function listTemplateDetails() {
 }
 
 function stripHtml(value) {
-  return String(value || '')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  // Repeat until nothing changes, so a tag rebuilt out of the pieces left behind is removed too.
+  let text = String(value || '');
+  let previous;
+  do {
+    previous = text;
+    text = text
+      .replace(/<style[\s\S]*?<\/style[^>]*>/gi, ' ')
+      .replace(/<script[\s\S]*?<\/script[^>]*>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ');
+  } while (text !== previous);
+
+  // &amp; goes last so "&amp;lt;" ends up as the text "&lt;" and is not decoded a second time.
+  return text
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
+    .replace(/&amp;/g, '&')
     .replace(/\s+\n/g, '\n')
     .replace(/[ \t]+/g, ' ')
     .trim();

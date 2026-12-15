@@ -11,6 +11,7 @@
 
 const express = require('express');
 const fs = require('fs');
+const { resolveInside } = require('../utils/safePath');
 const path = require('path');
 const rateLimit = require('express-rate-limit');
 
@@ -1076,7 +1077,12 @@ app.get('/articles/:slug', (req, res, next) => {
     next();
     return;
   }
-  res.sendFile(path.join(PUBLIC_DIR, 'articles', `${slug}.html`), err => {
+  const articleFile = resolveInside(path.join(PUBLIC_DIR, 'articles'), `${slug}.html`);
+  if (!articleFile) {
+    next();
+    return;
+  }
+  res.sendFile(articleFile, err => {
     if (err) {
       next();
     }

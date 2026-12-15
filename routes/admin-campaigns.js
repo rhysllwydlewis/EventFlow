@@ -18,7 +18,9 @@
 
 const express = require('express');
 const router = express.Router();
+const validator = require('validator');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
 const { authRequired, roleRequired } = require('../middleware/auth');
 const { csrfProtection } = require('../middleware/csrf');
 const { writeLimiter } = require('../middleware/rateLimits');
@@ -451,8 +453,7 @@ router.post(
       }
 
       // Basic email format validation
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(to.trim())) {
+      if (!validator.isEmail(to.trim())) {
         return res.status(422).json({ ok: false, error: 'Invalid email address.' });
       }
 
@@ -493,7 +494,7 @@ router.post(
         unsubscribeUrl: templateData.unsubscribeLink,
       });
 
-      logger.info(`[campaigns/test] Test sent to ${to}`);
+      logger.info(`[campaigns/test] Test sent to ${logSafe(to)}`);
       return res.json({ ok: true, message: `Test email sent to ${to}.` });
     } catch (err) {
       logger.error('[campaigns/test] Error:', { message: err.message, to: req.body?.to });

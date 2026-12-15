@@ -50,6 +50,7 @@
 
 const path = require('path');
 const logger = require('./logger');
+const { logSafe } = require('./logSafe');
 const {
   getPreheader,
   renderPlainTextTemplate,
@@ -210,7 +211,7 @@ const CONTROL_CHARS = /[\u0000-\u001f\u007f\u2028\u2029]+/gu;
  */
 function singleLine(value) {
   return String(value === null || value === undefined ? '' : value)
-    .replace(/[\r\n]/g, ' ')
+    .replace(/\n|\r/g, ' ')
     .replace(CONTROL_CHARS, ' ');
 }
 
@@ -742,7 +743,7 @@ GET /__e2e/mail route.)
 async function sendVerificationEmail(user, verificationToken) {
   const verificationLink = `${APP_BASE_URL}/verify?token=${encodeURIComponent(verificationToken)}`;
 
-  logger.info(`📧 Sending verification email to ${user.email}`);
+  logger.info(`📧 Sending verification email to ${logSafe(user.email)}`);
 
   return sendMail({
     to: user.email,

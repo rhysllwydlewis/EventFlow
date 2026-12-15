@@ -13,6 +13,7 @@ const router = express.Router();
 
 const multer = require('multer');
 const path = require('path');
+const { resolveInside } = require('../utils/safePath');
 const fs = require('fs').promises;
 const crypto = require('crypto');
 
@@ -805,7 +806,12 @@ router.post(
       const uploadsDir = path.join(__dirname, '..', 'uploads', 'community');
       await fs.mkdir(uploadsDir, { recursive: true });
       const filename = `${crypto.randomUUID()}${validation.extension}`;
-      await fs.writeFile(path.join(uploadsDir, filename), req.file.buffer);
+      const target = resolveInside(uploadsDir, filename);
+      if (!target) {
+        return res.status(400).json({ error: 'Invalid attachment name' });
+      }
+      // 'wx' refuses to overwrite an existing file; the mode keeps the upload private to the app.
+      await fs.writeFile(target, req.file.buffer, { flag: 'wx', mode: 0o640 });
 
       res.status(201).json({
         attachment: {

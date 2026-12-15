@@ -7,6 +7,8 @@
 
 const path = require('path');
 const logger = require('../utils/logger');
+const { logSafe } = require('../utils/logSafe');
+const { resolveInside } = require('../utils/safePath');
 const { getSafeStripeSecretKey } = require('../utils/previewSafety');
 const { priceFields, packagePriceText } = require('../utils/packagePrice');
 const { dropLiveSessions } = require('../utils/accountRestriction');
@@ -421,9 +423,9 @@ function parseDuration(str) {
   if (!str) {
     return 0;
   }
-  const days = str.match(/(\d+)\s*d(ay)?s?/i);
-  const hours = str.match(/(\d+)\s*h(our)?s?/i);
-  const minutes = str.match(/(\d+)\s*m(in(ute)?)?s?/i);
+  const days = str.match(/(\d{1,9})\s{0,10}d(ay)?s?/i);
+  const hours = str.match(/(\d{1,9})\s{0,10}h(our)?s?/i);
+  const minutes = str.match(/(\d{1,9})\s{0,10}m(in(ute)?)?s?/i);
   return (
     (days ? Number(days[1]) * 86400000 : 0) +
     (hours ? Number(hours[1]) * 3600000 : 0) +
@@ -2817,8 +2819,11 @@ router.post(
       // Optionally resize image using sharp if available
       try {
         const sharp = require('sharp');
-        const outputPath = path.join(heroImageUploadDir, req.file.filename);
-        await sharp(req.file.path)
+        const outputPath = resolveInside(heroImageUploadDir, req.file.filename);
+        if (!outputPath) {
+          throw new Error('Upload path is outside the hero image folder');
+        }
+        await sharp(outputPath)
           .resize(1920, 1080, { fit: 'cover', position: 'center' })
           .jpeg({ quality: 85 })
           .toFile(`${outputPath}.optimized`);
@@ -3562,7 +3567,10 @@ router.put(
       for (const flag of featureFlags) {
         const value = req.body[flag];
         if (value !== undefined && typeof value !== 'boolean') {
-          logger.error(`[${requestId}] Invalid ${flag} value:`, value);
+          logger.error(
+            `[${requestId}] Invalid ${logSafe(flag)} value:`,
+            logSafe(JSON.stringify(value))
+          );
           return res.status(400).json({
             error: `Invalid feature flag value: ${flag} must be boolean`,
             field: flag,
@@ -6002,7 +6010,7 @@ router.get('/public/pexels-collage', async (req, res) => {
         });
       } catch (apiError) {
         logger.warn(
-          `⚠️  Pexels API failed for ${category} (${apiError.type || 'unknown'}): ${apiError.message}`
+          `⚠️  Pexels API failed for ${logSafe(category)} (${logSafe(apiError.type || 'unknown')}): ${logSafe(apiError.message)}`
         );
         logger.warn('💡 Falling back to curated URLs');
         // Fall through to fallback logic below
@@ -6155,7 +6163,7 @@ router.get('/public/pexels-video', async (req, res) => {
     if (pexels.isConfigured()) {
       try {
         if (isCollageDebugEnabled()) {
-          logger.info(`🎥 Searching videos with query: "${query}"`);
+          logger.info(`🎥 Searching videos with query: "${logSafe(query)}"`);
         }
 
         const results = await pexels.searchVideos(query, 5, 1);
@@ -6191,10 +6199,10 @@ router.get('/public/pexels-video', async (req, res) => {
         }
 
         // If no videos found, fall through to fallback
-        logger.warn(`⚠️  No videos found for query "${query}", using fallback`);
+        logger.warn(`⚠️  No videos found for query "${logSafe(query)}", using fallback`);
       } catch (apiError) {
         logger.warn(
-          `⚠️  Pexels API failed for video query "${query}" (${apiError.type || 'unknown'}): ${apiError.message}`
+          `⚠️  Pexels API failed for video query "${logSafe(query)}" (${logSafe(apiError.type || 'unknown')}): ${logSafe(apiError.message)}`
         );
         logger.warn('💡 Falling back to curated video URLs');
         // Fall through to fallback logic below
@@ -6519,7 +6527,10 @@ router.post(
       }
 
       const backupsDir = path.join(__dirname, '..', 'backups');
-      const filepath = path.join(backupsDir, filename);
+      const filepath = resolveInside(backupsDir, filename);
+      if (!filepath) {
+        return res.status(400).json({ error: 'Invalid filename' });
+      }
 
       if (!fs.existsSync(filepath)) {
         return res.status(404).json({ error: 'Backup file not found' });

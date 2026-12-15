@@ -364,6 +364,17 @@ function buildSupplierSeoModel(supplier, options = {}) {
 }
 
 function removeExistingSupplierSeoTags(html) {
+  // Repeat until nothing changes, so a tag rebuilt out of the pieces left behind is removed too.
+  let current = String(html || '');
+  let previous;
+  do {
+    previous = current;
+    current = removeSupplierSeoTagsOnce(current);
+  } while (current !== previous);
+  return current;
+}
+
+function removeSupplierSeoTagsOnce(html) {
   return String(html || '')
     .replace(
       new RegExp(

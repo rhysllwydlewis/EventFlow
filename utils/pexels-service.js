@@ -14,6 +14,7 @@
 
 const https = require('https');
 const logger = require('./logger');
+const { logSafe } = require('./logSafe');
 const { getRandomFallbackPhotos, getRandomFallbackVideos } = require('../config/pexels-fallback');
 
 class PexelsService {
@@ -338,7 +339,7 @@ class PexelsService {
       };
 
       logger.info(
-        `🌐 Pexels API Request: GET ${path} (attempt ${retryCount + 1}/${maxRetries + 1})`
+        `🌐 Pexels API Request: GET ${logSafe(path)} (attempt ${retryCount + 1}/${maxRetries + 1})`
       );
       const startTime = Date.now();
 

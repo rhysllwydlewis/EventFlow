@@ -5,6 +5,7 @@
 
 'use strict';
 const logger = require('../utils/logger.js');
+const { logSafe } = require('../utils/logSafe');
 
 const subscriptionService = require('../services/subscriptionService');
 const paymentService = require('../services/paymentService');
@@ -102,7 +103,7 @@ function resolvePlanTier(planName) {
   }
   if (lc.includes('pro')) {
     logger.info(
-      `resolvePlanTier: falling back to substring match for "${raw}". ` +
+      `resolvePlanTier: falling back to substring match for "${logSafe(raw)}". ` +
         'Set metadata.planId on the Stripe subscription for deterministic tier mapping.'
     );
     return 'pro';
@@ -115,12 +116,12 @@ function resolvePlanTier(planName) {
  * @param {Object} invoice - Stripe invoice object
  */
 async function handleInvoiceCreated(invoice) {
-  logger.info('Processing invoice.created:', invoice.id);
+  logger.info('Processing invoice.created:', logSafe(invoice.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
 
   if (!subscription) {
-    logger.warn('Subscription not found for invoice:', invoice.id);
+    logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
     return;
   }
 
@@ -163,12 +164,12 @@ async function handleInvoiceCreated(invoice) {
  * @param {Object} invoice - Stripe invoice object
  */
 async function handleInvoicePaymentSucceeded(invoice) {
-  logger.info('Processing invoice.payment_succeeded:', invoice.id);
+  logger.info('Processing invoice.payment_succeeded:', logSafe(invoice.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
 
   if (!subscription) {
-    logger.warn('Subscription not found for invoice:', invoice.id);
+    logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
     return;
   }
 
@@ -227,7 +228,7 @@ async function handleInvoicePaymentSucceeded(invoice) {
       const partnerService = require('../services/partnerService');
       await partnerService.awardSubscriptionBonus(subscription.userId);
     } else {
-      logger.info(`Partner subscription bonus skipped: zero-amount invoice ${invoice.id}`);
+      logger.info(`Partner subscription bonus skipped: zero-amount invoice ${logSafe(invoice.id)}`);
     }
   } catch (_pe) {
     logger.warn('Partner subscription bonus award failed (non-blocking):', _pe.message);
@@ -239,12 +240,12 @@ async function handleInvoicePaymentSucceeded(invoice) {
  * @param {Object} invoice - Stripe invoice object
  */
 async function handleInvoicePaymentFailed(invoice) {
-  logger.info('Processing invoice.payment_failed:', invoice.id);
+  logger.info('Processing invoice.payment_failed:', logSafe(invoice.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
 
   if (!subscription) {
-    logger.warn('Subscription not found for invoice:', invoice.id);
+    logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
     return;
   }
 
@@ -285,7 +286,7 @@ async function handleInvoicePaymentFailed(invoice) {
 
   if (user) {
     logger.info(
-      `Payment failed for user ${user.email}: Invoice ${invoice.id}, Amount: ${invoice.amount_due / 100} ${invoice.currency.toUpperCase()}`
+      `Payment failed for user ${logSafe(user.email)}: Invoice ${logSafe(invoice.id)}, Amount: ${invoice.amount_due / 100} ${logSafe(invoice.currency.toUpperCase())}`
     );
 
     // Send payment failed email using the subscription-payment-failed
@@ -342,7 +343,7 @@ async function handleInvoicePaymentFailed(invoice) {
  * @param {Object} stripeSubscription - Stripe subscription object
  */
 async function handleSubscriptionCreated(stripeSubscription) {
-  logger.info('Processing customer.subscription.created:', stripeSubscription.id);
+  logger.info('Processing customer.subscription.created:', logSafe(stripeSubscription.id));
 
   // Check if subscription already exists (created by checkout.session.completed)
   // If it does, enrich it with the billing details available from the Stripe event
@@ -374,7 +375,7 @@ async function handleSubscriptionCreated(stripeSubscription) {
   const payment = payments.find(p => p.stripeCustomerId === stripeSubscription.customer);
 
   if (!payment) {
-    logger.warn('User not found for Stripe customer:', stripeSubscription.customer);
+    logger.warn('User not found for Stripe customer:', logSafe(stripeSubscription.customer));
     return;
   }
 
@@ -475,12 +476,12 @@ async function handleSubscriptionCreated(stripeSubscription) {
  * @param {Object} stripeSubscription - Stripe subscription object
  */
 async function handleSubscriptionUpdated(stripeSubscription) {
-  logger.info('Processing customer.subscription.updated:', stripeSubscription.id);
+  logger.info('Processing customer.subscription.updated:', logSafe(stripeSubscription.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
 
   if (!subscription) {
-    logger.warn('Subscription not found:', stripeSubscription.id);
+    logger.warn('Subscription not found:', logSafe(stripeSubscription.id));
     return;
   }
 
@@ -583,12 +584,12 @@ async function handleSubscriptionUpdated(stripeSubscription) {
  * @param {Object} stripeSubscription - Stripe subscription object
  */
 async function handleSubscriptionTrialWillEnd(stripeSubscription) {
-  logger.info('Processing customer.subscription.trial_will_end:', stripeSubscription.id);
+  logger.info('Processing customer.subscription.trial_will_end:', logSafe(stripeSubscription.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
 
   if (!subscription) {
-    logger.warn('Subscription not found:', stripeSubscription.id);
+    logger.warn('Subscription not found:', logSafe(stripeSubscription.id));
     return;
   }
 
@@ -668,12 +669,12 @@ async function handleSubscriptionTrialWillEnd(stripeSubscription) {
  * @param {Object} stripeSubscription - Stripe subscription object
  */
 async function handleSubscriptionDeleted(stripeSubscription) {
-  logger.info('Processing customer.subscription.deleted:', stripeSubscription.id);
+  logger.info('Processing customer.subscription.deleted:', logSafe(stripeSubscription.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
 
   if (!subscription) {
-    logger.warn('Subscription not found:', stripeSubscription.id);
+    logger.warn('Subscription not found:', logSafe(stripeSubscription.id));
     return;
   }
 
@@ -780,12 +781,12 @@ async function handleSubscriptionDeleted(stripeSubscription) {
  * @param {Object} invoice - Stripe upcoming invoice object
  */
 async function handleInvoiceUpcoming(invoice) {
-  logger.info('Processing invoice.upcoming:', invoice.id || '(draft)');
+  logger.info('Processing invoice.upcoming:', logSafe(invoice.id || '(draft)'));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
 
   if (!subscription) {
-    logger.warn('Subscription not found for upcoming invoice:', invoice.subscription);
+    logger.warn('Subscription not found for upcoming invoice:', logSafe(invoice.subscription));
     return;
   }
 
@@ -871,7 +872,7 @@ async function handleInvoiceUpcoming(invoice) {
  * @param {Object} paymentIntent - Stripe payment intent object
  */
 async function handlePaymentIntentSucceeded(paymentIntent) {
-  logger.info('Processing payment_intent.succeeded:', paymentIntent.id);
+  logger.info('Processing payment_intent.succeeded:', logSafe(paymentIntent.id));
 
   const payment = await paymentService.getPaymentByStripeId(paymentIntent.id);
 
@@ -887,7 +888,7 @@ async function handlePaymentIntentSucceeded(paymentIntent) {
  * @param {Object} paymentIntent - Stripe payment intent object
  */
 async function handlePaymentIntentFailed(paymentIntent) {
-  logger.info('Processing payment_intent.payment_failed:', paymentIntent.id);
+  logger.info('Processing payment_intent.payment_failed:', logSafe(paymentIntent.id));
 
   const payment = await paymentService.getPaymentByStripeId(paymentIntent.id);
 
@@ -907,7 +908,7 @@ async function handlePaymentIntentFailed(paymentIntent) {
  * @param {Object} charge - Stripe charge object
  */
 async function handleChargeRefunded(charge) {
-  logger.info('Processing charge.refunded:', charge.id);
+  logger.info('Processing charge.refunded:', logSafe(charge.id));
 
   const payment = await paymentService.getPaymentByStripeId(charge.payment_intent);
 
@@ -938,7 +939,7 @@ async function handleChargeRefunded(charge) {
  * @param {Object} session - Stripe Checkout Session object
  */
 async function handleCheckoutSessionCompleted(session) {
-  logger.info('Processing checkout.session.completed:', session.id);
+  logger.info('Processing checkout.session.completed:', logSafe(session.id));
 
   const userId = session.metadata?.userId || session.client_reference_id;
   const planId = session.metadata?.planId;
@@ -1010,11 +1011,11 @@ async function handleCheckoutSessionCompleted(session) {
         billingInterval: session.metadata?.billingInterval || null,
       });
       logger.info(
-        `checkout.session.completed: subscription created for user ${userId}, plan=${plan}`
+        `checkout.session.completed: subscription created for user ${logSafe(userId)}, plan=${logSafe(plan)}`
       );
     } else {
       logger.info(
-        `checkout.session.completed: subscription ${stripeSubscriptionId} already exists — skipping`
+        `checkout.session.completed: subscription ${logSafe(stripeSubscriptionId)} already exists — skipping`
       );
     }
   } else {
@@ -1032,7 +1033,7 @@ async function handleCheckoutSessionCompleted(session) {
       }
     );
     logger.warn(
-      `checkout.session.completed: no subscription ID in session ${session.id} — updated user tier directly`
+      `checkout.session.completed: no subscription ID in session ${logSafe(session.id)} — updated user tier directly`
     );
   }
 }
@@ -1073,7 +1074,7 @@ async function processWebhookEvent(event) {
   // mark events only after successful processing so Stripe retries are not lost
   // if a handler fails midway through.
   if (await isEventAlreadyProcessed(event.id)) {
-    logger.info(`Skipping already-processed webhook event: ${event.id}`);
+    logger.info(`Skipping already-processed webhook event: ${logSafe(event.id)}`);
     return;
   }
 
@@ -1124,12 +1125,12 @@ async function processWebhookEvent(event) {
         break;
 
       default:
-        logger.info('Unhandled webhook event type:', event.type);
+        logger.info('Unhandled webhook event type:', logSafe(event.type));
     }
 
     await markEventProcessed(event.id);
   } catch (error) {
-    logger.error(`Error processing webhook event ${event.type}:`, error);
+    logger.error(`Error processing webhook event ${logSafe(event.type)}:`, error);
     throw error;
   }
 }
