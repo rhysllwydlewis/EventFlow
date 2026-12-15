@@ -210,7 +210,7 @@ if (!MessengerV4Service.__deleteArchiveLifecyclePatched) {
       'participants.userId': userId,
     };
 
-    query.status = filters.status || 'active';
+    query.status = filters.status ? String(filters.status) : 'active';
 
     const participantFilters = [];
     const baseParticipantFilter = {
