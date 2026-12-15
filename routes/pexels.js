@@ -57,7 +57,10 @@ router.get('/search', authRequired, roleRequired(['admin', 'supplier']), async (
       filters.locale = locale;
     }
 
-    logger.info(`🔍 Admin searching photos: "${q}" with filters:`, filters);
+    logger.info(
+      `🔍 Admin searching photos: "${logSafe(q)}" with filters:`,
+      logSafe(JSON.stringify(filters))
+    );
     const results = await pexels.searchPhotos(q, parseInt(perPage), parseInt(page), filters);
 
     res.json({
@@ -309,7 +312,10 @@ router.get('/videos/search', authRequired, roleRequired('admin'), async (req, re
       filters.locale = locale;
     }
 
-    logger.info(`🎥 Admin searching videos: "${q}" with filters:`, filters);
+    logger.info(
+      `🎥 Admin searching videos: "${logSafe(q)}" with filters:`,
+      logSafe(JSON.stringify(filters))
+    );
     const results = await pexels.searchVideos(q, parseInt(perPage), parseInt(page), filters);
 
     res.json({
@@ -399,7 +405,7 @@ router.get('/videos/:id', authRequired, roleRequired('admin'), async (req, res) 
       });
     }
 
-    logger.info(`🎥 Admin fetching video: ${id}`);
+    logger.info(`🎥 Admin fetching video: ${logSafe(id)}`);
     const video = await pexels.getVideoById(parseInt(id));
 
     res.json({
@@ -520,7 +526,7 @@ router.get('/collections/:id', authRequired, roleRequired('admin'), async (req, 
     const { id } = req.params;
     const { page = 1, perPage = 15, type } = req.query;
 
-    logger.info(`📚 Admin fetching collection media: ${id}`);
+    logger.info(`📚 Admin fetching collection media: ${logSafe(id)}`);
     const results = await pexels.getCollectionMedia(id, parseInt(perPage), parseInt(page), type);
 
     res.json({
@@ -562,7 +568,7 @@ router.get('/collection/:id/media', authRequired, roleRequired('admin'), async (
     const { id } = req.params;
     const { page = 1, perPage = 15, type } = req.query;
 
-    logger.info(`📚 Admin fetching collection media: ${id}`);
+    logger.info(`📚 Admin fetching collection media: ${logSafe(id)}`);
     const results = await pexels.getCollectionMedia(id, parseInt(perPage), parseInt(page), type);
 
     res.json({

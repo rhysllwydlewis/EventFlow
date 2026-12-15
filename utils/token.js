@@ -79,7 +79,7 @@ function generateVerificationToken(user, options = {}) {
     algorithm: 'HS256',
   });
 
-  logger.info(`🔐 Generated ${logSafe(type)} token for ${maskEmail(user.email)}`);
+  logger.info(`🔐 Generated ${logSafe(type)} token for ${logSafe(maskEmail(user.email))}`);
   logger.info(`   User ID: ${logSafe(user.id)}`);
   logger.info(`   Expires: ${expiresInHours}h`);
   logger.info(`   Version: ${TOKEN_VERSION}`);

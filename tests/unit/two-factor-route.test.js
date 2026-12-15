@@ -128,6 +128,16 @@ describe('POST /api/me/2fa/disable', () => {
     expect(mockUpdateOne).not.toHaveBeenCalled();
   });
 
+  test('an account with no stored secret can still be switched off with a backup code', async () => {
+    delete mockUser.current.twoFactorSecret;
+    const refused = await request(app).post('/api/me/2fa/disable').send({ token: validToken() });
+    expect(refused.status).toBe(400);
+    expect(mockUpdateOne).not.toHaveBeenCalled();
+    const res = await request(app).post('/api/me/2fa/disable').send({ backupCode: 'ABCD1234' });
+    expect(res.status).toBe(200);
+    expect(mockUpdateOne).toHaveBeenCalledTimes(1);
+  });
+
   test('sending neither is refused with the "required" message', async () => {
     const res = await request(app).post('/api/me/2fa/disable').send({});
     expect(res.status).toBe(400);

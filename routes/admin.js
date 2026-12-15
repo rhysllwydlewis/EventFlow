@@ -6528,11 +6528,8 @@ router.post(
 
       const backupsDir = path.join(__dirname, '..', 'backups');
       const filepath = resolveInside(backupsDir, filename);
-      if (!filepath) {
-        return res.status(400).json({ error: 'Invalid filename' });
-      }
 
-      if (!fs.existsSync(filepath)) {
+      if (!filepath || !fs.existsSync(filepath)) {
         return res.status(404).json({ error: 'Backup file not found' });
       }
 

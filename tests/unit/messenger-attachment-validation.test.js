@@ -117,6 +117,38 @@ describe('messenger v4 route attachment wiring', () => {
     expect(writeFile).not.toHaveBeenCalled();
   });
 
+  it('writes each attachment exclusively and privately, and refuses a name that leaves the folder', async () => {
+    const { persistValidatedMessengerAttachments } = require('../../routes/messenger-v4')._private;
+    const writeFile = jest.fn().mockResolvedValue(undefined);
+    const mkdir = jest.fn().mockResolvedValue(undefined);
+    const file = routeFile({
+      mimetype: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.7\n'),
+      originalname: 'safe.pdf',
+    });
+
+    const saved = await persistValidatedMessengerAttachments([file], {
+      fsImpl: { mkdir, writeFile },
+      uploadsDir: '/tmp/eventflow-messenger-test',
+    });
+    expect(saved).toHaveLength(1);
+    expect(writeFile).toHaveBeenCalledWith(
+      expect.stringMatching(/^\/tmp\/eventflow-messenger-test\//),
+      file.buffer,
+      { flag: 'wx', mode: 0o640 }
+    );
+
+    writeFile.mockClear();
+    await expect(
+      persistValidatedMessengerAttachments([file], {
+        fsImpl: { mkdir, writeFile },
+        uploadsDir: '/tmp/eventflow-messenger-test',
+        cryptoImpl: { randomBytes: () => ({ toString: () => '../../escape' }) },
+      })
+    ).rejects.toThrow(/outside the uploads folder/);
+    expect(writeFile).not.toHaveBeenCalled();
+  });
+
   it('rejects spoofed and oversized attachments with safe 400 errors', async () => {
     const { persistValidatedMessengerAttachments } = require('../../routes/messenger-v4')._private;
 

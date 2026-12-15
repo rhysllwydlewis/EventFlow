@@ -369,38 +369,40 @@ function removeExistingSupplierSeoTags(html) {
   let previous = null;
   do {
     previous = current;
-    current = removeSupplierSeoTagsOnce(current);
+    current = current
+      .replace(
+        new RegExp(
+          `\\s*<!-- ${SEO_BLOCK_MARKER}:start -->[\\s\\S]*?<!-- ${SEO_BLOCK_MARKER}:end -->`,
+          'i'
+        ),
+        ''
+      )
+      .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, '')
+      .replace(
+        /<meta\b[^>]*(?:name=["']description["']|id=["']meta-description["'])[^>]*>\s*/gi,
+        ''
+      )
+      .replace(/<meta\b[^>]*(?:name=["']robots["'])[^>]*>\s*/gi, '')
+      .replace(/<meta\b[^>]*name=["']ef-public-supplier-id["'][^>]*>\s*/gi, '')
+      .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '')
+      .replace(
+        /<meta\b[^>]*(?:property=["']og:(?:title|description|image|url|type)["'])[^>]*>\s*/gi,
+        ''
+      )
+      .replace(
+        /<meta\b[^>]*(?:name=["']twitter:(?:card|url|title|description|image)["'])[^>]*>\s*/gi,
+        ''
+      )
+      .replace(
+        /<script\b[^>]*src=["']\/assets\/js\/supplier-route-context\.js["'][^>]*><\/script>\s*/gi,
+        ''
+      )
+      .replace(
+        /<script\b[^>]*id=["']supplier-structured-data["'][^>]*>[\s\S]*?<\/script>\s*/gi,
+        ''
+      );
   } while (current !== previous);
   return current;
-}
-
-function removeSupplierSeoTagsOnce(html) {
-  return String(html || '')
-    .replace(
-      new RegExp(
-        `\\s*<!-- ${SEO_BLOCK_MARKER}:start -->[\\s\\S]*?<!-- ${SEO_BLOCK_MARKER}:end -->`,
-        'i'
-      ),
-      ''
-    )
-    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, '')
-    .replace(/<meta\b[^>]*(?:name=["']description["']|id=["']meta-description["'])[^>]*>\s*/gi, '')
-    .replace(/<meta\b[^>]*(?:name=["']robots["'])[^>]*>\s*/gi, '')
-    .replace(/<meta\b[^>]*name=["']ef-public-supplier-id["'][^>]*>\s*/gi, '')
-    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '')
-    .replace(
-      /<meta\b[^>]*(?:property=["']og:(?:title|description|image|url|type)["'])[^>]*>\s*/gi,
-      ''
-    )
-    .replace(
-      /<meta\b[^>]*(?:name=["']twitter:(?:card|url|title|description|image)["'])[^>]*>\s*/gi,
-      ''
-    )
-    .replace(
-      /<script\b[^>]*src=["']\/assets\/js\/supplier-route-context\.js["'][^>]*><\/script>\s*/gi,
-      ''
-    )
-    .replace(/<script\b[^>]*id=["']supplier-structured-data["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
 // supplier-profile.js always does `container.innerHTML = ''` before rebuilding
