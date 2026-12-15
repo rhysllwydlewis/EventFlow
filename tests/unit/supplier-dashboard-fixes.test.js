@@ -94,7 +94,7 @@ describe('global-error-handler.js – fetch interceptor null-safety', () => {
     expect(errorHandlerJs).toContain('throw error');
   });
 
-  it('only reports failed requests to EventFlow as application network errors', () => {
+  it('only reports failed requests to Event-Flow.co.uk as application network errors', () => {
     expect(errorHandlerJs).toContain('function isEventFlowRequest(input)');
     expect(errorHandlerJs).toContain('if (!shouldHandleError)');
     expect(appJs).not.toContain('const realFetch = window.fetch.bind(window)');

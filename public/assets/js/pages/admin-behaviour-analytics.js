@@ -139,7 +139,7 @@
         <div class="behaviour-overview__main">
           <div>
             <span class="behaviour-overview__eyebrow">Behaviour analytics</span>
-            <h2 id="behaviourAnalyticsTitle">See how visitors actually use EventFlow</h2>
+            <h2 id="behaviourAnalyticsTitle">See how visitors actually use Event-Flow.co.uk</h2>
             <p>Active time, page quality, marketplace journeys and conversion signals in one clear view.</p>
             <div class="behaviour-overview__trust" aria-label="Analytics privacy controls">
               <span>Consent gated</span>
@@ -186,7 +186,7 @@
             <div>
               <span class="behaviour-card-kicker">Engagement trend</span>
               <h3>Daily active time per session</h3>
-              <p>Time counts only while EventFlow is visible and the browser is focused.</p>
+              <p>Time counts only while Event-Flow.co.uk is visible and the browser is focused.</p>
             </div>
             <strong id="baTrendSummary" class="behaviour-card-metric">—</strong>
           </div>

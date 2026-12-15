@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('package-loading').style.display = 'none';
       document.getElementById('package-content').style.display = 'block';
 
-      document.title = `${pkg.title} — EventFlow`;
+      document.title = `${pkg.title} — Event-Flow.co.uk`;
 
       // Breadcrumb
       if (categories && categories.length > 0) {

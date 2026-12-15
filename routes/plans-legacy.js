@@ -430,7 +430,7 @@ router.get('/plan/export/pdf', applyAuthRequired, planOwnerOnly, async (req, res
     const doc = new PDFDocument({ margin: 50 });
     doc.pipe(res);
 
-    doc.fontSize(22).text('EventFlow — Event Plan', { align: 'center' });
+    doc.fontSize(22).text('Event-Flow.co.uk — Event Plan', { align: 'center' });
     doc.moveDown();
     doc.fontSize(14).text(`Generated: ${new Date().toLocaleString()}`);
     doc.moveDown();

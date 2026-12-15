@@ -21,7 +21,7 @@
       "label": "Find venues",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Discover how to choose the perfect wedding venue with our comprehensive guide.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-07",
@@ -51,7 +51,7 @@
       "label": "Browse caterers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Explore the latest food and beverage trends that will make your event menu stand out.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -81,7 +81,7 @@
       "label": "Find photographers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Master event photography with our comprehensive guide.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-09",
@@ -110,7 +110,7 @@
       "label": "Build your timeline",
       "href": "/timeline"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "How to plan a wedding timeline, hour by hour: sample schedules, key timing factors, and the most common mistakes to avoid.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -139,7 +139,7 @@
       "label": "Find eco suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Plan eco-friendly events with our comprehensive sustainability guide.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -168,7 +168,7 @@
       "label": "Open budget planner",
       "href": "/budget"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "How to budget for a wedding, step by step: allocate spend by category, track expenses, and avoid the most common wedding budgeting mistakes.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -197,7 +197,7 @@
       "label": "Find venues",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Plan successful corporate events from conferences to team building.",
     "difficulty": "Advanced",
     "lastUpdated": "2026-09-26",
@@ -226,7 +226,7 @@
       "label": "Plan your party",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Create unforgettable birthday celebrations with our comprehensive planning guide.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -236,9 +236,9 @@
   },
   {
     "id": 9,
-    "title": "EventFlow Marketplace: Complete Guide for Buyers & Sellers",
-    "description": "Learn how to buy and sell event items safely on the EventFlow Marketplace.",
-    "excerpt": "Learn how to buy and sell event items safely on the EventFlow Marketplace. Step-by-step guide for listing items, finding deals, and completing transactions securely.",
+    "title": "Event-Flow.co.uk Marketplace: Complete Guide for Buyers & Sellers",
+    "description": "Learn how to buy and sell event items safely on the Event-Flow.co.uk Marketplace.",
+    "excerpt": "Learn how to buy and sell event items safely on the Event-Flow.co.uk Marketplace. Step-by-step guide for listing items, finding deals, and completing transactions securely.",
     "image": "https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Marketplace",
     "tags": [
@@ -255,8 +255,8 @@
       "label": "Browse Marketplace",
       "href": "/marketplace"
     },
-    "author": "EventFlow Team",
-    "summary": "Learn how to buy and sell event items safely on the EventFlow Marketplace.",
+    "author": "Event-Flow.co.uk Team",
+    "summary": "Learn how to buy and sell event items safely on the Event-Flow.co.uk Marketplace.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
     "primaryTag": "marketplace",
@@ -284,7 +284,7 @@
       "label": "Find entertainment",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Find the perfect entertainment for your wedding day, from live bands and DJs to magicians and photo booths.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -296,7 +296,7 @@
     "id": 11,
     "title": "Guest List Management: The Complete Guide",
     "description": "Master your event guest list with tips on managing RSVPs, dietary requirements, seating, and plus-ones.",
-    "excerpt": "Master your event guest list with tips on managing RSVPs, dietary requirements, seating, and plus-ones. Keep everything organised with EventFlow's guest management tools.",
+    "excerpt": "Master your event guest list with tips on managing RSVPs, dietary requirements, seating, and plus-ones. Keep everything organised with Event-Flow.co.uk's guest management tools.",
     "image": "https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Planning",
     "tags": [
@@ -313,7 +313,7 @@
       "label": "Manage your guests",
       "href": "/guests"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Master your event guest list with tips on managing RSVPs, dietary requirements, seating, and plus-ones.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -323,9 +323,9 @@
   },
   {
     "id": 12,
-    "title": "How to Use EventFlow's Budget Planner",
-    "description": "A step-by-step walkthrough of EventFlow's built-in budget planner tool.",
-    "excerpt": "A step-by-step walkthrough of EventFlow's built-in budget planner tool. Learn how to set your total budget, allocate funds by category, track spending, and export your plan.",
+    "title": "How to Use Event-Flow.co.uk's Budget Planner",
+    "description": "A step-by-step walkthrough of Event-Flow.co.uk's built-in budget planner tool.",
+    "excerpt": "A step-by-step walkthrough of Event-Flow.co.uk's built-in budget planner tool. Learn how to set your total budget, allocate funds by category, track spending, and export your plan.",
     "image": "https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Tools",
     "tags": [
@@ -342,8 +342,8 @@
       "label": "Open budget planner",
       "href": "/budget"
     },
-    "author": "EventFlow Team",
-    "summary": "A step-by-step walkthrough of EventFlow's built-in budget planner tool.",
+    "author": "Event-Flow.co.uk Team",
+    "summary": "A step-by-step walkthrough of Event-Flow.co.uk's built-in budget planner tool.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
     "primaryTag": "budget",
@@ -371,7 +371,7 @@
       "label": "Find suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Create a stunning event aesthetic without overspending.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -400,7 +400,7 @@
       "label": "Browse caterers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Know exactly what to ask when meeting potential caterers for your event.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -429,7 +429,7 @@
       "label": "Browse Marketplace",
       "href": "/marketplace"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Everything you need to know about wedding stationery, from save-the-dates to on-the-day menus.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -458,7 +458,7 @@
       "label": "Find suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Plan your dream destination wedding with confidence, whether you're getting married in the UK countryside or overseas.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -487,7 +487,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Stay on top of every task with our week-by-week event planning countdown checklist.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -517,7 +517,7 @@
       "label": "View guides",
       "href": "/guides"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Craft a heartfelt, memorable wedding speech with our step-by-step writing guide.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -528,8 +528,8 @@
   {
     "id": 19,
     "title": "Second-Hand Wedding Items: Buying & Selling Guide",
-    "description": "Save money and reduce waste by buying or selling pre-loved wedding items on the EventFlow Marketplace.",
-    "excerpt": "Save money and reduce waste by buying or selling pre-loved wedding items on the EventFlow Marketplace. Covers what sells best, how to price items, and how to buy safely.",
+    "description": "Save money and reduce waste by buying or selling pre-loved wedding items on the Event-Flow.co.uk Marketplace.",
+    "excerpt": "Save money and reduce waste by buying or selling pre-loved wedding items on the Event-Flow.co.uk Marketplace. Covers what sells best, how to price items, and how to buy safely.",
     "image": "https://images.pexels.com/photos/5632459/pexels-photo-5632459.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Marketplace",
     "tags": [
@@ -546,8 +546,8 @@
       "label": "Browse Marketplace",
       "href": "/marketplace"
     },
-    "author": "EventFlow Team",
-    "summary": "Save money and reduce waste by buying or selling pre-loved wedding items on the EventFlow Marketplace.",
+    "author": "Event-Flow.co.uk Team",
+    "summary": "Save money and reduce waste by buying or selling pre-loved wedding items on the Event-Flow.co.uk Marketplace.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
     "primaryTag": "marketplace",
@@ -575,7 +575,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Discover the best seasons and months for weddings, parties, corporate events, and outdoor celebrations.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -604,7 +604,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Ensure every guest feels welcome with our guide to planning accessible events.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -633,7 +633,7 @@
       "label": "View guides",
       "href": "/guides"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Protect your event investment with the right insurance cover.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -643,9 +643,9 @@
   },
   {
     "id": 23,
-    "title": "Hiring Suppliers on EventFlow: A First-Timer's Guide",
-    "description": "New to EventFlow? Learn how to search, compare, and book the best suppliers for your event.",
-    "excerpt": "New to EventFlow? Learn how to search, compare, and book the best suppliers for your event. A friendly walkthrough of our directory, messaging, and review features.",
+    "title": "Hiring Suppliers on Event-Flow.co.uk: A First-Timer's Guide",
+    "description": "New to Event-Flow.co.uk? Learn how to search, compare, and book the best suppliers for your event.",
+    "excerpt": "New to Event-Flow.co.uk? Learn how to search, compare, and book the best suppliers for your event. A friendly walkthrough of our directory, messaging, and review features.",
     "image": "https://images.pexels.com/photos/3760263/pexels-photo-3760263.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Tools",
     "tags": [
@@ -662,8 +662,8 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
-    "summary": "New to EventFlow? Learn how to shortlist, compare and confidently hire suppliers for your first event.",
+    "author": "Event-Flow.co.uk Team",
+    "summary": "New to Event-Flow.co.uk? Learn how to shortlist, compare and confidently hire suppliers for your first event.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
     "primaryTag": "suppliers",
@@ -691,7 +691,7 @@
       "label": "Find suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Plan a brilliant outdoor event in the UK with contingency plans for every kind of weather.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -701,7 +701,7 @@
   },
   {
     "id": 25,
-    "title": "How to Build Your Wedding Website on EventFlow",
+    "title": "How to Build Your Wedding Website on Event-Flow.co.uk",
     "description": "Create a polished wedding website that keeps guests informed, collects key details and reduces repeat questions.",
     "excerpt": "Create a polished wedding website that keeps guests informed, collects key details and reduces repeat questions. Covers page structure, guest information, privacy and how to connect it to your planning workflow.",
     "image": "https://images.pexels.com/photos/285814/pexels-photo-285814.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
@@ -720,7 +720,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Build a useful wedding website that keeps guests informed and reduces last-minute messages.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -749,7 +749,7 @@
       "label": "Manage guests",
       "href": "/guests"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Track who is coming, what they need and what still needs chasing.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -779,7 +779,7 @@
       "label": "Plan guests",
       "href": "/guests"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Turn your guest list into a calm, practical table plan.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -790,8 +790,8 @@
   {
     "id": 28,
     "title": "Wedding Fayres and Public Events Calendar Guide",
-    "description": "Use wedding fayres, open days and EventFlow's public calendar to discover suppliers and planning ideas.",
-    "excerpt": "Use wedding fayres, open days and EventFlow's public calendar to discover suppliers and planning ideas. Learn what to prepare, what to ask and how suppliers can make public events work harder.",
+    "description": "Use wedding fayres, open days and Event-Flow.co.uk's public calendar to discover suppliers and planning ideas.",
+    "excerpt": "Use wedding fayres, open days and Event-Flow.co.uk's public calendar to discover suppliers and planning ideas. Learn what to prepare, what to ask and how suppliers can make public events work harder.",
     "image": "https://images.pexels.com/photos/28886687/pexels-photo-28886687.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Tools",
     "tags": [
@@ -808,7 +808,7 @@
       "label": "View public calendar",
       "href": "/public-calendar"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Use public events to discover suppliers, venues and planning ideas in one place.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -818,9 +818,9 @@
   },
   {
     "id": 29,
-    "title": "Supplier Profile Guide: How to Get More Enquiries on EventFlow",
-    "description": "Improve your EventFlow supplier profile so customers understand what you offer and feel confident enquiring.",
-    "excerpt": "Improve your EventFlow supplier profile so customers understand what you offer and feel confident enquiring. Covers photos, packages, service areas, descriptions, reviews and enquiry friction.",
+    "title": "Supplier Profile Guide: How to Get More Enquiries on Event-Flow.co.uk",
+    "description": "Improve your Event-Flow.co.uk supplier profile so customers understand what you offer and feel confident enquiring.",
+    "excerpt": "Improve your Event-Flow.co.uk supplier profile so customers understand what you offer and feel confident enquiring. Covers photos, packages, service areas, descriptions, reviews and enquiry friction.",
     "image": "https://images.pexels.com/photos/7857526/pexels-photo-7857526.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=1",
     "category": "Tools",
     "tags": [
@@ -837,7 +837,7 @@
       "label": "Supplier dashboard",
       "href": "/dashboard"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Make your supplier profile clearer, more trustworthy and easier to enquire from.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -866,7 +866,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Compare supplier packages by value, clarity and what is actually included.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -895,7 +895,7 @@
       "label": "Find suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Protect your event by checking the practical details before money changes hands.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -924,7 +924,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Check the licences, permissions and legal basics before your event becomes urgent.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -953,7 +953,7 @@
       "label": "Find photographers",
       "href": "/suppliers?category=Photography"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Create a clear shot list without turning the event into a rigid script.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -982,7 +982,7 @@
       "label": "Open budget planner",
       "href": "/budget"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Budget guest, staff and supplier travel properly, with mileage rates, fuel costs and ways to cut the bill.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-03",
@@ -1011,7 +1011,7 @@
       "label": "Plan an event",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "What a UK prenup is, whether it holds up in court, and the steps to get one before your wedding.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -1040,7 +1040,7 @@
       "label": "Plan an event",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "What a UK civil partnership is, how it differs from marriage, and how to register one.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1069,7 +1069,7 @@
       "label": "Find suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Why Gretna Green became a wedding destination, and how to book a ceremony there today.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1098,7 +1098,7 @@
       "label": "View guides",
       "href": "/guides"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "The right gift for every wedding anniversary milestone, from the 1st to the 60th.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1127,7 +1127,7 @@
       "label": "Open Budget Planner",
       "href": "/budget"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "What weddings really cost in the UK in 2026, item by item.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1156,7 +1156,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "What to wear to a wedding as a guest, bridesmaid or mother of the bride.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1185,7 +1185,7 @@
       "label": "Build wedding website",
       "href": "/articles/wedding-website-on-eventflow-guide"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Wedding favour and gift ideas for every budget, from under £1 to splurge-worthy.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1214,7 +1214,7 @@
       "label": "Destination wedding guide",
       "href": "/articles/destination-wedding-planning-guide"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Where UK couples go on honeymoon, from short-haul Europe to long-haul dream trips.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1243,7 +1243,7 @@
       "label": "Browse florists",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Bouquet styles, seasonal flowers and costs, and how to work with a florist.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1272,7 +1272,7 @@
       "label": "Browse cake suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Cake styles, sizing by guest count, UK costs and alternatives to a tiered cake.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1301,7 +1301,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Engagement rings, wedding bands and jewellery for the wedding party, plus buying and insurance tips.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1330,7 +1330,7 @@
       "label": "Start planning",
       "href": "/start"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Budget, who pays, timing and ideas for a hen do or stag do of any style.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1359,7 +1359,7 @@
       "label": "Browse entertainment suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Ceremony music, first dance songs, reception playlists and UK music licensing basics.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1388,7 +1388,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "A month-by-month bridal beauty timeline from skincare and trials to an on-the-day touch-up kit.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1417,7 +1417,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Which wedding DIY projects are worth doing, realistic time estimates, and what to leave to the professionals.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1446,7 +1446,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Suit styles, fit and fabric, matching the groomsmen, and buying vs hiring.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1475,7 +1475,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Seven invitation design ideas and adaptable wording examples for UK weddings.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1504,7 +1504,7 @@
       "label": "Browse marketplace",
       "href": "/marketplace"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "A practical guide to selling second hand wedding clothes in the UK.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1533,7 +1533,7 @@
       "label": "Browse suppliers",
       "href": "/suppliers"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Local search strategy and ten venue styles for UK couples.",
     "difficulty": "Intermediate",
     "lastUpdated": "2026-09-26",
@@ -1562,7 +1562,7 @@
       "label": "Browse bridalwear suppliers",
       "href": "/categories/bridalwear"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Silhouettes, fabrics, sizing and ordering timelines, UK cost ranges and where to buy.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1591,7 +1591,7 @@
       "label": "Browse photography suppliers",
       "href": "/categories/photography"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "Photography styles, what to ask before booking, UK costs and a booking timeline.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",
@@ -1620,7 +1620,7 @@
       "label": "Browse event planners",
       "href": "/categories/event-planner"
     },
-    "author": "EventFlow Team",
+    "author": "Event-Flow.co.uk Team",
     "summary": "What planners do and cost, DIY pros and cons, and hybrid options like day-of coordination.",
     "difficulty": "Beginner",
     "lastUpdated": "2026-09-26",

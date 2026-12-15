@@ -27,7 +27,7 @@
   /** Named hero presets, in the order editors show them. */
   const HERO_PRESETS = Object.freeze(
     [
-      ['ef-teal', 'EventFlow', '#0B8073', 'linear-gradient(135deg,#0B8073 0%,#13B6A2 100%)'],
+      ['ef-teal', 'EF', '#0B8073', 'linear-gradient(135deg,#0B8073 0%,#13B6A2 100%)'],
       ['midnight', 'Midnight', '#0F3460', 'linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%)'],
       ['rose-gold', 'Rose Gold', '#B76E79', 'linear-gradient(135deg,#b76e79 0%,#f9c8c8 100%)'],
       ['forest', 'Forest', '#40916C', 'linear-gradient(135deg,#1b4332 0%,#40916c 100%)'],

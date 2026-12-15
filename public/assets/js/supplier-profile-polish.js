@@ -105,7 +105,7 @@ function updateHeroThemeState(supplier, theme) {
 function formatResponseMessage(value) {
   const hours = Number(value);
   if (!Number.isFinite(hours) || hours <= 0) {
-    return 'Send a message and the supplier will reply through EventFlow.';
+    return 'Send a message and the supplier will reply through Event-Flow.co.uk.';
   }
   if (hours < 1) {
     return 'Typically responds in under an hour.';

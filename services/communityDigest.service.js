@@ -75,7 +75,7 @@ function renderDigest(discussionCards, cadence, baseUrl) {
 
   const html = `
     <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;">
-      <h1 style="font-size:20px;color:#111827;">What's new in the EventFlow community</h1>
+      <h1 style="font-size:20px;color:#111827;">What's new in the Event-Flow.co.uk community</h1>
       <p style="color:#4B5563;font-size:14px;">The most active discussions from ${period}.</p>
       <table style="width:100%;border-collapse:collapse;">${rows}</table>
       <p style="margin-top:24px;">
@@ -88,7 +88,7 @@ function renderDigest(discussionCards, cadence, baseUrl) {
     </div>`;
 
   const text = [
-    `What's new in the EventFlow community — the most active discussions from ${period}.`,
+    `What's new in the Event-Flow.co.uk community — the most active discussions from ${period}.`,
     '',
     ...discussionCards.map(card => `- ${card.title} (${baseUrl}${card.url})`),
     '',
@@ -96,7 +96,7 @@ function renderDigest(discussionCards, cadence, baseUrl) {
   ].join('\n');
 
   return {
-    subject: `${discussionCards.length} new ${discussionCards.length === 1 ? 'discussion' : 'discussions'} in the EventFlow community`,
+    subject: `${discussionCards.length} new ${discussionCards.length === 1 ? 'discussion' : 'discussions'} in the Event-Flow.co.uk community`,
     html,
     text,
   };

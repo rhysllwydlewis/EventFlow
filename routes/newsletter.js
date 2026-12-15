@@ -114,7 +114,7 @@ router.post('/subscribe', newsletterLimiter, async (req, res) => {
     try {
       await postmark.sendMail({
         to: normalizedEmail,
-        subject: 'Confirm your EventFlow newsletter subscription',
+        subject: 'Confirm your Event-Flow.co.uk newsletter subscription',
         template: 'newsletter-confirm',
         templateData: {
           confirmLink,
@@ -202,7 +202,7 @@ router.get('/confirm', tokenLinkLimiter, async (req, res) => {
         process.env.APP_BASE_URL || process.env.BASE_URL || 'https://event-flow.co.uk';
       await postmark.sendMail({
         to: subscriber.email,
-        subject: 'Welcome to EventFlow!',
+        subject: 'Welcome to Event-Flow.co.uk!',
         template: 'newsletter-welcome',
         templateData: {
           email: subscriber.email,

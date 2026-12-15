@@ -166,7 +166,7 @@ describe('reviews.js badge base class — regression guard', () => {
   });
 
   it('renders the supplier reviewer badge with an accurate, unverified label', () => {
-    // Holding a supplier account is not evidence of any verification EventFlow
+    // Holding a supplier account is not evidence of any verification Event-Flow.co.uk
     // performed — the badge must say "Supplier", never "Verified Supplier".
     expect(reviewsJsContent).toContain('"badge badge-supplier">Supplier</span>');
     expect(reviewsJsContent).not.toContain('Verified Supplier');

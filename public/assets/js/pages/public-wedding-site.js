@@ -365,7 +365,7 @@
       body:
         message ||
         'It may not have been published yet, the link may be incorrect, or the couple may have changed the link.',
-      extra: '<a class="wed-btn wed-btn--solid" href="/">Return to EventFlow</a>',
+      extra: '<a class="wed-btn wed-btn--solid" href="/">Return to Event-Flow.co.uk</a>',
     });
   }
 
@@ -865,7 +865,7 @@
       ${m.gallery.length ? gallerySection(m) : ''}
       ${m.faqs.length ? faqSection(m) : ''}
       ${rsvpSection(m, preview)}
-      <footer class="wed-footer"><p class="wed-footer__names">${esc(m.names)}</p><p>Made with <a href="/">EventFlow</a></p></footer>
+      <footer class="wed-footer"><p class="wed-footer__names">${esc(m.names)}</p><p>Made with <a href="/">Event-Flow.co.uk</a></p></footer>
       <dialog class="wed-lightbox" aria-label="Photo viewer">
         <button type="button" class="wed-lightbox__btn wed-lightbox__close" data-action="close-photo" aria-label="Close">${icon('close')}</button>
         <button type="button" class="wed-lightbox__btn wed-lightbox__prev" data-action="prev-photo" aria-label="Previous photo">${icon('left')}</button>
@@ -900,7 +900,7 @@
     const body = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//EventFlow//Wedding website//EN',
+      'PRODID:-//Event-Flow.co.uk//Wedding website//EN',
       'BEGIN:VEVENT',
       `UID:${slug}-${stamp(date)}@eventflow`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,

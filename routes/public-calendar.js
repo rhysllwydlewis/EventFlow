@@ -588,7 +588,7 @@ router.get('/events/:id/ics', apiLimiter, userExtractionMiddleware, async (req, 
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//EventFlow//Public Calendar//EN',
+      'PRODID:-//Event-Flow.co.uk//Public Calendar//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
@@ -603,7 +603,7 @@ router.get('/events/:id/ics', apiLimiter, userExtractionMiddleware, async (req, 
     ];
     if (event.organiserName || event.contactEmail) {
       lines.push(
-        `ORGANIZER${event.contactEmail ? `;CN=${escapeIcs(event.organiserName || 'EventFlow supplier')}:mailto:${escapeIcs(event.contactEmail)}` : `:${escapeIcs(event.organiserName)}`}`
+        `ORGANIZER${event.contactEmail ? `;CN=${escapeIcs(event.organiserName || 'Event-Flow.co.uk supplier')}:mailto:${escapeIcs(event.contactEmail)}` : `:${escapeIcs(event.organiserName)}`}`
       );
     }
     lines.push('END:VEVENT', 'END:VCALENDAR');
@@ -1113,7 +1113,7 @@ router.post(
         id: uid(),
         senderId: req.user.id,
         senderType: req.user.role === 'supplier' ? 'supplier' : 'customer',
-        senderName: req.user.name || req.user.firstName || req.user.email || 'EventFlow user',
+        senderName: req.user.name || req.user.firstName || req.user.email || 'Event-Flow.co.uk user',
         senderEmail: req.user.email || '',
         subject: ticketSubject,
         message: ticketMessage,

@@ -89,7 +89,7 @@ async function requireAdultDeclaration(req, res, next) {
         error: 'Adult declaration required',
         code: 'ADULT_DECLARATION_REQUIRED',
         message:
-          'EventFlow is an 18+ service. Confirm you are 18 or over before posting in the community.',
+          'Event-Flow.co.uk is an 18+ service. Confirm you are 18 or over before posting in the community.',
         confirmUrl: '/api/v1/community/me/adult-declaration',
       });
     }

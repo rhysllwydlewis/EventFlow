@@ -647,7 +647,7 @@ const scenarios = {
           faqs: [],
         },
         automaticIntro:
-          'EventFlow lists 8 suppliers covering Venues, Catering and Photography in Cardiff.',
+          'Event-Flow.co.uk lists 8 suppliers covering Venues, Catering and Photography in Cardiff.',
       }),
     });
     await openEditor(context);
@@ -670,7 +670,7 @@ const scenarios = {
           faqs: [],
         },
         automaticIntro:
-          'EventFlow lists 8 suppliers covering Venues, Catering and Photography in Cardiff.',
+          'Event-Flow.co.uk lists 8 suppliers covering Venues, Catering and Photography in Cardiff.',
       }),
     });
     await openEditor(context);

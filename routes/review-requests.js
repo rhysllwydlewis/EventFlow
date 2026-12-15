@@ -268,7 +268,7 @@ function buildRequestDocument({
 function buildReviewEmail({ requestDocument, customerName, reviewLink, fromAddress }) {
   return {
     to: requestDocument.customerEmail,
-    subject: `${requestDocument.supplierName} invited you to leave a review on EventFlow`,
+    subject: `${requestDocument.supplierName} invited you to leave a review on Event-Flow.co.uk`,
     template: 'review-request',
     templateData: {
       name: customerName || 'there',
@@ -276,7 +276,7 @@ function buildReviewEmail({ requestDocument, customerName, reviewLink, fromAddre
       reviewLink,
       expiresInDays: String(REVIEW_REQUEST_TTL_DAYS),
     },
-    text: `${requestDocument.supplierName} invited you to leave a review on EventFlow. Open this secure link within ${REVIEW_REQUEST_TTL_DAYS} days: ${reviewLink}`,
+    text: `${requestDocument.supplierName} invited you to leave a review on Event-Flow.co.uk. Open this secure link within ${REVIEW_REQUEST_TTL_DAYS} days: ${reviewLink}`,
     from: fromAddress,
     tags: ['review-request', 'transactional'],
     messageStream: 'outbound',

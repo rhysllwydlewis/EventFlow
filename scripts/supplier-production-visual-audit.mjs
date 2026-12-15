@@ -314,7 +314,7 @@ const summary = {
 await fs.writeFile(path.join(OUT_DIR, 'report.json'), JSON.stringify({ summary, results }, null, 2));
 
 const markdown = [
-  '# EventFlow supplier production responsive audit',
+  '# Event-Flow.co.uk supplier production responsive audit',
   '',
   `Generated: ${summary.generatedAt}`,
   `Hensol: ${HENSOL_ALIAS}`,

@@ -25,7 +25,7 @@ describe('community moderation — links', () => {
     expect(moderation.isSafeUrl('https://example.com')).toBe(true);
   });
 
-  it('treats EventFlow hosts as internal', () => {
+  it('treats Event-Flow.co.uk hosts as internal', () => {
     expect(moderation.isInternalDomain('event-flow.co.uk')).toBe(true);
     expect(moderation.isInternalDomain('www2.event-flow.co.uk')).toBe(true);
     expect(moderation.isInternalDomain('example.com')).toBe(false);
@@ -64,7 +64,7 @@ describe('community moderation — links', () => {
     expect(html).toContain('target="_blank"');
   });
 
-  it('does not add nofollow to internal EventFlow links', () => {
+  it('does not add nofollow to internal Event-Flow.co.uk links', () => {
     const html = moderation.applyLinkPolicy(
       '<a href="https://event-flow.co.uk/suppliers">Suppliers</a>',
       { clickable: true }
@@ -281,7 +281,7 @@ describe('community moderation — domain summary', () => {
     expect(summary.domains).toEqual([]);
   });
 
-  it('does not count EventFlow links against the allowance', () => {
+  it('does not count Event-Flow.co.uk links against the allowance', () => {
     const summary = moderation.summariseDomains('See https://event-flow.co.uk/guides for more');
     expect(summary.domains).toEqual([]);
   });

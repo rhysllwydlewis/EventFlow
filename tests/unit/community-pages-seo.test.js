@@ -16,11 +16,11 @@ describe('community page metadata', () => {
 
   it('sets the title, description and canonical', () => {
     const html = applyMeta(shell, {
-      title: 'Venues — EventFlow Community',
+      title: 'Venues — Event-Flow.co.uk Community',
       description: 'Discussions about venues.',
       canonical: 'https://event-flow.co.uk/community/category/venues',
     });
-    expect(html).toContain('<title>Venues — EventFlow Community</title>');
+    expect(html).toContain('<title>Venues — Event-Flow.co.uk Community</title>');
     expect(html).toContain('name="description" content="Discussions about venues."');
     expect(html).toContain(
       '<link rel="canonical" href="https://event-flow.co.uk/community/category/venues" />'
@@ -35,7 +35,7 @@ describe('community page metadata', () => {
       ogType: 'article',
     });
     expect(html).toContain('property="og:type" content="article"');
-    expect(html).toContain('property="og:site_name" content="EventFlow"');
+    expect(html).toContain('property="og:site_name" content="Event-Flow.co.uk"');
   });
 
   it('adds noindex only when asked', () => {

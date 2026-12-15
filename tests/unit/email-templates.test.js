@@ -455,7 +455,7 @@ describe('Admin campaigns — marketing.html template quality', () => {
     const result = loadEmailTemplate('marketing', {
       name: 'Test User',
       title: 'Test Campaign',
-      message: '<p>Hello from EventFlow.</p>',
+      message: '<p>Hello from Event-Flow.co.uk.</p>',
       unsubscribeLink: 'https://event-flow.co.uk/unsubscribe?test=1',
     });
     expect(result).not.toBeNull();
@@ -620,14 +620,14 @@ describe('Email preview registry, preheaders and plain text', () => {
     const src = fs.readFileSync(path.join(__dirname, '../../routes/tickets.js'), 'utf8');
     expect(src).toContain('postmark.sendMail');
     expect(src).toContain("template: 'support-ticket-reply'");
-    expect(src).toContain('Reply to your EventFlow support ticket');
+    expect(src).toContain('Reply to your Event-Flow.co.uk support ticket');
     expect(src).toContain('safeLineBreakHtml(message)');
   });
 
-  test('emails carry the real EventFlow logos with readable alt text and no BIMI dependency', () => {
+  test('emails carry the real Event-Flow.co.uk logos with readable alt text and no BIMI dependency', () => {
     const html = loadEmailTemplate('verification', registry.buildSampleData('verification'));
     expect(html).toMatch(
-      /<img[^>]+src="[^"]*\/assets\/email\/eventflow-wordmark\.png\?v=\d+"[^>]*alt="EventFlow"/
+      /<img[^>]+src="[^"]*\/assets\/email\/eventflow-wordmark\.png\?v=\d+"[^>]*alt="Event-Flow\.co\.uk"/
     );
     // The footer mark sits beside the text "EventFlow", so it is decorative.
     expect(html).toMatch(

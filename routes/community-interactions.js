@@ -239,7 +239,7 @@ router.post(
           selfRecommendation: Boolean(mentionsOwnBusiness),
           label: mentionsOwnBusiness
             ? 'This supplier is recommending their own business'
-            : 'Reply from an EventFlow supplier',
+            : 'Reply from an Event-Flow.co.uk supplier',
         };
       }
 
@@ -826,7 +826,7 @@ router.post(
       if (!community.isModerator(req.viewer.user || {})) {
         return res.status(403).json({
           error: 'Forbidden',
-          message: 'Only the EventFlow team can mark official answers.',
+          message: 'Only the Event-Flow.co.uk team can mark official answers.',
         });
       }
       const discussion = await findDiscussion(req.params.stableId);
@@ -869,7 +869,7 @@ router.post(
         id: `cnotif_official_${reply.id}`,
         userId: discussion.authorId,
         type: 'community_official_answer',
-        title: 'An official EventFlow answer has been added',
+        title: 'An official Event-Flow.co.uk answer has been added',
         message: discussion.title,
         actionUrl: `${community.discussionPath(discussion)}#reply-${reply.id}`,
         icon: '✅',

@@ -107,7 +107,7 @@ function applyMeta(html, meta) {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:site_name" content="EventFlow" />`,
+    `<meta property="og:site_name" content="Event-Flow.co.uk" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="ef-page-type" content="${escapeHtml(meta.pageType)}" />`,
   ];
@@ -278,7 +278,7 @@ function renderCategoryDirectoryPage(model) {
     </section>`);
   } else {
     sections.push(`<section class="efl-section">
-      <p class="efl-prose">We are still building EventFlow's ${escapeHtml(category.name.toLowerCase())} network. <a href="/suppliers?category=${encodeURIComponent(category.name)}">See what's currently listed</a> or <a href="/for-suppliers">add your business</a>.</p>
+      <p class="efl-prose">We are still building Event-Flow.co.uk's ${escapeHtml(category.name.toLowerCase())} network. <a href="/suppliers?category=${encodeURIComponent(category.name)}">See what's currently listed</a> or <a href="/for-suppliers">add your business</a>.</p>
     </section>`);
   }
 
@@ -330,7 +330,7 @@ function renderHub(entries) {
 
   return `<section class="efl-hero">
     <div class="efl-hero__copy">
-      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Browse EventFlow</span>
+      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Browse Event-Flow.co.uk</span>
       <h1>Browse event suppliers by category</h1>
       <p class="efl-hero__intro">Compare venues, catering, photography and more from suppliers across the UK.</p>
     </div>
@@ -361,9 +361,9 @@ router.get('/categories', publicReadLimiter, async (req, res, next) => {
     const origin = BASE_URL;
     const html = applyContent(
       applyMeta(shell, {
-        title: 'Browse suppliers by category | EventFlow',
+        title: 'Browse suppliers by category | Event-Flow.co.uk',
         description:
-          'Compare venues, catering, photography and more from event suppliers across the UK on EventFlow.',
+          'Compare venues, catering, photography and more from event suppliers across the UK on Event-Flow.co.uk.',
         canonicalUrl: `${origin}/categories`,
         indexable,
         pageType: 'category_hub',

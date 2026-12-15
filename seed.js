@@ -128,7 +128,7 @@ async function seed(options = {}) {
       if (!ownerExists) {
         const owner = {
           id: uid('usr'),
-          name: 'EventFlow Owner',
+          name: 'Event-Flow.co.uk Owner',
           email: ownerEmail.toLowerCase(), // normalise so findOne({ email }) exact-match works
           role: 'admin',
           passwordHash: bcrypt.hashSync(ownerPassword, 10),

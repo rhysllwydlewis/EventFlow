@@ -143,7 +143,7 @@ describe('auth signup layout', () => {
     expect(googleSignupCss).toContain('inline-size: min(100%, var(--google-button-width, 320px));');
   });
 
-  it('locks only the EventFlow Google container and preserves the GIS iframe bleed', () => {
+  it('locks only the Event-Flow.co.uk Google container and preserves the GIS iframe bleed', () => {
     const googleSignupCss = fs.readFileSync(
       path.join(__dirname, '../../public/assets/css/auth-google-signup.css'),
       'utf8'

@@ -16,7 +16,7 @@ function payload(overrides = {}) {
     category: 'Venues',
     location: 'South Wales',
     website: 'https://www.example-venue.test/',
-    description: 'Independent EventFlow summary.',
+    description: 'Independent Event-Flow.co.uk summary.',
     publicEmail: 'hello@example-venue.test',
     publicPhone: '02920 000000',
     services: ['Weddings', 'Events'],

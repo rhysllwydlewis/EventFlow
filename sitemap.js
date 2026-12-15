@@ -563,7 +563,7 @@ async function generateSitemap(baseUrl) {
  * @returns {string} Robots.txt content
  */
 function generateRobotsTxt(baseUrl) {
-  return `# EventFlow Robots.txt
+  return `# Event-Flow.co.uk Robots.txt
 User-agent: *
 Allow: /
 
@@ -597,9 +597,9 @@ Crawl-delay: 1
  * @returns {string} llms.txt content
  */
 function generateLlmsTxt(baseUrl) {
-  return `# EventFlow
+  return `# Event-Flow.co.uk
 
-> EventFlow is a UK event services marketplace connecting customers planning weddings, parties and corporate events with suppliers such as photographers, venues, caterers and entertainers. It also includes a pre-loved event-items marketplace, wedding websites with RSVPs, and free planning guides.
+> Event-Flow.co.uk is a UK event services marketplace connecting customers planning weddings, parties and corporate events with suppliers such as photographers, venues, caterers and entertainers. It also includes a pre-loved event-items marketplace, wedding websites with RSVPs, and free planning guides.
 
 ## Key pages
 
@@ -608,7 +608,7 @@ function generateLlmsTxt(baseUrl) {
 - [Planning guides](${baseUrl}/guides): Free guides covering budgeting, RSVPs, suppliers and more
 - [Location hub](${baseUrl}/locations): City-by-city guides to event suppliers across the UK
 - [Public calendar](${baseUrl}/public-calendar): Wedding fayres, open days and showcases
-- [For suppliers](${baseUrl}/for-suppliers): How suppliers list and get bookings on EventFlow
+- [For suppliers](${baseUrl}/for-suppliers): How suppliers list and get bookings on Event-Flow.co.uk
 
 ## Reference
 

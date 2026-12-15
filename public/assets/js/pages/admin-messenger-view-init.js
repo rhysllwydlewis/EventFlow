@@ -200,7 +200,7 @@
     }
 
     // Update page title with id
-    document.title = `Conversation ${convId.slice(-6)} — EventFlow admin`;
+    document.title = `Conversation ${convId.slice(-6)} — Event-Flow.co.uk admin`;
 
     // Load metadata
     try {

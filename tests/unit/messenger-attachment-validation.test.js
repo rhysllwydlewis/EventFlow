@@ -174,7 +174,7 @@ describe('messenger v4 route attachment wiring', () => {
         }),
         routeFile({
           mimetype: 'text/plain',
-          buffer: Buffer.from('hello from EventFlow'),
+          buffer: Buffer.from('hello from Event-Flow.co.uk'),
           originalname: 'notes.txt',
         }),
       ],

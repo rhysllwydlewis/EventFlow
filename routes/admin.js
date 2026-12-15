@@ -520,7 +520,7 @@ router.get('/export/all', authRequired, roleRequired('admin'), async (req, res) 
   });
   const json = JSON.stringify(payload, null, 2);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="eventflow-export.json"');
+  res.setHeader('Content-Disposition', 'attachment; filename="ef-export.json"');
   res.send(json);
 });
 
@@ -3392,10 +3392,10 @@ router.get('/settings/site', authRequired, roleRequired('admin'), async (req, re
   try {
     const settings = (await dbUnified.read('settings')) || {};
     const site = settings.site || {
-      name: 'EventFlow',
+      name: 'Event-Flow.co.uk',
       tagline: 'Event planning made simple',
-      contactEmail: 'hello@eventflow.com',
-      supportEmail: 'support@eventflow.com',
+      contactEmail: 'hello@event-flow.co.uk',
+      supportEmail: 'support@event-flow.co.uk',
     };
     res.json(site);
   } catch (error) {
@@ -3419,10 +3419,10 @@ router.put(
 
       const settings = (await dbUnified.read('settings')) || {};
       settings.site = {
-        name: name || 'EventFlow',
+        name: name || 'Event-Flow.co.uk',
         tagline: tagline || 'Event planning made simple',
-        contactEmail: contactEmail || 'hello@eventflow.com',
-        supportEmail: supportEmail || 'support@eventflow.com',
+        contactEmail: contactEmail || 'hello@event-flow.co.uk',
+        supportEmail: supportEmail || 'support@event-flow.co.uk',
         updatedAt: new Date().toISOString(),
         updatedBy: req.user.email,
       };
@@ -4664,7 +4664,7 @@ router.post(
           await postmark.sendMail({
             to: ticket.senderEmail,
             from: process.env.POSTMARK_FROM_SUPPORT || process.env.POSTMARK_FROM,
-            subject: `Reply to your EventFlow support ticket: ${subjectText}`,
+            subject: `Reply to your Event-Flow.co.uk support ticket: ${subjectText}`,
             template: 'support-ticket-reply',
             templateData: {
               name: senderName,
@@ -4672,7 +4672,7 @@ router.post(
               replyMessageHtml: safeLineBreakHtml(message),
               ticketUrl,
               supportEmail: process.env.POSTMARK_FROM_SUPPORT || process.env.POSTMARK_FROM,
-              preheader: 'The EventFlow Support Team has replied to your ticket.',
+              preheader: 'The Event-Flow.co.uk Support Team has replied to your ticket.',
             },
             text: [
               `Hi ${senderName},`,
@@ -4685,7 +4685,7 @@ router.post(
               `To view and respond to your ticket, please visit:`,
               ticketUrl,
               '',
-              '— The EventFlow Support Team',
+              '— The Event-Flow.co.uk Support Team',
             ].join('\n'),
             messageStream: 'outbound',
           });
@@ -4890,14 +4890,14 @@ router.post(
             text: [
               `Hi ${senderName},`,
               '',
-              `Thank you for contacting EventFlow. We have a reply to your enquiry: "${subjectText}"`,
+              `Thank you for contacting Event-Flow.co.uk. We have a reply to your enquiry: "${subjectText}"`,
               '',
               message,
               '',
               'If you have any further questions, please visit our contact page:',
               `${baseUrl}/contact`,
               '',
-              '— The EventFlow Team',
+              '— The Event-Flow.co.uk Team',
             ].join('\n'),
             messageStream: 'outbound',
           });

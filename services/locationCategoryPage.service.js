@@ -244,7 +244,7 @@ function buildCategoryMetadata(input) {
   const supplierCount = rankedSuppliers.length;
 
   const title = locationPages.truncate(
-    (page && page.seo.title) || `${category.name} in ${city.name} | EventFlow`,
+    (page && page.seo.title) || `${category.name} in ${city.name} | Event-Flow.co.uk`,
     70
   );
 
@@ -253,7 +253,7 @@ function buildCategoryMetadata(input) {
       (page && page.content.intro) ||
       `Find ${category.name.toLowerCase()} suppliers based in or serving ${city.name}, ${
         city.nation
-      }. Compare profiles and message suppliers directly through EventFlow.`,
+      }. Compare profiles and message suppliers directly through Event-Flow.co.uk.`,
     160
   );
 
@@ -362,21 +362,21 @@ function buildCategoryCollectionStructuredData(input) {
  */
 const AUTOMATIC_CATEGORY_INTRO_TEMPLATES = [
   ({ city, category, supplierCount, supplierNoun, packageCount }) =>
-    `EventFlow lists ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} in ${city.name}${
+    `Event-Flow.co.uk lists ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} in ${city.name}${
       packageCount
         ? `, with ${packageCount} ${packageCount === 1 ? 'package' : 'packages'} you can book directly`
         : ''
-    }. Compare profiles and message suppliers through EventFlow.`,
+    }. Compare profiles and message suppliers through Event-Flow.co.uk.`,
   ({ city, category, supplierCount, supplierNoun }) =>
-    `Looking for ${category.name.toLowerCase()} in ${city.name}? EventFlow currently lists ${supplierCount} ${supplierNoun}. Browse profiles and get in touch directly.`,
+    `Looking for ${category.name.toLowerCase()} in ${city.name}? Event-Flow.co.uk currently lists ${supplierCount} ${supplierNoun}. Browse profiles and get in touch directly.`,
   ({ city, category, supplierCount, supplierNoun, packageCount }) =>
-    `${city.name} has ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} on EventFlow${
+    `${city.name} has ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun} on Event-Flow.co.uk${
       packageCount
         ? `, with ${packageCount} ready-made ${packageCount === 1 ? 'package' : 'packages'}`
         : ''
     }. See who is based locally and who travels to your event.`,
   ({ city, category, supplierCount, supplierNoun }) =>
-    `Planning an event in ${city.name}? EventFlow connects you with ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun}, each contactable directly through the platform.`,
+    `Planning an event in ${city.name}? Event-Flow.co.uk connects you with ${supplierCount} ${category.name.toLowerCase()} ${supplierNoun}, each contactable directly through the platform.`,
 ];
 
 /**

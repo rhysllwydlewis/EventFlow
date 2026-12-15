@@ -414,7 +414,7 @@ async function runNpmAudit() {
 
 async function main() {
   console.log(`\n${C.bold}${C.blue}${'═'.repeat(60)}${C.reset}`);
-  console.log(`${C.bold}${C.blue}  EventFlow Go-Live Audit${C.reset}`);
+  console.log(`${C.bold}${C.blue}  Event-Flow.co.uk Go-Live Audit${C.reset}`);
   console.log(`${C.blue}${'═'.repeat(60)}${C.reset}`);
 
   const targetIsLive = !!AUDIT_TARGET;

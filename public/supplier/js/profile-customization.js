@@ -494,7 +494,7 @@
   function automaticThemeNote() {
     const { family } = sharedTheme.resolveCategoryTheme(editingCategory);
     return family === 'default'
-      ? 'EventFlow teal is used, because your category has no colour of its own.'
+      ? 'Event-Flow.co.uk teal is used, because your category has no colour of its own.'
       : `Your ${editingCategory} category colour is applied to your profile automatically.`;
   }
 

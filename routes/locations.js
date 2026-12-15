@@ -133,7 +133,7 @@ function applyMeta(html, meta) {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:site_name" content="EventFlow" />`,
+    `<meta property="og:site_name" content="Event-Flow.co.uk" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="ef-page-type" content="${escapeHtml(meta.pageType)}" />`,
   ];
@@ -420,7 +420,7 @@ function renderHub({ cities, counts }) {
       ${body}
       <section class="efl-section" aria-labelledby="efl-hub-cta">
         <h2 id="efl-hub-cta">Run an event business?</h2>
-        <p class="efl-prose">Add your business to EventFlow and tell us the areas you cover, so you appear on the city pages that matter to you.</p>
+        <p class="efl-prose">Add your business to Event-Flow.co.uk and tell us the areas you cover, so you appear on the city pages that matter to you.</p>
         <p class="efl-actions"><a class="efl-btn efl-btn--solid" href="/for-suppliers">List your business</a></p>
       </section>
     </div>`;
@@ -450,7 +450,7 @@ router.get(['/locations', '/locations.html'], publicReadLimiter, async (req, res
     }
 
     const metadata = {
-      title: 'Event Suppliers by UK City | EventFlow',
+      title: 'Event Suppliers by UK City | Event-Flow.co.uk',
       description:
         'Browse event suppliers by UK city. Compare venues, catering, photography and more from suppliers based in or serving your area.',
       canonicalUrl: `${locationPages.safeBaseUrl(BASE_URL)}/locations`,
@@ -663,7 +663,7 @@ function renderCityPage(model) {
 
   sections.push(`<section class="efl-hero efl-hero--city">
     <div class="efl-hero__copy">
-      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Plan locally with EventFlow</span>
+      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Plan locally with Event-Flow.co.uk</span>
       <h1>${escapeHtml(metadata.heading)}</h1>
       ${page.content.intro ? `<p class="efl-hero__intro">${escapeHtml(page.content.intro)}</p>` : ''}
       <form class="efl-search efl-search--city" role="search" action="/suppliers" method="GET">
@@ -728,7 +728,7 @@ function renderCityPage(model) {
     </section>`);
   } else {
     sections.push(`<section class="efl-section">
-      <p class="efl-prose">We are still building EventFlow's supplier network in ${escapeHtml(city.name)}. <a href="/suppliers">Browse every supplier</a> or <a href="/for-suppliers">add your business</a>.</p>
+      <p class="efl-prose">We are still building Event-Flow.co.uk's supplier network in ${escapeHtml(city.name)}. <a href="/suppliers">Browse every supplier</a> or <a href="/for-suppliers">add your business</a>.</p>
     </section>`);
   }
 
@@ -859,7 +859,7 @@ function renderCityPage(model) {
 
   sections.push(`<section class="efl-section efl-next" aria-labelledby="efl-next">
     <div><span class="efl-next__kicker">Ready when you are</span><h2 id="efl-next">Bring your ${escapeHtml(city.name)} event together</h2>
-    <p>Shortlist the suppliers you like, message them through EventFlow and request quotes in one place.</p></div>
+    <p>Shortlist the suppliers you like, message them through Event-Flow.co.uk and request quotes in one place.</p></div>
     <p class="efl-actions">
       <a class="efl-btn efl-btn--solid" href="/suppliers?location=${encodeURIComponent(city.name)}">Browse ${escapeHtml(city.name)} suppliers</a>
       <a class="efl-btn efl-btn--ghost" href="/for-suppliers">List your business</a>
@@ -1008,7 +1008,7 @@ function renderCategoryPage(model) {
 
   sections.push(`<section class="efl-hero efl-hero--city">
     <div class="efl-hero__copy">
-      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Plan locally with EventFlow</span>
+      <span class="efl-hero__kicker"><span aria-hidden="true">&#9679;</span> Plan locally with Event-Flow.co.uk</span>
       <h1>${escapeHtml(metadata.heading)}</h1>
       ${page.content.intro ? `<p class="efl-hero__intro">${escapeHtml(page.content.intro)}</p>` : ''}
       <form class="efl-search efl-search--city" role="search" action="/suppliers" method="GET">
@@ -1046,7 +1046,7 @@ function renderCategoryPage(model) {
     </section>`);
   } else {
     sections.push(`<section class="efl-section">
-      <p class="efl-prose">We are still building EventFlow's ${escapeHtml(category.name.toLowerCase())} network in ${escapeHtml(city.name)}. <a href="/locations/${escapeHtml(city.slug)}">See every supplier in ${escapeHtml(city.name)}</a> or <a href="/for-suppliers">add your business</a>.</p>
+      <p class="efl-prose">We are still building Event-Flow.co.uk's ${escapeHtml(category.name.toLowerCase())} network in ${escapeHtml(city.name)}. <a href="/locations/${escapeHtml(city.slug)}">See every supplier in ${escapeHtml(city.name)}</a> or <a href="/for-suppliers">add your business</a>.</p>
     </section>`);
   }
 
@@ -1177,7 +1177,7 @@ function renderCategoryPage(model) {
 
   sections.push(`<section class="efl-section efl-next" aria-labelledby="efl-next">
     <div><span class="efl-next__kicker">Ready when you are</span><h2 id="efl-next">Bring your ${escapeHtml(city.name)} event together</h2>
-    <p>Shortlist the suppliers you like, message them through EventFlow and request quotes in one place.</p></div>
+    <p>Shortlist the suppliers you like, message them through Event-Flow.co.uk and request quotes in one place.</p></div>
     <p class="efl-actions">
       <a class="efl-btn efl-btn--solid" href="/suppliers?category=${encodeURIComponent(category.name)}&location=${encodeURIComponent(city.name)}">Browse ${escapeHtml(category.name)} suppliers</a>
       <a class="efl-btn efl-btn--ghost" href="/for-suppliers">List your business</a>

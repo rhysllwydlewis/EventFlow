@@ -87,10 +87,10 @@ describe('homepage guidance setting', () => {
   });
 
   test('an update records who and when and leaves other settings alone', () => {
-    const next = updateHomepageGuidance({ siteName: 'EventFlow' }, false, {
+    const next = updateHomepageGuidance({ siteName: 'Event-Flow.co.uk' }, false, {
       email: 'admin@example.com',
     });
-    expect(next.siteName).toBe('EventFlow');
+    expect(next.siteName).toBe('Event-Flow.co.uk');
     expect(next.homepageGuidance).toMatchObject({ enabled: false, updatedBy: 'admin@example.com' });
     expect(Number.isNaN(Date.parse(next.homepageGuidance.updatedAt))).toBe(false);
   });
@@ -130,7 +130,7 @@ describe.each([
 
   beforeEach(() => {
     jest.clearAllMocks();
-    dbUnified.read.mockResolvedValue({ siteName: 'EventFlow' });
+    dbUnified.read.mockResolvedValue({ siteName: 'Event-Flow.co.uk' });
     dbUnified.writeAndVerify.mockImplementation(async (_name, data) => ({ success: true, data }));
   });
 
@@ -183,7 +183,7 @@ describe.each([
     });
     const [collection, saved] = dbUnified.writeAndVerify.mock.calls[0];
     expect(collection).toBe('settings');
-    expect(saved.siteName).toBe('EventFlow');
+    expect(saved.siteName).toBe('Event-Flow.co.uk');
     expect(saved[setting].enabled).toBe(false);
     expect(auditLog).toHaveBeenCalledWith(
       expect.objectContaining({ action, targetId: key, details: { enabled: false } })

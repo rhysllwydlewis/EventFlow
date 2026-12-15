@@ -147,7 +147,7 @@ describe('composeCategoryDirectoryIntro', () => {
 
 describe('buildCategoryDirectoryStructuredData', () => {
   it('omits mainEntity when no supplier resolves to a URL', () => {
-    const metadata = { title: 'Venues suppliers | EventFlow', description: 'x' };
+    const metadata = { title: 'Venues suppliers | Event-Flow.co.uk', description: 'x' };
     const data = categoryDirectoryPages.buildCategoryDirectoryStructuredData({
       category: venues,
       metadata,
@@ -160,7 +160,7 @@ describe('buildCategoryDirectoryStructuredData', () => {
   });
 
   it('lists suppliers as an ItemList when URLs resolve', () => {
-    const metadata = { title: 'Venues suppliers | EventFlow', description: 'x' };
+    const metadata = { title: 'Venues suppliers | Event-Flow.co.uk', description: 'x' };
     const data = categoryDirectoryPages.buildCategoryDirectoryStructuredData({
       category: venues,
       metadata,

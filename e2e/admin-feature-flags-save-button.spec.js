@@ -62,7 +62,7 @@ test.describe('Admin Feature Flags Save Button', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          name: 'EventFlow',
+          name: 'Event-Flow.co.uk',
           tagline: 'Test Site',
           contactEmail: 'contact@test.com',
           supportEmail: 'support@test.com',

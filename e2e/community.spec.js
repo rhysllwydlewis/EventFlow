@@ -30,8 +30,8 @@ test.describe('Community — logged-out browsing', () => {
     page,
   }) => {
     await page.goto('/community');
-    await expect(page).toHaveTitle(/EventFlow Community/);
-    await expect(page.locator('h1').first()).toContainText('EventFlow Community');
+    await expect(page).toHaveTitle(/Event-Flow\.co\.uk Community/);
+    await expect(page.locator('h1').first()).toContainText('Event-Flow.co.uk Community');
     await expect(page.getByRole('searchbox', { name: /search the community/i })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Start a discussion' }).first()).toBeVisible();
   });

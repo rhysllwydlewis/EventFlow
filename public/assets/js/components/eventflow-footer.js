@@ -126,12 +126,12 @@
     return `${footerWaves()}${renderNewsletter(homepage)}
       <div class="ef-footer-inner">
         <div class="ef-footer-brand">
-          <a href="/" class="ef-brand-logo" aria-label="EventFlow home"><span class="ef-brand-logo-name">EventFlow</span></a>
+          <a href="/" class="ef-brand-logo" aria-label="Event-Flow.co.uk home"><span class="ef-brand-logo-name">Event-Flow.co.uk</span></a>
           <p class="ef-brand-tagline">${tagline}</p>
           <p class="ef-brand-operated">Operated by <a href="https://vexi.co.uk" target="_blank" rel="noopener noreferrer">VEXI</a></p>
           <div class="ef-socials">
-            <a href="https://www.instagram.com/eventflowuk" class="ef-social-link" aria-label="EventFlow on Instagram" target="_blank" rel="noopener noreferrer">${socialIcon('instagram')}</a>
-            <a href="https://www.facebook.com/eventflowuk" class="ef-social-link" aria-label="EventFlow on Facebook" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}</a>
+            <a href="https://www.instagram.com/eventflowuk" class="ef-social-link" aria-label="Event-Flow.co.uk on Instagram" target="_blank" rel="noopener noreferrer">${socialIcon('instagram')}</a>
+            <a href="https://www.facebook.com/eventflowuk" class="ef-social-link" aria-label="Event-Flow.co.uk on Facebook" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}</a>
           </div>
         </div>
         <nav class="ef-footer-nav" aria-label="Platform links"><div class="ef-nav-head"><div class="ef-nav-head-icon">${navIcon('platform')}</div><span class="ef-nav-head-label">Platform</span></div><ul class="ef-nav-list"><li><a href="/start">Plan an Event</a></li><li><a href="/suppliers">Browse Suppliers</a></li><li><a href="/community">Community</a></li><li><a href="/marketplace">Marketplace</a></li><li><a href="/pricing">Pricing</a></li></ul></nav>
@@ -139,7 +139,7 @@
         <nav class="ef-footer-nav" aria-label="Legal links"><div class="ef-nav-head"><div class="ef-nav-head-icon">${navIcon('legal')}</div><span class="ef-nav-head-label">Legal</span></div><ul class="ef-nav-list"><li><a href="/legal">Legal Hub</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><button type="button" class="ef-cookie-link" data-cookie-prefs>Cookie preferences</button></li></ul></nav>
         ${accountColumn}
       </div>
-      <div class="ef-footer-bar"><div class="ef-footer-bar-inner"><p>© 2025–${year} EventFlow. All rights reserved.</p></div></div>`;
+      <div class="ef-footer-bar"><div class="ef-footer-bar-inner"><p>© 2025–${year} Event-Flow.co.uk. All rights reserved.</p></div></div>`;
   };
 
   const bindNewsletter = footer => {

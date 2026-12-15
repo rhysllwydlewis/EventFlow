@@ -162,9 +162,9 @@ describe('homepage V2 hero parity with V1', () => {
 
   test('the header brand is the wordmark lockup, matching V1', () => {
     expect(homeV2Html).toContain(
-      '<a class="hv2-brand ef-brand" href="/" aria-label="EventFlow home">'
+      '<a class="hv2-brand ef-brand" href="/" aria-label="Event-Flow.co.uk home">'
     );
-    expect(homeV2Html).toContain('<span class="ef-brand-text">EventFlow</span>');
+    expect(homeV2Html).toContain('<span class="ef-brand-text">Event-Flow.co.uk</span>');
   });
 
   test('the signed-out auth pill reads "Log in" before scripts run', () => {

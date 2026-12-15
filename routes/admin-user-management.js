@@ -631,7 +631,7 @@ router.get('/marketing-export', authRequired, roleRequired('admin'), async (req,
       userAgent: req.get('user-agent'),
     });
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="eventflow-marketing.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="ef-marketing.csv"');
     res.send(csv);
   } catch (error) {
     logger.error('Error exporting marketing users:', error);
@@ -677,7 +677,7 @@ async function sendUsersCsv(req, res) {
       userAgent: req.get('user-agent'),
     });
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="eventflow-users.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="ef-users.csv"');
     res.send(csv);
   } catch (error) {
     logger.error('Error exporting users:', error);
@@ -3084,7 +3084,7 @@ router.post(
         error:
           user.verified === true
             ? 'User is already verified'
-            : 'No EventFlow verification email is required for this account',
+            : 'No Event-Flow.co.uk verification email is required for this account',
       });
     }
 

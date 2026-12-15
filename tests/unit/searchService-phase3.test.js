@@ -199,10 +199,10 @@ describe('getRankingReason', () => {
     expect(reason).toMatch(/Highly rated/);
   });
 
-  it('should return "New on EventFlow" for recently created suppliers', () => {
+  it('should return "New on Event-Flow.co.uk" for recently created suppliers', () => {
     const item = { createdAt: new Date().toISOString(), averageRating: 3.0, reviewCount: 0 };
     const reason = getRankingReason(item, '');
-    expect(reason).toBe('New on EventFlow');
+    expect(reason).toBe('New on Event-Flow.co.uk');
   });
 
   it('should return "Verified supplier" for verified items', () => {

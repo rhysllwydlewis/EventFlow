@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '../..');
 const read = relative => fs.readFileSync(path.join(ROOT, relative), 'utf8');
 
 describe('shared accent palette', () => {
-  test('derives the same shades the public profile has always shown (EventFlow teal)', () => {
+  test('derives the same shades the public profile has always shown (Event-Flow.co.uk teal)', () => {
     // Golden values from the implementation that shipped in supplier-profile-polish.js
     // before it moved here; the move must not change a single colour.
     expect(theme.createAccentPalette('#0B8073')).toEqual({

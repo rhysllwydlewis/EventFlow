@@ -311,7 +311,7 @@ function sanitiseHomepage(content) {
         `<h3 class="ef-card__title">Verified Suppliers<\\/h3>\\s*<p class="ef-card__text">${HOMEPAGE_DIRTY_COPY.supplierClaim}<\\/p>`,
         'i'
       ),
-      '<h3 class="ef-card__title">Suppliers opening in stages</h3><p class="ef-card__text">New supplier profiles are being added as EventFlow opens across the UK</p>'
+      '<h3 class="ef-card__title">Suppliers opening in stages</h3><p class="ef-card__text">New supplier profiles are being added as Event-Flow.co.uk opens across the UK</p>'
     )
     .replace(new RegExp(HOMEPAGE_DIRTY_COPY.testimonialsHeading, 'gi'), '')
     .replace(/Real experiences from real event planners/gi, '')

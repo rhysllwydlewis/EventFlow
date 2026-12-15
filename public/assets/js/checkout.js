@@ -241,7 +241,7 @@
             }
             ${
               plan.earlyAccess
-                ? '<div class="plan-early-note">Early access pricing while EventFlow is in development.</div>'
+                ? '<div class="plan-early-note">Early access pricing while Event-Flow.co.uk is in development.</div>'
                 : ''
             }
             <ul class="features">

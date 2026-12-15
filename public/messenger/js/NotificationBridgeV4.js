@@ -26,7 +26,7 @@ class NotificationBridgeV4 {
   constructor(options = {}) {
     this.options = {
       bellSelector: '#notificationBadge',
-      titlePrefix: 'EventFlow',
+      titlePrefix: 'Event-Flow.co.uk',
       ...options,
     };
 

@@ -48,7 +48,7 @@ describe('Security Features Integration Tests', () => {
     test('speakeasy should generate valid secrets', () => {
       const secret = speakeasy.generateSecret({
         name: 'TestApp',
-        issuer: 'EventFlow',
+        issuer: 'Event-Flow.co.uk',
       });
 
       expect(secret).toHaveProperty('base32');

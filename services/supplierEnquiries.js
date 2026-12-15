@@ -731,7 +731,7 @@ async function replyToEnquiry({ supplier, owner, id, message }, deps = {}) {
         supplierName,
         replyMessageHtml: replyToHtml(text),
       },
-      text: `${supplierName} replied to your enquiry on EventFlow:\n\n${text}\n\nReply to this email to answer them directly.`,
+      text: `${supplierName} replied to your enquiry on Event-Flow.co.uk:\n\n${text}\n\nReply to this email to answer them directly.`,
       from: postmark.FROM_NOREPLY,
       tags: ['supplier-enquiry-reply', 'transactional'],
       messageStream: 'outbound',

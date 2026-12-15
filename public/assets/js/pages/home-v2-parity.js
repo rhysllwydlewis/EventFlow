@@ -439,7 +439,7 @@
       .map(item => {
         const title = escapeHtml(item.title || item.name || 'Event package');
         const supplier = escapeHtml(
-          item.supplier_name || item.supplierName || 'EventFlow supplier'
+          item.supplier_name || item.supplierName || 'Event-Flow.co.uk supplier'
         );
         const description = escapeHtml(
           item.description || 'A curated package for your next event.'

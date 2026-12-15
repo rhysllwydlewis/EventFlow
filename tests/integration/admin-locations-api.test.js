@@ -352,7 +352,7 @@ describe('PATCH /api/v1/admin/locations/:slug', () => {
       .send({
         status: 'pilot',
         content: { intro: 'Cardiff has a deep bench of venues and caterers.' },
-        seo: { title: 'Event Suppliers in Cardiff | EventFlow' },
+        seo: { title: 'Event Suppliers in Cardiff | Event-Flow.co.uk' },
       });
 
     expect(response.status).toBe(200);

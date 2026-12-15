@@ -9,7 +9,7 @@ test.describe('Current supplier discovery contracts @backend', () => {
     const response = await page.goto('/suppliers', { waitUntil: 'domcontentloaded' });
 
     expect(response?.status()).toBeLessThan(500);
-    await expect(page).toHaveTitle(/supplier|EventFlow/i);
+    await expect(page).toHaveTitle(/supplier|Event-Flow\.co\.uk/i);
     await expect(page.locator('main, #main-content').first()).toBeVisible();
 
     const searchControls = page.locator(

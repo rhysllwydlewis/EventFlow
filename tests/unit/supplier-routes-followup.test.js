@@ -31,7 +31,7 @@ jest.mock('../../middleware/rateLimits', () => ({
 const mockSendMail = jest.fn();
 jest.mock('../../utils/postmark', () => ({
   sendMail: (...args) => mockSendMail(...args),
-  FROM_NOREPLY: 'EventFlow <noreply@example.com>',
+  FROM_NOREPLY: 'Event-Flow.co.uk <noreply@example.com>',
 }));
 
 const express = require('express');
@@ -103,7 +103,7 @@ beforeEach(() => {
 });
 
 describe('POST /enquiries/:id/reply', () => {
-  it('emails the customer from EventFlow with the owner as Reply-To, stores it and marks handled', async () => {
+  it('emails the customer from Event-Flow.co.uk with the owner as Reply-To, stores it and marks handled', async () => {
     const res = await reply('qr_1', 'Hi Alice,\n\nWe are free on 12 June.\nBest, Moor');
 
     expect(res.status).toBe(200);
@@ -112,7 +112,7 @@ describe('POST /enquiries/:id/reply', () => {
     expect(mail).toMatchObject({
       to: 'alice@example.com',
       replyTo: 'owner@moor.example',
-      from: 'EventFlow <noreply@example.com>',
+      from: 'Event-Flow.co.uk <noreply@example.com>',
       template: 'supplier-enquiry-reply',
       subject: 'Moor Audio replied to your enquiry',
     });

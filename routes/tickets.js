@@ -613,7 +613,7 @@ router.post('/:id/reply', authRequired, csrfProtection, writeLimiter, async (req
         await postmark.sendMail({
           to: ticket.senderEmail,
           from: postmark.FROM_SUPPORT,
-          subject: `Reply to your EventFlow support ticket: ${ticket.subject}`,
+          subject: `Reply to your Event-Flow.co.uk support ticket: ${ticket.subject}`,
           template: 'support-ticket-reply',
           templateData: {
             name: ticket.senderName || 'there',
@@ -621,9 +621,9 @@ router.post('/:id/reply', authRequired, csrfProtection, writeLimiter, async (req
             replyMessageHtml: safeLineBreakHtml(message),
             ticketUrl,
             supportEmail: postmark.FROM_SUPPORT,
-            preheader: 'The EventFlow Support Team has replied to your ticket.',
+            preheader: 'The Event-Flow.co.uk Support Team has replied to your ticket.',
           },
-          text: `You have received a reply to your EventFlow support ticket.
+          text: `You have received a reply to your Event-Flow.co.uk support ticket.
 
 Ticket: ${ticket.subject}
 

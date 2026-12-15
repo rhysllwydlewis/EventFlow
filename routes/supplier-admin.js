@@ -112,27 +112,27 @@ async function sendVerificationEmail(supplier, action, notes) {
   // Per-status configuration for the supplier-verification-status.html template
   const statusConfig = {
     approved: {
-      subject: 'Your EventFlow supplier profile has been approved',
+      subject: 'Your Event-Flow.co.uk supplier profile has been approved',
       statusTitle: 'Your profile has been approved',
       statusMessage:
         'Great news — your supplier profile has been reviewed and approved. ' +
-        'You can now appear in search results, receive enquiries, and accept bookings on EventFlow.',
+        'You can now appear in search results, receive enquiries, and accept bookings on Event-Flow.co.uk.',
       headerGradient: 'linear-gradient(135deg,#065F46 0%,#059669 100%)',
       ctaGradient: 'linear-gradient(135deg,#065F46,#047857)',
       ctaText: 'Go to Your Dashboard',
     },
     rejected: {
-      subject: 'Your EventFlow supplier application — update required',
+      subject: 'Your Event-Flow.co.uk supplier application — update required',
       statusTitle: 'Your application could not be approved at this time',
       statusMessage:
-        'Thank you for applying to join EventFlow. Unfortunately, after review, we’re unable to approve your profile in its current form. ' +
+        'Thank you for applying to join Event-Flow.co.uk. Unfortunately, after review, we’re unable to approve your profile in its current form. ' +
         'You may update your profile and resubmit for review at any time.',
       headerGradient: 'linear-gradient(135deg,#7C3AED 0%,#8B5CF6 100%)',
       ctaGradient: 'linear-gradient(135deg,#6D28D9,#7C3AED)',
       ctaText: 'Update Your Profile',
     },
     needs_changes: {
-      subject: 'Action required: your EventFlow supplier profile needs changes',
+      subject: 'Action required: your Event-Flow.co.uk supplier profile needs changes',
       statusTitle: 'A few changes are needed before approval',
       statusMessage:
         'We have reviewed your supplier profile and need some updates before we can approve it. ' +
@@ -142,10 +142,10 @@ async function sendVerificationEmail(supplier, action, notes) {
       ctaText: 'Update Your Profile',
     },
     suspended: {
-      subject: 'Your EventFlow supplier account has been suspended',
+      subject: 'Your Event-Flow.co.uk supplier account has been suspended',
       statusTitle: 'Your supplier account has been suspended',
       statusMessage:
-        'Your EventFlow supplier account has been temporarily suspended and is not currently visible to customers. ' +
+        'Your Event-Flow.co.uk supplier account has been temporarily suspended and is not currently visible to customers. ' +
         'If you believe this is in error, please contact our support team.',
       headerGradient: 'linear-gradient(135deg,#DC2626 0%,#EF4444 100%)',
       ctaGradient: 'linear-gradient(135deg,#B91C1C,#DC2626)',

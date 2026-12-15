@@ -114,7 +114,7 @@ describe('GET /categories/:categorySlug', () => {
     mockDb.seed('suppliers', [supplier('1', 'Cake'), supplier('2', 'Cake'), supplier('3', 'Cake')]);
     const response = await request(buildApp()).get('/categories/cake');
     expect(response.status).toBe(200);
-    expect(response.text).toContain('Does EventFlow list wedding cake suppliers?');
+    expect(response.text).toContain('Does Event-Flow.co.uk list wedding cake suppliers?');
     expect(response.text).toContain('"@type":"FAQPage"');
   });
 
@@ -126,7 +126,7 @@ describe('GET /categories/:categorySlug', () => {
     ]);
     const response = await request(buildApp()).get('/categories/entertainment');
     expect(response.status).toBe(200);
-    expect(response.text).toContain('Does EventFlow list photo booth suppliers?');
+    expect(response.text).toContain('Does Event-Flow.co.uk list photo booth suppliers?');
   });
 
   it('names wedding car hire explicitly on the Transport category page', async () => {
@@ -137,7 +137,7 @@ describe('GET /categories/:categorySlug', () => {
     ]);
     const response = await request(buildApp()).get('/categories/transport');
     expect(response.status).toBe(200);
-    expect(response.text).toContain('Does EventFlow list wedding car hire suppliers?');
+    expect(response.text).toContain('Does Event-Flow.co.uk list wedding car hire suppliers?');
     expect(response.text).toContain('"@type":"FAQPage"');
   });
 
@@ -150,7 +150,7 @@ describe('GET /categories/:categorySlug', () => {
     const response = await request(buildApp()).get('/categories/catering');
     expect(response.status).toBe(200);
     expect(response.text).toContain(
-      'Does EventFlow list hog roasts, ice cream vans and other novelty catering?'
+      'Does Event-Flow.co.uk list hog roasts, ice cream vans and other novelty catering?'
     );
   });
 
@@ -162,7 +162,7 @@ describe('GET /categories/:categorySlug', () => {
     ]);
     const response = await request(buildApp()).get('/categories/stationery');
     expect(response.status).toBe(200);
-    expect(response.text).toContain('Does EventFlow list wedding invitation suppliers?');
+    expect(response.text).toContain('Does Event-Flow.co.uk list wedding invitation suppliers?');
   });
 
   it('makes the whole supplier card clickable, not just the name', async () => {

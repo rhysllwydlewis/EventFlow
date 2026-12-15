@@ -108,7 +108,7 @@
     section.setAttribute('aria-labelledby', 'analyticsDecisionTitle');
     section.innerHTML = `
       <div class="analytics-decision-header">
-        <div><span class="analytics-decision-eyebrow">Decision dashboard</span><h2 id="analyticsDecisionTitle">What changed, what converted and what needs attention</h2><p>Period comparisons and EventFlow-specific performance using the same consented first-party data.</p></div>
+        <div><span class="analytics-decision-eyebrow">Decision dashboard</span><h2 id="analyticsDecisionTitle">What changed, what converted and what needs attention</h2><p>Period comparisons and performance specific to this site using the same consented first-party data.</p></div>
         <button id="analyticsExportCsv" type="button" class="btn-secondary">Export current period CSV</button>
       </div>
       <div id="analyticsComparisonGrid" class="analytics-comparison-grid" aria-label="Current versus previous period"><div class="analytics-decision-empty">Loading period comparison…</div></div>
@@ -354,7 +354,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `eventflow-analytics-${reportingDays()}-days.csv`;
+    link.download = `ef-analytics-${reportingDays()}-days.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();

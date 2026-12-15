@@ -145,7 +145,7 @@ describe('budget.html markup', () => {
   });
 
   test('titles the page and keeps it out of search indexes', () => {
-    expect(html).toMatch(/<title>Budget[^<]*EventFlow<\/title>/);
+    expect(html).toMatch(/<title>Budget[^<]*Event-Flow\.co\.uk<\/title>/);
     expect(html).toContain('noindex');
   });
 });

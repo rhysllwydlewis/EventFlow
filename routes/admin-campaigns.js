@@ -433,7 +433,7 @@ router.post(
     try {
       const {
         to,
-        subject = '(Test) EventFlow Campaign',
+        subject = '(Test) Event-Flow.co.uk Campaign',
         templateName = 'marketing',
         bodyHtml,
         intro,

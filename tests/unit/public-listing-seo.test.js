@@ -112,7 +112,7 @@ describe('public listing SEO service', () => {
       baseUrl: 'https://event-flow.co.uk',
     });
     expect(seo.description).toBe(
-      'Full Day Wedding Photography from Cwm Valley Events, a photography package in Cardiff on EventFlow — compare pricing, photos and availability for UK event supp…'
+      'Full Day Wedding Photography from Cwm Valley Events, a photography package in Cardiff on Event-Flow.co.uk — compare pricing, photos and availability for UK eve…'
     );
     expect(seo.description).toHaveLength(160);
   });
@@ -130,7 +130,7 @@ describe('public listing SEO service', () => {
       baseUrl: 'https://event-flow.co.uk',
     });
     expect(seo.description).toBe(
-      'Party Package from Acme Events on EventFlow — compare pricing, photos and availability for UK event suppliers.'
+      'Party Package from Acme Events on Event-Flow.co.uk — compare pricing, photos and availability for UK event suppliers.'
     );
   });
 
@@ -138,13 +138,13 @@ describe('public listing SEO service', () => {
     const undescribedEvent = { ...futureEvent, description: '' };
     const seo = buildEventSeoModel(undescribedEvent, { baseUrl: 'https://event-flow.co.uk' });
     expect(seo.description).toBe(
-      'Cardiff Wedding Fair on EventFlow, Cardiff City Hall, Cardiff, CF10 3ND — see the date, venue and booking details for this public event.'
+      'Cardiff Wedding Fair on Event-Flow.co.uk, Cardiff City Hall, Cardiff, CF10 3ND — see the date, venue and booking details for this public event.'
     );
 
     const noLocationEvent = { ...undescribedEvent, venueName: '', townCity: '', postcode: '' };
     const bareSeo = buildEventSeoModel(noLocationEvent, { baseUrl: 'https://event-flow.co.uk' });
     expect(bareSeo.description).toBe(
-      'Cardiff Wedding Fair on EventFlow — see the date, venue and booking details for this public event.'
+      'Cardiff Wedding Fair on Event-Flow.co.uk — see the date, venue and booking details for this public event.'
     );
   });
 

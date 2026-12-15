@@ -14,7 +14,7 @@ const dbUtils = require('./db-utils');
 const { initializeCollections } = require('./models');
 
 async function migrate() {
-  console.log('=== EventFlow Data Migration: JSON to MongoDB ===\n');
+  console.log('=== Event-Flow.co.uk Data Migration: JSON to MongoDB ===\n');
 
   try {
     // Connect to MongoDB

@@ -542,7 +542,7 @@
     const help = el(
       'p',
       'sdh-note',
-      'Sent by email from EventFlow. Their answer comes to your account email address.'
+      'Sent by email from Event-Flow.co.uk. Their answer comes to your account email address.'
     );
     help.id = 'sdh-enquiry-reply-help';
     const send = el('button', 'sdh-btn sdh-btn--primary sdh-btn--sm', 'Send reply');

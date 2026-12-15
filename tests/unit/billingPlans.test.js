@@ -68,7 +68,7 @@ describe('billingPlans canonical registry', () => {
     expect(resolvePriceIdForRequest('enterprise_plus_unapproved')).toBeNull();
   });
 
-  it('keeps checkout return URLs on the configured EventFlow origin', () => {
+  it('keeps checkout return URLs on the configured Event-Flow.co.uk origin', () => {
     const { normaliseReturnUrl } = loadBillingPlansWithEnv({
       BASE_URL: 'https://event-flow.co.uk',
     });

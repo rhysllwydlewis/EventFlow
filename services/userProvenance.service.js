@@ -320,7 +320,7 @@ function eventflowEmailVerifiedProvenance(nowIso) {
     verified: true,
     verifiedAt: nowIso,
     verificationMethod: 'eventflow_email',
-    verifiedBy: { type: 'user', reason: 'User completed EventFlow email verification' },
+    verifiedBy: { type: 'user', reason: 'User completed Event-Flow.co.uk email verification' },
   };
 }
 

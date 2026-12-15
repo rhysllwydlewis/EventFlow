@@ -261,10 +261,10 @@ function enhanceReviewsState() {
   const message = emptyState.querySelector('.empty-message');
   const action = emptyState.querySelector('.btn-write-review, .reviews-empty__signin-cta');
   if (title) {
-    title.textContent = 'No EventFlow reviews yet';
+    title.textContent = 'No Event-Flow.co.uk reviews yet';
   }
   if (message) {
-    message.textContent = 'Be the first to share your experience with this supplier on EventFlow.';
+    message.textContent = 'Be the first to share your experience with this supplier on Event-Flow.co.uk.';
   }
   if (action?.classList.contains('btn-write-review')) {
     action.textContent = 'Write a review';

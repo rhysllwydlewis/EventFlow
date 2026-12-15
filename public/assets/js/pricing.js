@@ -151,7 +151,7 @@
 
     if (supplier.profilePhotoUrl) {
       const img = document.createElement('img');
-      img.alt = supplier.name || 'EventFlow supplier';
+      img.alt = supplier.name || 'Event-Flow.co.uk supplier';
       // Stays lazy: an eager photo that hangs holds up the page's load event.
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -162,7 +162,7 @@
         img.remove();
         avatar.textContent = getInitials(supplier.name);
         avatar.setAttribute('role', 'img');
-        avatar.setAttribute('aria-label', supplier.name || 'EventFlow supplier');
+        avatar.setAttribute('aria-label', supplier.name || 'Event-Flow.co.uk supplier');
       };
 
       // A photo on a supplier's own site can hang without ever erroring, which
@@ -210,7 +210,7 @@
     } else {
       avatar.textContent = getInitials(supplier.name);
       avatar.setAttribute('role', 'img');
-      avatar.setAttribute('aria-label', supplier.name || 'EventFlow supplier');
+      avatar.setAttribute('aria-label', supplier.name || 'Event-Flow.co.uk supplier');
     }
 
     item.appendChild(avatar);
@@ -280,7 +280,7 @@
         more.hidden = !(Number(payload.total) > pages[0].length);
       }
       if (note) {
-        note.textContent = 'Real suppliers already listed on EventFlow';
+        note.textContent = 'Real suppliers already listed on Event-Flow.co.uk';
       }
 
       container.hidden = false;
@@ -844,7 +844,7 @@
 
     const title = document.createElement('p');
     title.className = 'pricing-customer-notice-title';
-    title.textContent = 'EventFlow is free for customers';
+    title.textContent = 'Event-Flow.co.uk is free for customers';
 
     const body = document.createElement('p');
     body.className = 'pricing-customer-notice-body';

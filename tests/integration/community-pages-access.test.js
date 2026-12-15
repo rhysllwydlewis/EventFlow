@@ -272,7 +272,7 @@ describe('server-rendered pages — the rest of the surface', () => {
   it('renders the community homepage with categories and recent discussions', async () => {
     const res = await request(app).get('/community');
     expect(res.status).toBe(200);
-    expect(res.text).toContain('EventFlow Community');
+    expect(res.text).toContain('Event-Flow.co.uk Community');
     expect(res.text).toContain('Venues');
     expect(res.text).toContain('A private planning question');
     expect(res.text).toContain('CollectionPage');

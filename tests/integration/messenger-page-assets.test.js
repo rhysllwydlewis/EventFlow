@@ -45,7 +45,7 @@ describe('Messenger page CSS consistency', () => {
     expect(stylesPos).toBeLessThan(navbarPos);
   });
 
-  it('loads navbar.css for the standard EventFlow nav component', () => {
+  it('loads navbar.css for the standard Event-Flow.co.uk nav component', () => {
     expect(messengerHtml).toContain('/assets/css/navbar.css');
   });
 

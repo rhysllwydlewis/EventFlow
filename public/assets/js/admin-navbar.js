@@ -291,7 +291,7 @@
       '  <div class="admin-navbar-content">',
       '    <!-- Brand -->',
       '    <div class="admin-navbar-brand">',
-      '      <a href="/admin" class="admin-navbar-logo">EventFlow</a>',
+      '      <a href="/admin" class="admin-navbar-logo">Event-Flow.co.uk</a>',
       '      <span class="admin-navbar-title">Admin Dashboard</span>',
       '    </div>',
       '    <!-- Quick Nav Burger Button -->',

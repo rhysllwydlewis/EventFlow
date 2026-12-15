@@ -25,7 +25,7 @@ describe('supplier workspace visual and interaction consistency', () => {
     );
   });
 
-  it('uses the EventFlow workspace heading treatment without decorative title emoji', () => {
+  it('uses the Event-Flow.co.uk workspace heading treatment without decorative title emoji', () => {
     expect(listingHtml).toContain('supplier-page-eyebrow');
     expect(profileHtml).toContain('supplier-page-eyebrow');
     expect(profileHtml).toContain('>Profile customisation</h1>');

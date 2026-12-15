@@ -135,7 +135,7 @@ test.describe('Customer budget page', () => {
       page.waitForEvent('download'),
       page.locator('[data-action="export-pdf"]').click(),
     ]);
-    expect(download.suggestedFilename()).toMatch(/^eventflow-budget-.*\.pdf$/);
+    expect(download.suggestedFilename()).toMatch(/^ef-budget-.*\.pdf$/);
     const bytes = fs.readFileSync(await download.path());
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
     const pages = bytes.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || [];

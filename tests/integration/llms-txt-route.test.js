@@ -9,7 +9,7 @@ jest.mock('../../db-unified', () => ({
 jest.mock('../../sitemap', () => ({
   generateSitemap: jest.fn().mockResolvedValue('<urlset></urlset>'),
   generateRobotsTxt: jest.fn().mockReturnValue('User-agent: *'),
-  generateLlmsTxt: jest.fn().mockReturnValue('# EventFlow\n'),
+  generateLlmsTxt: jest.fn().mockReturnValue('# Event-Flow.co.uk\n'),
 }));
 jest.mock('../../middleware/rateLimits', () => ({
   authLimiter: (_req, _res, next) => next(),
@@ -42,12 +42,12 @@ describe('GET /llms.txt', () => {
   });
 
   test('serves the generated llms.txt as plain text', async () => {
-    generateLlmsTxt.mockReturnValue('# EventFlow\n\n> A UK event services marketplace.\n');
+    generateLlmsTxt.mockReturnValue('# Event-Flow.co.uk\n\n> A UK event services marketplace.\n');
 
     const response = await request(createApp()).get('/llms.txt').expect(200);
 
     expect(response.headers['content-type']).toMatch(/text\/plain/);
-    expect(response.text).toBe('# EventFlow\n\n> A UK event services marketplace.\n');
+    expect(response.text).toBe('# Event-Flow.co.uk\n\n> A UK event services marketplace.\n');
     expect(generateLlmsTxt).toHaveBeenCalledWith(expect.any(String));
   });
 

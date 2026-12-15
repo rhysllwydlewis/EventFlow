@@ -112,8 +112,8 @@ describe('supplier public profile safety helpers', () => {
       'https://example.com/photo%20one.jpg'
     );
     expect(safeExternalUrl('/relative-path')).toBe('');
-    expect(safeExternalUrl('https://example.com/suppliers?ref=EventFlow')).toBe(
-      'https://example.com/suppliers?ref=EventFlow'
+    expect(safeExternalUrl('https://example.com/suppliers?ref=Event-Flow.co.uk')).toBe(
+      'https://example.com/suppliers?ref=Event-Flow.co.uk'
     );
   });
 

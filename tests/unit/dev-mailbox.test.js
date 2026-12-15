@@ -69,14 +69,14 @@ describe('GET /__e2e/mail', () => {
   test('returns the newest message for the address', async () => {
     devMailbox.remember({
       to: 'jane@example.com',
-      subject: 'Confirm your EventFlow account',
+      subject: 'Confirm your Event-Flow.co.uk account',
       html: '<a href="https://x.test/verify?token=abc">verify</a>',
     });
     const res = await request(appWithRoute())
       .get('/__e2e/mail?to=jane%40example.com&since=0')
       .set(HEADERS);
     expect(res.status).toBe(200);
-    expect(res.body.subject).toBe('Confirm your EventFlow account');
+    expect(res.body.subject).toBe('Confirm your Event-Flow.co.uk account');
     expect(res.body.html).toContain('token=abc');
   });
 

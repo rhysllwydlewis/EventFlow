@@ -391,7 +391,7 @@ function buildCityMetadata(input) {
       [
         `Event Suppliers in ${city.name}`,
         topCategories.length ? topCategories.join(', ') : null,
-        'EventFlow',
+        'Event-Flow.co.uk',
       ]
         .filter(Boolean)
         .join(' | '),
@@ -401,7 +401,7 @@ function buildCityMetadata(input) {
   const description = truncate(
     (page && page.seo.metaDescription) ||
       (page && page.content.intro) ||
-      `Find event suppliers based in or serving ${city.name}, ${city.nation}. Compare profiles, packages and reviews, then contact suppliers through EventFlow.`,
+      `Find event suppliers based in or serving ${city.name}, ${city.nation}. Compare profiles, packages and reviews, then contact suppliers through Event-Flow.co.uk.`,
     160
   );
 
@@ -588,23 +588,23 @@ function categoryPhrase(categories) {
  */
 const AUTOMATIC_INTRO_TEMPLATES = [
   ({ city, supplierCount, supplierNoun, categories, packageCount }) =>
-    `EventFlow lists ${supplierCount} ${supplierNoun} covering ${categoryPhrase(categories)} in ${city.name}${
+    `Event-Flow.co.uk lists ${supplierCount} ${supplierNoun} covering ${categoryPhrase(categories)} in ${city.name}${
       packageCount
         ? `, with ${packageCount} ${packageCount === 1 ? 'package' : 'packages'} you can book directly`
         : ''
-    }. Compare profiles and message suppliers through EventFlow.`,
+    }. Compare profiles and message suppliers through Event-Flow.co.uk.`,
   ({ city, supplierCount, supplierNoun, categories }) =>
-    `Looking for event suppliers in ${city.name}? EventFlow currently lists ${supplierCount} ${supplierNoun}, spanning ${categoryPhrase(
+    `Looking for event suppliers in ${city.name}? Event-Flow.co.uk currently lists ${supplierCount} ${supplierNoun}, spanning ${categoryPhrase(
       categories
     )}. Browse profiles and get in touch directly.`,
   ({ city, supplierCount, supplierNoun, categories, packageCount }) =>
-    `${city.name} has ${supplierCount} event ${supplierNoun} on EventFlow, covering ${categoryPhrase(categories)}${
+    `${city.name} has ${supplierCount} event ${supplierNoun} on Event-Flow.co.uk, covering ${categoryPhrase(categories)}${
       packageCount
         ? ` and ${packageCount} ready-made ${packageCount === 1 ? 'package' : 'packages'}`
         : ''
     }. See who is based locally and who travels to your event.`,
   ({ city, supplierCount, supplierNoun, categories }) =>
-    `Planning an event in ${city.name}? EventFlow connects you with ${supplierCount} ${supplierNoun} covering ${categoryPhrase(
+    `Planning an event in ${city.name}? Event-Flow.co.uk connects you with ${supplierCount} ${supplierNoun} covering ${categoryPhrase(
       categories
     )}, each contactable directly through the platform.`,
 ];

@@ -169,11 +169,11 @@ import {
       return;
     }
 
-    const title = `${supplier.name} — EventFlow`;
+    const title = `${supplier.name} — Event-Flow.co.uk`;
     const description =
       supplier.metaDescription ||
       supplier.description ||
-      `View ${supplier.name} on EventFlow — the UK's leading event planning platform.`;
+      `View ${supplier.name} on Event-Flow.co.uk — the UK's leading event planning platform.`;
     const image =
       supplier.openGraphImage ||
       supplier.bannerUrl ||
@@ -510,7 +510,7 @@ import {
       btnShare.onclick = async () => {
         const shareData = {
           title: supplier.name,
-          text: supplier.description || `Check out ${supplier.name} on EventFlow`,
+          text: supplier.description || `Check out ${supplier.name} on Event-Flow.co.uk`,
           url: window.location.href,
         };
         if (navigator.share) {

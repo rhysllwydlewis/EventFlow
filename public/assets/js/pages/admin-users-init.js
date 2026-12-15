@@ -110,7 +110,7 @@
       facebook: badge('Facebook verified', 'facebook'),
       facebook_verified_email: badge('Facebook verified', 'facebook'),
       email_link: badge('Email link', 'yes'),
-      eventflow_email: badge('EventFlow email', 'yes'),
+      eventflow_email: badge('Event-Flow.co.uk email', 'yes'),
       admin: badge('Admin verified', 'admin-created'),
       admin_created: badge('Admin-created', 'admin-created'),
       owner_account: badge('Owner account', 'admin'),

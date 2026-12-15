@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="guide-card--more__inner">
           <span class="guide-card--more__eyebrow">More guides</span>
           <h3 class="guide-card--more__title">${remainingCount} more ${remainingCount === 1 ? 'guide' : 'guides'} ready for you</h3>
-          <p class="guide-card--more__text">Keep browsing the full EventFlow guide library without the fallback link list clutter.</p>
+          <p class="guide-card--more__text">Keep browsing the full Event-Flow.co.uk guide library without the fallback link list clutter.</p>
           <button class="guide-card--more__button" type="button">View all ${list.length} guides</button>
         </div>`;
       const moreButton = moreCard.querySelector('button');

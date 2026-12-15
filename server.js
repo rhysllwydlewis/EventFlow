@@ -1347,7 +1347,7 @@ if (apiDocsEnabled) {
     swaggerUi.serve,
     swaggerUi.setup(swaggerSpec, {
       customCss: '.swagger-ui .topbar { display: none }',
-      customSiteTitle: 'EventFlow API Documentation',
+      customSiteTitle: 'Event-Flow.co.uk API Documentation',
       swaggerOptions: {
         // Disable "Try it out" in production even when docs are explicitly enabled
         supportedSubmitMethods: isProduction ? [] : ['get', 'post', 'put', 'patch', 'delete'],
@@ -1613,7 +1613,7 @@ function startServer() {
 
   try {
     logger.info('='.repeat(60));
-    logger.info(`EventFlow ${APP_VERSION} - Starting Server`);
+    logger.info(`Event-Flow.co.uk ${APP_VERSION} - Starting Server`);
     logger.info('='.repeat(60));
     logger.info('');
 

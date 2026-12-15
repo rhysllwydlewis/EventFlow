@@ -348,7 +348,7 @@ router.get('/home', publicReadLimiter, requireCommunityEnabled, async (req, res)
       .slice(0, 6)
       .map(item => ({
         handle: item.handle || null,
-        displayName: item.displayName || 'EventFlow member',
+        displayName: item.displayName || 'Event-Flow.co.uk member',
         helpfulAnswers: Number(item.helpfulAnswers || 0),
         level: item.level || 'contributor',
       }))

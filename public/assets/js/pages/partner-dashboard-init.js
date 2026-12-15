@@ -913,7 +913,7 @@
       byId('partner-ticket-detail-title').textContent = ticket.subject || 'Support ticket';
       const replies = ticket.responses || [];
       body.innerHTML = `<div class="partner-ticket-message"><small>Opened ${formatDate(ticket.createdAt)}</small>${escapeHtml(ticket.message || '')}</div>
-        ${replies.length ? `<div class="partner-ticket-thread">${replies.map(reply => `<div class="partner-ticket-reply ${reply.isStaff || reply.authorRole === 'admin' ? 'partner-ticket-reply--staff' : ''}"><small>${reply.isStaff || reply.authorRole === 'admin' ? 'EventFlow Support' : 'You'} · ${formatDate(reply.createdAt)}</small>${escapeHtml(reply.message || reply.content || '')}</div>`).join('')}</div>` : ''}
+        ${replies.length ? `<div class="partner-ticket-thread">${replies.map(reply => `<div class="partner-ticket-reply ${reply.isStaff || reply.authorRole === 'admin' ? 'partner-ticket-reply--staff' : ''}"><small>${reply.isStaff || reply.authorRole === 'admin' ? 'Event-Flow.co.uk Support' : 'You'} · ${formatDate(reply.createdAt)}</small>${escapeHtml(reply.message || reply.content || '')}</div>`).join('')}</div>` : ''}
         ${ticket.status === 'closed' ? '<p class="partner-card-note">This ticket is closed.</p>' : `<form class="partner-form-v2" id="ticket-reply-form"><label>Add a reply<textarea name="message" maxlength="5000" rows="4" required></textarea></label><div class="partner-form-actions"><button type="submit" class="partner-primary-btn">Send reply</button><span id="ticket-reply-status" role="alert" aria-live="polite"></span></div></form>`}`;
       byId('ticket-reply-form')?.addEventListener('submit', event =>
         submitTicketReply(event, ticketId)
@@ -1036,7 +1036,7 @@
       return;
     }
     const text = encodeURIComponent(
-      `I thought your event business might be a good fit for EventFlow. You can create a supplier profile here: ${state.partner.refLink}`
+      `I thought your event business might be a good fit for Event-Flow.co.uk. You can create a supplier profile here: ${state.partner.refLink}`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
   }
@@ -1045,9 +1045,9 @@
     if (!state.partner?.refLink) {
       return;
     }
-    const subject = encodeURIComponent('Invitation to join EventFlow as an event supplier');
+    const subject = encodeURIComponent('Invitation to join Event-Flow.co.uk as an event supplier');
     const body = encodeURIComponent(
-      `Hi,\n\nI thought EventFlow might be useful for your event business. You can create a supplier profile here:\n${state.partner.refLink}\n\nBest wishes`
+      `Hi,\n\nI thought Event-Flow.co.uk might be useful for your event business. You can create a supplier profile here:\n${state.partner.refLink}\n\nBest wishes`
     );
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
   }

@@ -121,7 +121,7 @@ function drawCustomerPlans(plans) {
 
     if (plans.length === 0) {
       container.innerHTML =
-        '<div class="cdh-empty"><p class="cdh-empty__title">No plans yet</p><p class="cdh-empty__text">Start with the plan wizard and EventFlow will build your checklist.</p></div>';
+        '<div class="cdh-empty"><p class="cdh-empty__title">No plans yet</p><p class="cdh-empty__text">Start with the plan wizard and Event-Flow.co.uk will build your checklist.</p></div>';
       return;
     }
 

@@ -117,7 +117,7 @@ async function sendOwnerEmail(enquiry, supplier, owner, deps) {
       previewHtml: validator.escape(enquiry.preview) || '&nbsp;',
       enquiryUrl: `${baseUrl}${ENQUIRIES_PATH}`,
     },
-    text: `${enquiry.senderName} sent you ${label} through your EventFlow profile:\n\n"${enquiry.preview}"\n\nView the enquiry: ${baseUrl}${ENQUIRIES_PATH}\n\nReply to them directly using the contact details in the enquiry.`,
+    text: `${enquiry.senderName} sent you ${label} through your Event-Flow.co.uk profile:\n\n"${enquiry.preview}"\n\nView the enquiry: ${baseUrl}${ENQUIRIES_PATH}\n\nReply to them directly using the contact details in the enquiry.`,
     from: postmark.FROM_NOREPLY,
     tags: ['supplier-enquiry', 'transactional'],
     messageStream: 'outbound',

@@ -172,7 +172,7 @@ describe('supplier profile packages and reviews', () => {
   });
 
   test('collapses zero-review scaffolding into one EventFlow-specific empty state', () => {
-    expect(profileJs).toContain("title.textContent = 'No EventFlow reviews yet'");
+    expect(profileJs).toContain("title.textContent = 'No Event-Flow.co.uk reviews yet'");
     expect(profileJs).toContain("widget.classList.toggle('sp-reviews-widget--empty'");
     expect(profileCss).toMatch(/\.sp-reviews-widget--empty \.review-summary/);
     expect(profileCss).toMatch(/\.sp-reviews-widget--empty \.review-controls/);

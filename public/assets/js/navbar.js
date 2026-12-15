@@ -164,7 +164,7 @@
     // Log warning if critical elements are missing
     if (!elements.header) {
       if (DEBUG) {
-        console.warn('EventFlow navbar: .ef-header element not found');
+        console.warn('Event-Flow.co.uk navbar: .ef-header element not found');
       }
     }
   }
@@ -783,7 +783,7 @@
       } else {
         // Fallback: If auth state manager not available, assume logged out
         if (DEBUG) {
-          console.warn('EventFlow navbar: Auth state manager not found, using fallback');
+          console.warn('Event-Flow.co.uk navbar: Auth state manager not found, using fallback');
         }
         updateAuthUI(null);
       }
@@ -802,10 +802,10 @@
       });
 
       if (DEBUG) {
-        console.log('EventFlow Navigation initialized');
+        console.log('Event-Flow.co.uk Navigation initialized');
       }
     } catch (error) {
-      console.error('EventFlow navbar initialization failed:', error);
+      console.error('Event-Flow.co.uk navbar initialization failed:', error);
       // Still try to show basic navbar even if auth fails
       updateAuthUI(null);
     }

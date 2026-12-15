@@ -108,7 +108,7 @@ describe('admin-campaigns-init.js — editor field handling', () => {
   });
 
   it('pre-fills subject with default value', () => {
-    expect(initContent).toContain("subjectEl.value = 'News from EventFlow'");
+    expect(initContent).toContain("subjectEl.value = 'News from Event-Flow.co.uk'");
   });
 
   it('getEditorValues uses null-safe property access', () => {

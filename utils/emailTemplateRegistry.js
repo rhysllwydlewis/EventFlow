@@ -20,20 +20,20 @@ const CATEGORY_LABELS = {
 };
 
 const PREHEADERS = {
-  verification: 'Confirm your email address to finish setting up your EventFlow account.',
-  'password-reset': 'Use this secure link to reset your EventFlow password. It expires in 1 hour.',
-  'password-reset-confirmation': 'Your EventFlow password was changed successfully.',
-  welcome: 'Your EventFlow account is ready.',
+  verification: 'Confirm your email address to finish setting up your Event-Flow.co.uk account.',
+  'password-reset': 'Use this secure link to reset your Event-Flow.co.uk password. It expires in 1 hour.',
+  'password-reset-confirmation': 'Your Event-Flow.co.uk password was changed successfully.',
+  welcome: 'Your Event-Flow.co.uk account is ready.',
   'welcome-customer': 'Your event planning dashboard is ready.',
   'welcome-supplier': 'Complete your supplier profile and prepare to receive enquiries.',
-  marketing: 'See the latest EventFlow updates and planning improvements.',
-  notification: 'You have a new EventFlow account update.',
-  'new-message': 'You have a new message on EventFlow.',
-  'new-enquiry': 'A customer has sent you an enquiry on EventFlow.',
-  'supplier-enquiry-reply': 'A supplier has replied to your enquiry on EventFlow.',
-  'action-prompts': 'Review the supplier profile improvements recommended by EventFlow.',
-  'newsletter-confirm': 'Confirm your subscription to receive EventFlow updates.',
-  'newsletter-welcome': 'You are subscribed to EventFlow updates.',
+  marketing: 'See the latest Event-Flow.co.uk updates and planning improvements.',
+  notification: 'You have a new Event-Flow.co.uk account update.',
+  'new-message': 'You have a new message on Event-Flow.co.uk.',
+  'new-enquiry': 'A customer has sent you an enquiry on Event-Flow.co.uk.',
+  'supplier-enquiry-reply': 'A supplier has replied to your enquiry on Event-Flow.co.uk.',
+  'action-prompts': 'Review the supplier profile improvements recommended by Event-Flow.co.uk.',
+  'newsletter-confirm': 'Confirm your subscription to receive Event-Flow.co.uk updates.',
+  'newsletter-welcome': 'You are subscribed to Event-Flow.co.uk updates.',
   'partner-welcome': 'Your referral code and partner dashboard are ready.',
   'supplier-verification-status': 'Your supplier verification status has been updated.',
   'subscription-activated': 'Your supplier subscription is now active.',
@@ -44,9 +44,9 @@ const PREHEADERS = {
     'Please update your payment method to keep your supplier features active.',
   'subscription-renewal-reminder': 'Your supplier subscription renewal is coming up.',
   'subscription-trial-ending': 'Your supplier subscription trial is ending soon.',
-  'support-ticket-reply': 'The EventFlow Support Team has replied to your ticket.',
-  'contact-enquiry-reply': 'EventFlow has replied to your enquiry.',
-  'review-request': 'You have been invited to share your experience on EventFlow.',
+  'support-ticket-reply': 'The Event-Flow.co.uk Support Team has replied to your ticket.',
+  'contact-enquiry-reply': 'Event-Flow.co.uk has replied to your enquiry.',
+  'review-request': 'You have been invited to share your experience on Event-Flow.co.uk.',
 };
 
 const META = {
@@ -258,13 +258,13 @@ function buildSampleData(name) {
     'welcome-customer': {},
     'welcome-supplier': {},
     marketing: {
-      title: 'Planning updates from EventFlow',
+      title: 'Planning updates from Event-Flow.co.uk',
       message:
         '<p>We have improved supplier discovery and planning tools to help you keep your next event on track.</p><ul><li>Clearer supplier comparison</li><li>Updated planning guidance</li><li>More useful reminders</li></ul>',
       unsubscribeLink: `${APP_BASE_URL}/api/auth/unsubscribe?preview=1`,
     },
     notification: {
-      title: 'Your EventFlow notification settings were updated',
+      title: 'Your Event-Flow.co.uk notification settings were updated',
       message: 'This is a sample account notification for preview and deliverability review.',
       preferencesLink: `${APP_BASE_URL}/settings`,
       ctaSection: `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;"><tr><td align="center">${buildEmailButton(`${APP_BASE_URL}/settings`, 'Review settings')}</td></tr></table>`,
@@ -276,7 +276,7 @@ function buildSampleData(name) {
         '<p>Thanks for getting in touch. Your package is now with our supplier review team.</p><p>We will update you as soon as the review is complete, usually within one working day.</p>',
       ticketUrl: `${APP_BASE_URL}/support`,
       supportEmail: SUPPORT_EMAIL,
-      preheader: 'The EventFlow Support Team has replied to your ticket.',
+      preheader: 'The Event-Flow.co.uk Support Team has replied to your ticket.',
     },
     'action-prompts': {
       summaryHtml: '<p>Your supplier profile is nearly ready for review.</p>',
@@ -417,7 +417,7 @@ function isKnownTemplate(name) {
 }
 
 function getPreheader(name) {
-  return PREHEADERS[name] || 'An update from EventFlow.';
+  return PREHEADERS[name] || 'An update from Event-Flow.co.uk.';
 }
 
 function getTemplateDetails(name) {
@@ -426,7 +426,7 @@ function getTemplateDetails(name) {
   }
   const meta = META[name] || {
     category: 'account',
-    purpose: 'EventFlow email template',
+    purpose: 'Event-Flow.co.uk email template',
     variables: [],
   };
   return {
@@ -468,21 +468,21 @@ function stripHtml(value) {
  */
 const PLAIN_TEXT_BODIES = {
   verification: m => [
-    'Confirm your email address to finish setting up your EventFlow account.',
+    'Confirm your email address to finish setting up your Event-Flow.co.uk account.',
     '',
     `Confirm your email: ${m.verificationLink}`,
     '',
-    'If you did not create an EventFlow account, you can ignore this email.',
+    'If you did not create an Event-Flow.co.uk account, you can ignore this email.',
   ],
   'password-reset': m => [
-    'Use this secure link to reset your EventFlow password. It expires in 1 hour.',
+    'Use this secure link to reset your Event-Flow.co.uk password. It expires in 1 hour.',
     '',
     `Reset your password: ${m.resetLink}`,
     '',
     'If you did not request this reset, ignore this email and your password will stay unchanged.',
   ],
   'password-reset-confirmation': m => [
-    `Your EventFlow password was changed successfully${m.resetTime ? ` at ${m.resetTime}` : ''}.`,
+    `Your Event-Flow.co.uk password was changed successfully${m.resetTime ? ` at ${m.resetTime}` : ''}.`,
     '',
     `If this was not you, contact ${SUPPORT_EMAIL} immediately.`,
   ],
@@ -531,7 +531,7 @@ const PLAIN_TEXT_BODIES = {
     '',
     `View your ticket: ${m.ticketUrl}`,
     '',
-    `The EventFlow Support Team — ${m.supportEmail || SUPPORT_EMAIL}`,
+    `The Event-Flow.co.uk Support Team — ${m.supportEmail || SUPPORT_EMAIL}`,
   ],
   'contact-enquiry-reply': m => [
     'We’ve replied to your enquiry.',
@@ -542,10 +542,10 @@ const PLAIN_TEXT_BODIES = {
     '',
     `Contact us again: ${APP_BASE_URL}/contact`,
     '',
-    `The EventFlow Team — ${m.supportEmail || SUPPORT_EMAIL}`,
+    `The Event-Flow.co.uk Team — ${m.supportEmail || SUPPORT_EMAIL}`,
   ],
   'review-request': m => [
-    `${m.supplierName} invited you to leave a review on EventFlow.`,
+    `${m.supplierName} invited you to leave a review on Event-Flow.co.uk.`,
     '',
     `Leave a review: ${m.reviewLink}`,
     '',
@@ -553,12 +553,12 @@ const PLAIN_TEXT_BODIES = {
   ],
   marketing: m => [m.title, '', stripHtml(m.message), '', `Unsubscribe: ${m.unsubscribeLink}`],
   'newsletter-confirm': m => [
-    'Confirm your subscription to receive EventFlow updates.',
+    'Confirm your subscription to receive Event-Flow.co.uk updates.',
     '',
     `Confirm subscription: ${m.confirmLink}`,
   ],
   'newsletter-welcome': m => [
-    'You are now subscribed to EventFlow updates.',
+    'You are now subscribed to Event-Flow.co.uk updates.',
     '',
     `Browse suppliers: ${APP_BASE_URL}/suppliers`,
     '',
@@ -589,7 +589,7 @@ const PLAIN_TEXT_BODIES = {
     `Manage subscription: ${APP_BASE_URL}/supplier/subscription`,
   ],
   'subscription-upgraded': m => [
-    `Your EventFlow plan has been upgraded from ${m.previousPlan} to ${m.newPlan}.`,
+    `Your Event-Flow.co.uk plan has been upgraded from ${m.previousPlan} to ${m.newPlan}.`,
     '',
     `Effective date: ${m.effectiveDate}`,
     `Amount: £${m.amount}/${m.billingCycle}`,
@@ -597,7 +597,7 @@ const PLAIN_TEXT_BODIES = {
     `Open your dashboard: ${APP_BASE_URL}/dashboard/supplier`,
   ],
   'subscription-downgrade-scheduled': m => [
-    `Your EventFlow plan will change from ${m.currentPlan} to ${m.newPlan} on ${m.effectiveDate}.`,
+    `Your Event-Flow.co.uk plan will change from ${m.currentPlan} to ${m.newPlan} on ${m.effectiveDate}.`,
     `You keep your ${m.currentPlan} features until then.`,
     '',
     `Current billing: £${m.currentAmount}/${m.billingCycle}`,
@@ -623,14 +623,14 @@ const PLAIN_TEXT_BODIES = {
     `Manage subscription: ${APP_BASE_URL}/supplier/subscription`,
   ],
   'supplier-enquiry-reply': m => [
-    `Hi ${m.customerName}, ${m.supplierName} has replied to your enquiry on EventFlow:`,
+    `Hi ${m.customerName}, ${m.supplierName} has replied to your enquiry on Event-Flow.co.uk:`,
     '',
     stripHtml(m.replyMessageHtml),
     '',
     `Reply to this email to answer ${m.supplierName} directly.`,
   ],
   'new-enquiry': m => [
-    `${m.senderName} sent you ${m.enquiryLabel} through your EventFlow profile:`,
+    `${m.senderName} sent you ${m.enquiryLabel} through your Event-Flow.co.uk profile:`,
     '',
     `"${stripHtml(m.previewHtml)}"`,
     '',
@@ -661,7 +661,7 @@ const defaultPlainTextBody = (m, name) => [
   '',
   stripHtml(m.message || m.statusMessage || ''),
   '',
-  `Open EventFlow: ${APP_BASE_URL}`,
+  `Open Event-Flow.co.uk: ${APP_BASE_URL}`,
 ];
 
 /**
@@ -675,7 +675,7 @@ function renderPlainTextTemplate(name, data = {}) {
   const body = Object.hasOwn(PLAIN_TEXT_BODIES, name)
     ? PLAIN_TEXT_BODIES[name](merged)
     : defaultPlainTextBody(merged, name);
-  const lines = ['EventFlow', '', `Hi ${merged.name || 'there'},`, '', ...body];
+  const lines = ['Event-Flow.co.uk', '', `Hi ${merged.name || 'there'},`, '', ...body];
   return lines
     .filter((line, index, arr) => line !== '' || arr[index - 1] !== '')
     .join('\n')

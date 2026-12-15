@@ -218,7 +218,7 @@ describe('Google auth route', () => {
       returnTo: '/dashboard/supplier',
       location: 'Wales',
       postcode: 'CF39 8AA',
-      company: 'EventFlow Test Events',
+      company: 'Event-Flow.co.uk Test Events',
       jobTitle: 'Owner',
       website: 'example.com',
       socials: {
@@ -245,7 +245,7 @@ describe('Google auth route', () => {
       role: 'supplier',
       location: 'Wales',
       postcode: 'CF39 8AA',
-      company: 'EventFlow Test Events',
+      company: 'Event-Flow.co.uk Test Events',
       jobTitle: 'Owner',
       website: 'example.com',
       socials: {
@@ -257,7 +257,7 @@ describe('Google auth route', () => {
     expect(insertedSuppliers[0]).toMatchObject({
       ownerUserId: inserted[0].id,
       email: 'new-user@gmail.com',
-      name: 'EventFlow Test Events',
+      name: 'Event-Flow.co.uk Test Events',
       location: 'Wales',
     });
   });
@@ -289,7 +289,7 @@ describe('Google auth route', () => {
       context: 'signup',
       role: 'supplier',
       location: 'Wales',
-      company: 'EventFlow Test Events',
+      company: 'Event-Flow.co.uk Test Events',
     });
 
     const response = await request(app)
@@ -450,7 +450,7 @@ describe('Google auth route', () => {
         remember: true,
         role: 'supplier',
         location: 'Wales',
-        company: 'EventFlow Test Events',
+        company: 'Event-Flow.co.uk Test Events',
       })
       .expect(200);
 
@@ -464,7 +464,7 @@ describe('Google auth route', () => {
     expect(insertedSuppliers[0]).toMatchObject({
       ownerUserId: userRecord.id,
       email: 'new-user@gmail.com',
-      name: 'EventFlow Test Events',
+      name: 'Event-Flow.co.uk Test Events',
       location: 'Wales',
     });
   });
@@ -481,7 +481,7 @@ describe('Google auth route', () => {
         remember: true,
         role: 'supplier',
         location: 'Wales',
-        company: 'EventFlow Test Events',
+        company: 'Event-Flow.co.uk Test Events',
       })
       .expect(500);
 

@@ -89,7 +89,7 @@ export const BOTTOM_NAV_MARKUP = `<nav aria-label="Mobile bottom navigation" cla
 
 export const FOOTER_MARKUP = `<footer class="footer" role="contentinfo">
 <div class="container ef-footer-content">
-<div><strong>EventFlow</strong><br/><span class="small">Event planning made simple.</span></div>
+<div><strong>Event-Flow.co.uk</strong><br/><span class="small">Event planning made simple.</span></div>
 <div class="small">
 <a href="/guides">Guides</a> ·
 <a href="/marketplace">Marketplace</a> ·

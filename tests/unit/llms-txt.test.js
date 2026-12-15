@@ -27,7 +27,7 @@ describe('generateLlmsTxt', () => {
   });
 
   test('starts with an H1 site name', () => {
-    expect(text).toMatch(/^# EventFlow\n/);
+    expect(text).toMatch(/^# Event-Flow\.co\.uk\n/);
   });
 
   test('includes a summary blockquote', () => {

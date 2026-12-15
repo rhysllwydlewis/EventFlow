@@ -191,7 +191,7 @@
         body: options.body ? JSON.stringify(options.body) : undefined,
       });
     } catch {
-      throw new Error('We could not reach EventFlow. Check your connection and try again.');
+      throw new Error('We could not reach Event-Flow.co.uk. Check your connection and try again.');
     } finally {
       clearTimeout(timer);
     }
@@ -1005,7 +1005,7 @@
   function exportCsv() {
     // A leading byte-order mark makes Excel read the file as UTF-8.
     const bom = String.fromCharCode(0xfeff);
-    download(`eventflow-budget-${today()}.csv`, `${bom}${Calc.toCsv(state.items)}`, 'text/csv');
+    download(`ef-budget-${today()}.csv`, `${bom}${Calc.toCsv(state.items)}`, 'text/csv');
     toast('Budget downloaded as CSV');
   }
 
@@ -1030,7 +1030,7 @@
             status: STATUS_TEXT[Calc.lineStatus(item)] || 'Planned',
           })),
         },
-        `eventflow-budget-${today()}.pdf`
+        `ef-budget-${today()}.pdf`
       );
       toast('Budget downloaded as PDF');
     } catch {

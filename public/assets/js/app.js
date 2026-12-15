@@ -555,7 +555,7 @@ function showNetworkError(message, type = 'error') {
       document.body.appendChild(efErrorBanner);
     }
     efErrorBanner.textContent =
-      message || 'Could not reach EventFlow. Please check your connection and try again.';
+      message || 'Could not reach Event-Flow.co.uk. Please check your connection and try again.';
     efErrorBanner.style.background = type === 'success' ? '#0f766e' : '#b00020';
     efErrorBanner.style.opacity = '1';
     clearTimeout(efErrorBanner._hideTimer);
@@ -702,7 +702,7 @@ function supplierCard(s, user) {
     // supplier identity, insurance or capability (see /terms), so this must
     // never say "Verified".
     supplierBadges.push(
-      '<span class="badge badge-approved" aria-label="Approved listing" title="Approved by EventFlow — this does not verify identity, insurance or licensing.">Approved listing</span>'
+      '<span class="badge badge-approved" aria-label="Approved listing" title="Approved by Event-Flow.co.uk — this does not verify identity, insurance or licensing.">Approved listing</span>'
     );
   }
 
@@ -1611,7 +1611,7 @@ function efMaybeShowOnboarding(page) {
       '<li>Use <strong>Reset demo data</strong> to get back to a clean state.</li></ol>';
   }
 
-  box.innerHTML = `<h2 class="h4">Welcome to EventFlow</h2>${
+  box.innerHTML = `<h2 class="h4">Welcome to Event-Flow.co.uk</h2>${
     body
   }<div class="form-actions form-actions--modal"><button type="button" class="cta secondary" id="ef-onboarding-dismiss">Got it</button></div>`;
 
@@ -1738,7 +1738,7 @@ async function initDashSupplier() {
       // Show success toast — webhook provisioning may take a few seconds
       setTimeout(() => {
         showToast(
-          '🎉 Welcome to EventFlow Professional! Your subscription is now active.',
+          '🎉 Welcome to Event-Flow.co.uk Professional! Your subscription is now active.',
           'success'
         );
         // Remove the billing=success query param from the URL without a reload
@@ -4058,14 +4058,14 @@ async function initDashSupplier() {
       const data = await r.json();
       if (!data.enabled) {
         host.innerHTML =
-          '<p class="small">Card payments and subscriptions are not set up yet. Ask your EventFlow admin to connect Stripe.</p>';
+          '<p class="small">Card payments and subscriptions are not set up yet. Ask your Event-Flow.co.uk admin to connect Stripe.</p>';
         return;
       }
 
       if (currentIsPro) {
         host.innerHTML = `
-          <p class="small"><strong>You're on EventFlow Pro.</strong> Thank you for supporting the platform.</p>
-          <p class="tiny" style="opacity:0.8;margin-top:4px">If you need to change your subscription or billing details, use the billing emails from Stripe or contact EventFlow support.</p>
+          <p class="small"><strong>You're on Event-Flow.co.uk Pro.</strong> Thank you for supporting the platform.</p>
+          <p class="tiny" style="opacity:0.8;margin-top:4px">If you need to change your subscription or billing details, use the billing emails from Stripe or contact Event-Flow.co.uk support.</p>
         `;
         return;
       }

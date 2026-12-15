@@ -193,7 +193,7 @@ describe('Database Unified - writeAndVerify', () => {
       const testSettings = {
         emailTemplates: {
           welcome: {
-            subject: 'Welcome to EventFlow!',
+            subject: 'Welcome to Event-Flow.co.uk!',
             body: 'Hi {{name}}, welcome!',
             updatedAt: new Date().toISOString(),
             updatedBy: 'admin@example.com',
@@ -213,7 +213,7 @@ describe('Database Unified - writeAndVerify', () => {
       expect(result.verified).toBe(true);
       expect(result.data.emailTemplates).toBeDefined();
       expect(result.data.emailTemplates.welcome).toBeDefined();
-      expect(result.data.emailTemplates.welcome.subject).toBe('Welcome to EventFlow!');
+      expect(result.data.emailTemplates.welcome.subject).toBe('Welcome to Event-Flow.co.uk!');
       expect(result.data.emailTemplates['password-reset']).toBeDefined();
     });
 

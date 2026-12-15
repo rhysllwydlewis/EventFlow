@@ -121,7 +121,7 @@ async function cleanCollection(collectionName) {
 async function cleanup() {
   console.log('');
   console.log('═══════════════════════════════════════════');
-  console.log('   EventFlow Test Data Cleanup Script');
+  console.log('   Event-Flow.co.uk Test Data Cleanup Script');
   console.log('═══════════════════════════════════════════');
   console.log('');
 
@@ -224,7 +224,7 @@ async function cleanup() {
 // Show help
 if (args.includes('--help') || args.includes('-h')) {
   console.log('');
-  console.log('EventFlow Test Data Cleanup Script');
+  console.log('Event-Flow.co.uk Test Data Cleanup Script');
   console.log('');
   console.log('Usage:');
   console.log('  node scripts/cleanup-test-data.js [options]');

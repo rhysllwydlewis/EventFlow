@@ -230,7 +230,7 @@ function numericValue(...values) {
 function defaultSupplierDescription(name, category, location) {
   const categoryPart = category ? `, a ${category} supplier` : '';
   const locationPart = location ? ` based in ${location}` : '';
-  return `${name}${categoryPart}${locationPart} on EventFlow — compare packages, pricing and reviews from UK event suppliers.`;
+  return `${name}${categoryPart}${locationPart} on Event-Flow.co.uk — compare packages, pricing and reviews from UK event suppliers.`;
 }
 
 function supplierCategory(supplier) {
@@ -341,7 +341,7 @@ function buildSupplierSeoModel(supplier, options = {}) {
   const name = supplierDisplayName(supplier) || 'Event supplier';
   const category = supplierCategory(supplier);
   const location = supplierLocation(supplier);
-  const title = truncate([name, category, 'EventFlow'].filter(Boolean).join(' | '), 70);
+  const title = truncate([name, category, 'Event-Flow.co.uk'].filter(Boolean).join(' | '), 70);
   const description = supplierDescription(supplier, name, category, location);
   const image = supplierImage(supplier, baseUrl);
   const structuredData = buildSupplierStructuredData(supplier, {
