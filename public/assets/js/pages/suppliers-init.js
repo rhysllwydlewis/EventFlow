@@ -150,7 +150,7 @@ function createSupplierCard(supplier, position) {
   // from actual evidence.
   if (supplier.approved) {
     badges.push(
-      `<span class="sp-badge sp-badge--approved badge-approved" aria-label="Approved listing" title="This listing has been approved by Event-Flow.co.uk. It does not confirm the supplier&#39;s identity, insurance or licensing.">Approved listing</span>`
+      '<span class="sp-badge sp-badge--approved badge-approved" aria-label="Approved listing" title="This listing has been approved by Event-Flow.co.uk. It does not confirm the supplier&#39;s identity, insurance or licensing.">Approved listing</span>'
     );
   }
   if (tier === 'pro_plus') {

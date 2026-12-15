@@ -133,7 +133,7 @@ function applyMeta(html, meta) {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:site_name" content="Event-Flow.co.uk" />`,
+    '<meta property="og:site_name" content="Event-Flow.co.uk" />',
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="ef-page-type" content="${escapeHtml(meta.pageType)}" />`,
   ];
