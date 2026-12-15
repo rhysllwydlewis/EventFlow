@@ -7,6 +7,8 @@
  * first few bytes, checks them against the declared type, and only then moves the file into the
  * public uploads folder. Nothing the visitor sent is ever passed to a write call in our own code.
  * The folder starts with a dot, so express.static never serves it.
+ * A crash in the middle of a request can leave a file here; nothing serves it, and a later
+ * clean-up can delete anything old in this folder.
  */
 
 const crypto = require('crypto');
