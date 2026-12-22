@@ -103,7 +103,6 @@
     "ioredis": "^5.9.3",
     "jsdom": "^28.1.0",
     "jsonwebtoken": "^9.0.2",
-    "link-preview-js": "^4.0.0",
     "mongodb": "^7.10.0",
     "morgan": "^1.11.0",
     "multer": "^2.3.0",
