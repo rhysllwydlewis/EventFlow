@@ -1221,7 +1221,7 @@ textarea:focus-visible {
 
 .wz-tpl-badge {
   font-size: 0.75rem;
-  color: #0B8073;
+  color: #096b60;
   background: rgba(11, 128, 115, 0.08);
   border-radius: 100px;
   padding: 0.15rem 0.5rem;
@@ -1496,11 +1496,11 @@ textarea:focus-visible {
 
 .wz-score-label {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .wz-summary-empty {
-  color: #9ca3af;
+  color: #6b7280;
   font-style: italic;
 }
 
