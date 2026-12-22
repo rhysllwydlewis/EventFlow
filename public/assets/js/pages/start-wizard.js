@@ -316,7 +316,7 @@
         ${resumeBanner}
         <div class="wz-welcome-templates">
           <h2 class="wz-section-label">Choose a starting point</h2>
-          <div class="wz-tpl-grid" role="list">${tplCards}</div>
+          <div class="wz-tpl-grid">${tplCards}</div>
           <div class="wz-welcome-scratch">
             <button class="wz-scratch-btn" type="button" id="start-scratch-btn">
               Start from scratch

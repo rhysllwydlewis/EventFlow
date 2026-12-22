@@ -51,7 +51,7 @@ describe('suppliers results loading state', () => {
   it.each(['suppliers.html', 'supplier-card-showcase.html'])(
     '%s loads the stylesheet with the bumped version so cached copies are replaced',
     page => {
-      expect(read(`public/${page}`)).toContain('/assets/css/suppliers-page.css?v=18.5.9');
+      expect(read(`public/${page}`)).toContain('/assets/css/suppliers-page.css?v=18.6.0');
     }
   );
 });

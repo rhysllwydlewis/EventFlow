@@ -85,7 +85,7 @@
   <link rel="stylesheet" href="/assets/css/liquid-glass.css?v=18.3.0" />
   <link rel="stylesheet" href="/assets/css/supplier-dashboard-improvements.css?v=18.3.1" />
   <link rel="stylesheet" href="/assets/css/badges.css?v=18.3.1" />
-  <link rel="stylesheet" href="/assets/css/suppliers-page.css?v=18.5.9" />
+  <link rel="stylesheet" href="/assets/css/suppliers-page.css?v=18.6.0" />
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png">
@@ -460,7 +460,7 @@
     </div>
 
     <!-- RESULTS CONTAINER -->
-    <div id="results" aria-live="polite" aria-label="Supplier search results">
+    <div id="results" role="region" aria-live="polite" aria-label="Supplier search results">
       <div aria-hidden="true" id="initial-skeleton">
         <div class="sp-card">
           <div class="sp-card-avatar-fallback" style="background: linear-gradient(135deg,#e5e7eb,#d1d5db);"></div>
@@ -595,7 +595,7 @@
     <!-- Shared canonical link helper must load before the suppliers page init -->
     <script src="/assets/js/utils/supplier-link.js" defer></script>
     <script src="/assets/js/utils/category-link.js" defer></script>
-    <script src="/assets/js/pages/suppliers-init.js?v=19.3.5" type="module" defer></script>
+    <script src="/assets/js/pages/suppliers-init.js?v=19.3.6" type="module" defer></script>
     <!-- Mobile UX: advanced filter toggle, touch-swipe carousel, per-session panel state -->
     <script src="/assets/js/pages/suppliers-mobile.js" defer></script>
     <script src="/assets/js/utils/pexels-client.js" defer></script>

@@ -972,7 +972,7 @@ function initSuppliersPage() {
       <div class="sp-load-more-wrap">
         <button id="load-more-btn" class="ef-cta sp-load-more-btn" aria-label="Load more suppliers (page ${pagination.page} of ${pagination.totalPages})">
           Load more suppliers
-          <span style="font-size:12px;color:#9ca3af;">${pagination.page} / ${pagination.totalPages}</span>
+          <span style="font-size:12px;color:#6b7280;">${pagination.page} / ${pagination.totalPages}</span>
         </button>
       </div>
     `;
