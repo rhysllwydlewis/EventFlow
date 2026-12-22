@@ -69,6 +69,17 @@ describe('production startup contract', () => {
     expect(upgradeLine).toBeLessThan(dockerfile.indexOf('npm ci'));
   });
 
+  test('a failed Trivy gate prints the findings but is still enforced afterwards', () => {
+    const workflow = read('.github/workflows/supply-chain.yml');
+    const report = workflow.indexOf('Name the failing vulnerabilities in the job log');
+    const enforce = workflow.indexOf('Enforce container vulnerability result');
+
+    expect(report).toBeGreaterThan(workflow.indexOf('id: trivy'));
+    expect(report).toBeLessThan(enforce);
+    expect(workflow.slice(report, enforce)).toMatch(/format: table[\s\S]*exit-code: '0'/);
+    expect(workflow.slice(enforce)).toMatch(/steps\.trivy\.outcome == 'failure'[\s\S]*exit 1/);
+  });
+
   test('the worker health server cannot contend with the public web port', () => {
     jest.resetModules();
     const { workerHealthPort } = require('../../scripts/start-production');

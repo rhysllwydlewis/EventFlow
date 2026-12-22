@@ -59,6 +59,21 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
 
+      - name: Name the failing vulnerabilities in the job log
+        # The SARIF above cannot be read from the job log, so a failed gate named
+        # nothing (see rhysllwydlewis/EventFlow#1960). Print the same findings as a
+        # table. Reporting only: the enforcement step below still fails the job.
+        if: steps.trivy.outcome == 'failure'
+        continue-on-error: true
+        # aquasecurity/trivy-action v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          image-ref: eventflow:${{ github.sha }}
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '0'
+
       - name: Generate SPDX SBOM
         # anchore/sbom-action v0.24.0
         uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c
