@@ -7,8 +7,10 @@ FROM node:22.23.1-alpine
 # CVE-2026-14456, fixed in 3.5.8-r0; musl-utils 1.2.6-r2, CVE-2026-107891, fixed in
 # 1.2.6-r3). musl-utils must be named: it depends on the musl library by name only,
 # so upgrading musl through curl's dependencies leaves it behind. Upgrading in
-# place keeps the node pin.
-RUN apk add --no-cache --upgrade curl libcrypto3 libssl3 musl-utils
+# place keeps the node pin. busybox, busybox-binsh and ssl_client are named for the
+# same reason (1.37.0-r31; CVE-2026-124747, CVE-2026-140044 and CVE-2026-38754, all
+# fixed by 1.37.0-r35).
+RUN apk add --no-cache --upgrade curl libcrypto3 libssl3 musl-utils busybox busybox-binsh ssl_client
 
 # Create app directory
 WORKDIR /app
