@@ -69,6 +69,14 @@ describe('production startup contract', () => {
     expect(upgradeLine).toBeLessThan(dockerfile.indexOf('npm ci'));
   });
 
+  test('the production image upgrades every busybox package the base image ships', () => {
+    const upgradeLine = read('Dockerfile').match(/^RUN apk add --no-cache --upgrade(.*)$/m)[1];
+    const packages = upgradeLine.trim().split(/\s+/);
+
+    // Each is a separate apk package built from busybox; upgrading one leaves the others behind.
+    expect(packages).toEqual(expect.arrayContaining(['busybox', 'busybox-binsh', 'ssl_client']));
+  });
+
   test('the worker health server cannot contend with the public web port', () => {
     jest.resetModules();
     const { workerHealthPort } = require('../../scripts/start-production');
