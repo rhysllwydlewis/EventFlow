@@ -1703,7 +1703,55 @@ function efConfirm(options) {
 const PKG_LIMIT_MESSAGE =
   'You have reached the active package limit on the Starter plan. Upgrade to Pro to add more.';
 
+/**
+ * The supplier dashboard's "Edit profile" and "Create package" buttons. They are bound before the
+ * first request: a press that comes before the saved profile and packages have arrived is held until
+ * they do, so it is neither lost nor opens a half-filled editor.
+ * @returns {{ready: Function}} Call ready() once the profile and packages have been loaded.
+ */
+function bindSupplierEditorButtons() {
+  let loaded = false;
+  let release;
+  const whenLoaded = new Promise(resolve => {
+    release = resolve;
+  });
+  // Only one press is held at a time, so two editors never open on top of each other.
+  let heldPress = false;
+
+  const bind = (id, toggle) => {
+    const button = document.getElementById(id);
+    button?.addEventListener('click', async () => {
+      if (!loaded) {
+        if (heldPress) {
+          return;
+        }
+        heldPress = true;
+        button.setAttribute('aria-busy', 'true');
+        await whenLoaded;
+        button.removeAttribute('aria-busy');
+        // Loading can disable the button (plan limit, supplier not approved). If the profile never
+        // arrived the page says so, and a blank "create" form must not open by itself.
+        if (button.disabled || !window._efCachedSuppliers) {
+          return;
+        }
+      }
+      toggle();
+    });
+  };
+  bind('toggle-package-form', togglePackageForm);
+  bind('toggle-profile-form', toggleProfileForm);
+
+  return {
+    ready() {
+      loaded = true;
+      release();
+    },
+  };
+}
+
 async function initDashSupplier() {
+  const editorButtons = bindSupplierEditorButtons();
+
   // Fetch CSRF token if not already available
   async function ensureCsrfToken() {
     if (!window.__CSRF_TOKEN__) {
@@ -2813,48 +2861,9 @@ async function initDashSupplier() {
   // closure) can refresh the package list after a pause/unpause operation.
   window._efLoadPackages = loadPackages;
 
-  let editorsLoaded = false;
-  const editorsReady = loadSuppliers()
-    .then(loadPackages)
-    .then(() => {
-      editorsLoaded = true;
-    });
-
-  // Only one press is held at a time, so two editors never open on top of each other.
-  let heldPress = false;
-
-  /**
-   * Binds an editor button straight away. A press that comes before the saved profile and packages
-   * have arrived is held until they do, so it is neither lost nor opens a half-filled editor.
-   * @param {string} id - The button's id.
-   * @param {Function} toggle - Opens or closes the editor.
-   */
-  function bindEditorToggle(id, toggle) {
-    const button = document.getElementById(id);
-    if (!button) {
-      return;
-    }
-    button.addEventListener('click', async () => {
-      if (!editorsLoaded) {
-        if (heldPress) {
-          return;
-        }
-        heldPress = true;
-        button.setAttribute('aria-busy', 'true');
-        await editorsReady;
-        button.removeAttribute('aria-busy');
-        // Loading can disable the button (plan limit reached, supplier not approved).
-        if (button.disabled) {
-          return;
-        }
-      }
-      toggle();
-    });
-  }
-  bindEditorToggle('toggle-package-form', togglePackageForm);
-  bindEditorToggle('toggle-profile-form', toggleProfileForm);
-
-  await editorsReady;
+  await loadSuppliers();
+  await loadPackages();
+  editorButtons.ready();
 
   // The editors' Cancel buttons are wired by supplier-dashboard-overlays.js (with the unsaved-changes
   // guard); a closed editor is reset here.

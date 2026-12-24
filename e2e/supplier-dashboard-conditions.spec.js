@@ -301,7 +301,7 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
         await route.continue();
       });
       const asked = page.waitForRequest('**/api/me/suppliers');
-      await page.goto('/dashboard/supplier');
+      await page.goto('/dashboard/supplier', { waitUntil: 'domcontentloaded' });
       await asked;
       await putAway(page);
       await page.locator(button).click();
@@ -314,6 +314,34 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
       await expect(page.locator(button)).not.toHaveAttribute('aria-busy', 'true');
       await page.unroute('**/api/me/suppliers');
     }
+  });
+
+  test('an early press does not open a blank profile form when the profile fails to load', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'eventflow_cookie_consent', value: 'rejected', url: baseURL },
+    ]);
+    await loginAs(page, fixtures.users.supplier);
+    let release;
+    const held = new Promise(resolve => {
+      release = resolve;
+    });
+    await page.route('**/api/me/suppliers', async route => {
+      await held;
+      await route.fulfill({ status: 500, json: { error: 'Unavailable' } });
+    });
+    const asked = page.waitForRequest('**/api/me/suppliers');
+    await page.goto('/dashboard/supplier', { waitUntil: 'domcontentloaded' });
+    await asked;
+    const button = page.locator('#toggle-profile-form');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    release();
+    await expect(button).not.toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('#sdh-profile-dialog[open]')).toHaveCount(0);
   });
 
   test('a profile with a dozen photos shows them, and the page still fits a phone', async ({
