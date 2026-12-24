@@ -73,6 +73,25 @@ describe('product change review file list', () => {
     expect(result.truncated).toBe(true);
   });
 
+  test('a rate-limited commit lookup keeps the files found and reports truncation', async () => {
+    global.fetch = jest.fn(async url => {
+      if (url.includes('/commits/c1')) {
+        return ok({ files: [{ filename: 'routes/locations.js' }] });
+      }
+      if (url.includes('/commits/')) {
+        return { ok: false, status: 403 };
+      }
+      const page = Number(/&page=(\d+)/.exec(url)[1]);
+      return ok({
+        commits: page === 1 ? [{ sha: 'c1' }, { sha: 'c2' }] : [],
+        files: page <= 3 ? names('f', (page - 1) * 100, page * 100) : [],
+      });
+    });
+    const result = await listChangedFiles(BASE, HEAD);
+    expect(result.files).toContain('routes/locations.js');
+    expect(result.truncated).toBe(true);
+  });
+
   test('a failed GitHub request still throws', async () => {
     global.fetch = jest.fn(async () => ({ ok: false, status: 403 }));
     await expect(listChangedFiles(BASE, HEAD)).rejects.toThrow('GitHub comparison failed with 403');

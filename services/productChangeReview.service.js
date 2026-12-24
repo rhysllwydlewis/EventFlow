@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../utils/logger');
 const reviewTasks = require('./contentReviewTask.service');
 
 const RELEVANT_PATHS = [
@@ -58,11 +59,18 @@ async function listChangedFiles(baseSha, headSha) {
 
   const shas = commits.map(commit => commit.sha).filter(Boolean);
   const lookups = shas.slice(0, MAX_COMMIT_LOOKUPS);
-  for (const sha of lookups) {
-    const commit = await githubJson(`${GITHUB_REPO_API}/commits/${encodeURIComponent(sha)}`);
-    (commit.files || []).forEach(file => files.add(file.filename));
+  let looked = 0;
+  try {
+    for (const sha of lookups) {
+      const commit = await githubJson(`${GITHUB_REPO_API}/commits/${encodeURIComponent(sha)}`);
+      (commit.files || []).forEach(file => files.add(file.filename));
+      looked += 1;
+    }
+  } catch (error) {
+    // Most likely GitHub's unauthenticated rate limit: keep what was found and say it is partial.
+    logger.warn('Product change review: commit lookup stopped early', { message: error.message });
   }
-  return { files: [...files], truncated: shas.length > lookups.length };
+  return { files: [...files], truncated: looked < shas.length };
 }
 
 async function inspectDeploymentChanges() {
