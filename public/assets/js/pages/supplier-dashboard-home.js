@@ -2439,6 +2439,7 @@
       toggle.click();
     }
     const field = focusId ? byId(focusId) : null;
+    /** Scrolls to and focuses the asked-for field once the editor has settled. */
     const focusField = () =>
       window.setTimeout(() => {
         if (field) {
