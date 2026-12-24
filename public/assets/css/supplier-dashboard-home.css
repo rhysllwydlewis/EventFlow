@@ -309,6 +309,12 @@
     color 0.15s ease;
 }
 
+/* A press held until the dashboard's data has arrived (app.js, bindSupplierEditorButtons). */
+.sdh-page .sdh-btn[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
 .sdh-page .sdh-btn--primary {
   background: var(--sdh-accent);
   color: #fff;

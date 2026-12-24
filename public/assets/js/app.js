@@ -1703,7 +1703,60 @@ function efConfirm(options) {
 const PKG_LIMIT_MESSAGE =
   'You have reached the active package limit on the Starter plan. Upgrade to Pro to add more.';
 
+/**
+ * The supplier dashboard's "Edit profile" and "Create package" buttons. They are bound before the
+ * first request: a press that comes before the saved profile and packages have arrived is held until
+ * they do, so it is neither lost nor opens a half-filled editor.
+ * @returns {{ready: Function}} Call ready() once the profile and packages have been loaded.
+ */
+function bindSupplierEditorButtons() {
+  let loaded = false;
+  // The press being held, if any. The latest one wins, so two editors never open together.
+  let held = null;
+
+  const bind = (id, toggle) => {
+    const button = document.getElementById(id);
+    button?.addEventListener('click', () => {
+      if (loaded) {
+        toggle();
+        return;
+      }
+      held?.button.removeAttribute('aria-busy');
+      held = { button, toggle };
+      button.setAttribute('aria-busy', 'true');
+    });
+  };
+  bind('toggle-package-form', togglePackageForm);
+  bind('toggle-profile-form', toggleProfileForm);
+
+  /** Acts on the held press, unless it no longer makes sense. */
+  const resume = () => {
+    if (!held) {
+      return;
+    }
+    const { button, toggle } = held;
+    held = null;
+    button.removeAttribute('aria-busy');
+    // Loading can disable the button (plan limit, supplier not approved). If the profile never
+    // arrived the page says so, and a blank "create" form must not open by itself. Nor may an editor
+    // open over a dialog that appeared in the meantime, such as the setup guide.
+    if (!button.disabled && window._efCachedSuppliers && !document.querySelector('dialog[open]')) {
+      toggle();
+    }
+  };
+
+  return {
+    ready() {
+      loaded = true;
+      // After the rest of initDashSupplier has run, which the editors depend on.
+      queueMicrotask(resume);
+    },
+  };
+}
+
 async function initDashSupplier() {
+  const editorButtons = bindSupplierEditorButtons();
+
   // Fetch CSRF token if not already available
   async function ensureCsrfToken() {
     if (!window.__CSRF_TOKEN__) {
@@ -2815,12 +2868,7 @@ async function initDashSupplier() {
 
   await loadSuppliers();
   await loadPackages();
-
-  // Initialize package form toggle
-  const togglePackageFormBtn = document.getElementById('toggle-package-form');
-  if (togglePackageFormBtn) {
-    togglePackageFormBtn.addEventListener('click', togglePackageForm);
-  }
+  editorButtons.ready();
 
   // The editors' Cancel buttons are wired by supplier-dashboard-overlays.js (with the unsaved-changes
   // guard); a closed editor is reset here.
@@ -2831,12 +2879,6 @@ async function initDashSupplier() {
       resetPackageForm();
     }
   });
-
-  // Initialize profile form toggle
-  const toggleProfileFormBtn = document.getElementById('toggle-profile-form');
-  if (toggleProfileFormBtn) {
-    toggleProfileFormBtn.addEventListener('click', toggleProfileForm);
-  }
 
   /**
    * The buttons that just pass a record's id on: data-action, the attribute holding the id, and what

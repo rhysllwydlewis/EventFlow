@@ -278,6 +278,110 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
     await expect(page.locator('body')).toContainText(longName.slice(0, 40));
   });
 
+  test('the editor buttons still work when pressed before the dashboard has loaded', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'eventflow_cookie_consent', value: 'rejected', url: baseURL },
+    ]);
+    await loginAs(page, fixtures.users.supplier);
+    // A first visit's setup guide would open while the press is held, which drops the press.
+    const skipped = await page.request.put('/api/supplier/guide-progress', {
+      headers: { 'x-csrf-token': 'backend-e2e-csrf-token' },
+      data: { status: 'dismissed', step: '' },
+    });
+    expect(skipped.ok()).toBe(true);
+    for (const [button, dialog] of [
+      ['#toggle-profile-form', '#sdh-profile-dialog[open]'],
+      ['#toggle-package-form', '#sdh-package-dialog[open]'],
+    ]) {
+      // Hold the profile request back, as a slow connection would.
+      let release;
+      const held = new Promise(resolve => {
+        release = resolve;
+      });
+      await page.route('**/api/me/suppliers', async route => {
+        await held;
+        await route.continue();
+      });
+      const asked = page.waitForRequest('**/api/me/suppliers');
+      await page.goto('/dashboard/supplier', { waitUntil: 'domcontentloaded' });
+      await asked;
+      await page.locator(button).click();
+      await expect(page.locator(button)).toHaveAttribute('aria-busy', 'true');
+      // A second, impatient press must not close the editor the first one opens.
+      await page.locator(button).click();
+      await expect(page.locator(dialog)).toHaveCount(0);
+      release();
+      await expect(page.locator(dialog)).toBeVisible();
+      await expect(page.locator(button)).not.toHaveAttribute('aria-busy', 'true');
+      await page.unroute('**/api/me/suppliers');
+    }
+  });
+
+  test('the last button pressed while loading is the one that opens', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'eventflow_cookie_consent', value: 'rejected', url: baseURL },
+    ]);
+    await loginAs(page, fixtures.users.supplier);
+    const skipped = await page.request.put('/api/supplier/guide-progress', {
+      headers: { 'x-csrf-token': 'backend-e2e-csrf-token' },
+      data: { status: 'dismissed', step: '' },
+    });
+    expect(skipped.ok()).toBe(true);
+    let release;
+    const held = new Promise(resolve => {
+      release = resolve;
+    });
+    await page.route('**/api/me/suppliers', async route => {
+      await held;
+      await route.continue();
+    });
+    const asked = page.waitForRequest('**/api/me/suppliers');
+    await page.goto('/dashboard/supplier', { waitUntil: 'domcontentloaded' });
+    await asked;
+    await page.locator('#toggle-package-form').click();
+    await page.locator('#toggle-profile-form').click();
+    await expect(page.locator('#toggle-package-form')).not.toHaveAttribute('aria-busy', 'true');
+    release();
+    await expect(page.locator('#sdh-profile-dialog[open]')).toBeVisible();
+    await expect(page.locator('dialog[open]')).toHaveCount(1);
+  });
+
+  test('an early press does not open a blank profile form when the profile fails to load', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'eventflow_cookie_consent', value: 'rejected', url: baseURL },
+    ]);
+    await loginAs(page, fixtures.users.supplier);
+    let release;
+    const held = new Promise(resolve => {
+      release = resolve;
+    });
+    await page.route('**/api/me/suppliers', async route => {
+      await held;
+      await route.fulfill({ status: 500, json: { error: 'Unavailable' } });
+    });
+    const asked = page.waitForRequest('**/api/me/suppliers');
+    await page.goto('/dashboard/supplier', { waitUntil: 'domcontentloaded' });
+    await asked;
+    const button = page.locator('#toggle-profile-form');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    release();
+    await expect(button).not.toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('#sdh-profile-dialog[open]')).toHaveCount(0);
+  });
+
   test('a profile with a dozen photos shows them, and the page still fits a phone', async ({
     page,
     context,
@@ -329,6 +433,7 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
     // Leave the profile as it was found.
     await page.reload();
     await page.locator('#toggle-profile-form').click();
+    await expect(page.locator('#sdh-profile-dialog[open]')).toBeVisible();
     await removeAll();
   });
 
