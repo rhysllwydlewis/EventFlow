@@ -1325,3 +1325,21 @@ Run lock clear. **Merged PR #1963** (merge `5476394c`): fixes the Supply Chain E
 **Deploy: MERGED BUT NOT DEPLOYED.** 20 polls of `/api/ready` 05:30:23-05:39:27 UTC plus a final one, all HTTP 200; `/deployment.json` commit stayed `b1e46fc37` (generatedAt 2026-12-15T17:01:52Z). Railway `list-deployments` for `eventflow` production shows nothing newer than 2026-12-15. Final poll: `HTTP/2 200` `{"status":"ready","timestamp":"2026-12-23T05:39:54.512Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":3716,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. #1952, #1954, #1959 and #1963 are waiting. The service config still points at `rhysllwydlewis/EventFlow` `main` (`checkSuites: false`), and Railway made a PR environment for #1961, so its GitHub connection is at least partly working; check auto-deploy under the service's Settings -> Source, or deploy the latest `main` commit by hand.
 
 Open: the session 76 sweep items (`label-content-name-mismatch` on `/start`, `/suppliers`, `/guides`; signed-in pages not swept).
+
+### 2026-12-24 — session 78
+
+Run lock clear. **Merged PR #1967** (merge `1332d279`): the supplier dashboard's "Edit profile" and "Create package" buttons were bound only after the profile and package requests finished, so early presses did nothing. That also failed the nightly Mongo-backed browser journeys on `main` (run 51490854815, dozen-photos test). Presses are now bound before the first request and held until the data arrives.
+
+Head `4ffc2348`: 33 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 878 passed, 878 of 885 total / Tests: 50 skipped, 18086 passed, 18136 total". `npm run test:e2e:backend -- --project=chromium` -> "240 passed (2.7m)" (before a last comment-only change). Codex completed on the first commit (`5a2e85e`) with no findings; it did not see the later commits, which got a cold review by a separate agent (first pass) and a self re-read (its fixes).
+
+Running backend browser tests here: `npm ci`; start a replica set with `MongoMemoryReplSet` on port 27017; the pinned Playwright needs a temporary config setting `launchOptions.executablePath: '/opt/pw-browsers/chromium'`.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 06:06:06-06:14:53 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc37`. Railway `list-deployments` for `eventflow` shows nothing newer than 2026-12-15. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-24T06:14:54.033Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":9544,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Everything merged since #1951 is waiting for a manual deploy of the latest `main` commit.
+
+Left over, smaller:
+
+- The same nightly run had one flaky test (30s navigation in "a setup guide that was skipped stays skipped on another device", passed on retry). Not investigated beyond the step timing.
+- The held-press state is `aria-busy` plus dimming only; screen readers are not told.
+- Presses before `DOMContentLoaded` (and the `#photos` deep link) still hit unbound buttons, as before.
+- If the profile request fails, pressing "Edit profile" afterwards still opens a blank "Create your profile" form (older behaviour, worth a look).
+- Session 76 items: `label-content-name-mismatch` on `/start`, `/suppliers`, `/guides`; signed-in pages not swept by axe.
