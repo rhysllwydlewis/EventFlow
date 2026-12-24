@@ -57,20 +57,27 @@ async function listChangedFiles(baseSha, headSha) {
     return { files: [...files], truncated: false };
   }
 
-  const shas = commits.map(commit => commit.sha).filter(Boolean);
+  const shas = commits
+    .map(commit => String(commit.sha || ''))
+    .filter(sha => /^[a-f0-9]{40}$/i.test(sha));
   const lookups = shas.slice(0, MAX_COMMIT_LOOKUPS);
   let looked = 0;
+  let commitFilesCapped = false;
   try {
     for (const sha of lookups) {
       const commit = await githubJson(`${GITHUB_REPO_API}/commits/${encodeURIComponent(sha)}`);
-      (commit.files || []).forEach(file => files.add(file.filename));
+      const commitFiles = commit.files || [];
+      commitFiles.forEach(file => files.add(file.filename));
+      if (commitFiles.length >= COMPARE_FILE_LIMIT) {
+        commitFilesCapped = true;
+      }
       looked += 1;
     }
   } catch (error) {
     // Most likely GitHub's unauthenticated rate limit: keep what was found and say it is partial.
     logger.warn('Product change review: commit lookup stopped early', { message: error.message });
   }
-  return { files: [...files], truncated: looked < shas.length };
+  return { files: [...files], truncated: commitFilesCapped || looked < shas.length };
 }
 
 async function inspectDeploymentChanges() {
@@ -91,7 +98,7 @@ async function inspectDeploymentChanges() {
   const { files: changedFiles, truncated } = await listChangedFiles(baseSha, headSha);
   const files = changedFiles.filter(isRelevantPath);
   let task = null;
-  if (files.length) {
+  if (files.length || truncated) {
     task = await reviewTasks.createProductChangeTask({ headSha, baseSha, files, truncated });
   }
   await reviewTasks.updateSettings({ lastInspectedDeploymentSha: headSha }, { id: 'system' });
