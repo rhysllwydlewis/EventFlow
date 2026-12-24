@@ -2813,14 +2813,48 @@ async function initDashSupplier() {
   // closure) can refresh the package list after a pause/unpause operation.
   window._efLoadPackages = loadPackages;
 
-  await loadSuppliers();
-  await loadPackages();
+  let editorsLoaded = false;
+  const editorsReady = loadSuppliers()
+    .then(loadPackages)
+    .then(() => {
+      editorsLoaded = true;
+    });
 
-  // Initialize package form toggle
-  const togglePackageFormBtn = document.getElementById('toggle-package-form');
-  if (togglePackageFormBtn) {
-    togglePackageFormBtn.addEventListener('click', togglePackageForm);
+  // Only one press is held at a time, so two editors never open on top of each other.
+  let heldPress = false;
+
+  /**
+   * Binds an editor button straight away. A press that comes before the saved profile and packages
+   * have arrived is held until they do, so it is neither lost nor opens a half-filled editor.
+   * @param {string} id - The button's id.
+   * @param {Function} toggle - Opens or closes the editor.
+   */
+  function bindEditorToggle(id, toggle) {
+    const button = document.getElementById(id);
+    if (!button) {
+      return;
+    }
+    button.addEventListener('click', async () => {
+      if (!editorsLoaded) {
+        if (heldPress) {
+          return;
+        }
+        heldPress = true;
+        button.setAttribute('aria-busy', 'true');
+        await editorsReady;
+        button.removeAttribute('aria-busy');
+        // Loading can disable the button (plan limit reached, supplier not approved).
+        if (button.disabled) {
+          return;
+        }
+      }
+      toggle();
+    });
   }
+  bindEditorToggle('toggle-package-form', togglePackageForm);
+  bindEditorToggle('toggle-profile-form', toggleProfileForm);
+
+  await editorsReady;
 
   // The editors' Cancel buttons are wired by supplier-dashboard-overlays.js (with the unsaved-changes
   // guard); a closed editor is reset here.
@@ -2831,12 +2865,6 @@ async function initDashSupplier() {
       resetPackageForm();
     }
   });
-
-  // Initialize profile form toggle
-  const toggleProfileFormBtn = document.getElementById('toggle-profile-form');
-  if (toggleProfileFormBtn) {
-    toggleProfileFormBtn.addEventListener('click', toggleProfileForm);
-  }
 
   /**
    * The buttons that just pass a record's id on: data-action, the attribute holding the id, and what

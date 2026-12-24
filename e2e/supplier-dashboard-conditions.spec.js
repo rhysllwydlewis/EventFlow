@@ -278,6 +278,44 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
     await expect(page.locator('body')).toContainText(longName.slice(0, 40));
   });
 
+  test('the editor buttons still work when pressed before the dashboard has loaded', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'eventflow_cookie_consent', value: 'rejected', url: baseURL },
+    ]);
+    await loginAs(page, fixtures.users.supplier);
+    for (const [button, dialog] of [
+      ['#toggle-profile-form', '#sdh-profile-dialog[open]'],
+      ['#toggle-package-form', '#sdh-package-dialog[open]'],
+    ]) {
+      // Hold the profile request back, as a slow connection would.
+      let release;
+      const held = new Promise(resolve => {
+        release = resolve;
+      });
+      await page.route('**/api/me/suppliers', async route => {
+        await held;
+        await route.continue();
+      });
+      const asked = page.waitForRequest('**/api/me/suppliers');
+      await page.goto('/dashboard/supplier');
+      await asked;
+      await putAway(page);
+      await page.locator(button).click();
+      await expect(page.locator(button)).toHaveAttribute('aria-busy', 'true');
+      // A second, impatient press must not close the editor the first one opens.
+      await page.locator(button).click();
+      await expect(page.locator(dialog)).toHaveCount(0);
+      release();
+      await expect(page.locator(dialog)).toBeVisible();
+      await expect(page.locator(button)).not.toHaveAttribute('aria-busy', 'true');
+      await page.unroute('**/api/me/suppliers');
+    }
+  });
+
   test('a profile with a dozen photos shows them, and the page still fits a phone', async ({
     page,
     context,
@@ -329,6 +367,7 @@ test.describe('Supplier dashboard: layout, accessibility and unusual conditions 
     // Leave the profile as it was found.
     await page.reload();
     await page.locator('#toggle-profile-form').click();
+    await expect(page.locator('#sdh-profile-dialog[open]')).toBeVisible();
     await removeAll();
   });
 
