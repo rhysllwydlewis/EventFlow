@@ -2439,12 +2439,19 @@
       toggle.click();
     }
     const field = focusId ? byId(focusId) : null;
-    window.setTimeout(() => {
-      if (field) {
-        field.scrollIntoView({ block: 'center' });
-        field.focus({ preventScroll: true });
-      }
-    }, 120);
+    const focusField = () =>
+      window.setTimeout(() => {
+        if (field) {
+          field.scrollIntoView({ block: 'center' });
+          field.focus({ preventScroll: true });
+        }
+      }, 120);
+    // app.js holds a press made before the profile has loaded: wait for the editor to open.
+    if (toggle.getAttribute('aria-busy') === 'true') {
+      document.addEventListener('sdh:overlay-opened', focusField, { once: true });
+    } else {
+      focusField();
+    }
   }
 
   /** The supplier's profile as the verification form pre-fills it. */

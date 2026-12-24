@@ -1711,40 +1711,45 @@ const PKG_LIMIT_MESSAGE =
  */
 function bindSupplierEditorButtons() {
   let loaded = false;
-  let release;
-  const whenLoaded = new Promise(resolve => {
-    release = resolve;
-  });
-  // Only one press is held at a time, so two editors never open on top of each other.
-  let heldPress = false;
+  // The press being held, if any. The latest one wins, so two editors never open together.
+  let held = null;
 
   const bind = (id, toggle) => {
     const button = document.getElementById(id);
-    button?.addEventListener('click', async () => {
-      if (!loaded) {
-        if (heldPress) {
-          return;
-        }
-        heldPress = true;
-        button.setAttribute('aria-busy', 'true');
-        await whenLoaded;
-        button.removeAttribute('aria-busy');
-        // Loading can disable the button (plan limit, supplier not approved). If the profile never
-        // arrived the page says so, and a blank "create" form must not open by itself.
-        if (button.disabled || !window._efCachedSuppliers) {
-          return;
-        }
+    button?.addEventListener('click', () => {
+      if (loaded) {
+        toggle();
+        return;
       }
-      toggle();
+      held?.button.removeAttribute('aria-busy');
+      held = { button, toggle };
+      button.setAttribute('aria-busy', 'true');
     });
   };
   bind('toggle-package-form', togglePackageForm);
   bind('toggle-profile-form', toggleProfileForm);
 
+  /** Acts on the held press, unless it no longer makes sense. */
+  const resume = () => {
+    if (!held) {
+      return;
+    }
+    const { button, toggle } = held;
+    held = null;
+    button.removeAttribute('aria-busy');
+    // Loading can disable the button (plan limit, supplier not approved). If the profile never
+    // arrived the page says so, and a blank "create" form must not open by itself. Nor may an editor
+    // open over a dialog that appeared in the meantime, such as the setup guide.
+    if (!button.disabled && window._efCachedSuppliers && !document.querySelector('dialog[open]')) {
+      toggle();
+    }
+  };
+
   return {
     ready() {
       loaded = true;
-      release();
+      // After the rest of initDashSupplier has run, which the editors depend on.
+      queueMicrotask(resume);
     },
   };
 }
