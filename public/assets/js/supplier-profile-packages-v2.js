@@ -193,7 +193,7 @@ function createPackageCard(item, debugImages, fallbackSupplierId) {
   planButton.textContent = 'Add to plan';
   planButton.dataset.packageId = escapeText(item.id || '');
   planButton.dataset.supplierId = supplierId;
-  planButton.setAttribute('aria-label', `Add ${titleText} to your plan`);
+  planButton.setAttribute('aria-label', `Add to plan: ${titleText}`);
   planButton.addEventListener('click', () => addPackageToPlan(item, supplierId));
 
   const detailsLink = document.createElement('a');

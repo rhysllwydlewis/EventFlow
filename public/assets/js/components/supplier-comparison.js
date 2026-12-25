@@ -541,6 +541,7 @@ class SupplierComparison {
 
       .comparison-empty h2 {
         margin: 0 0 12px 0;
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
         color: var(--ink-dark, #0F172A);
       }
 

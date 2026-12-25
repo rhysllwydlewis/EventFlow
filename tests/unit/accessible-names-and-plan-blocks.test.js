@@ -18,6 +18,12 @@ describe('accessible names contain the visible text', () => {
     expect(read('assets/js/pages/suppliers-init.js')).toContain(label);
   });
 
+  it('supplier profile "Add to plan" leads its name with that text', () => {
+    expect(read('assets/js/supplier-profile-packages-v2.js')).toContain(
+      '`Add to plan: ${titleText}`'
+    );
+  });
+
   it.each([
     ['assets/js/pages/start-wizard.js', /aria-label="Use [^"]*template"/],
     ['assets/js/templates.js', /aria-label="Use [^"]*template"/],
