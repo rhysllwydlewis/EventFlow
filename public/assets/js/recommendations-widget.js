@@ -188,7 +188,7 @@
               : '';
             const rankingReason = supplier.rankingReason ? escapeHtml(supplier.rankingReason) : '';
             return `
-          <a href="${href}" class="recommendation-card" aria-label="View ${name}">
+          <a href="${href}" class="recommendation-card">
             <div class="recommendation-card__top">
               ${recommendationAvatar(supplier)}
               <div class="recommendation-card__identity">

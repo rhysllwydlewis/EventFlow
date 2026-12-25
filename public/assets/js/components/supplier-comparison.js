@@ -62,7 +62,7 @@ class SupplierComparison {
     return `
       <div class="comparison-empty">
         <div class="empty-icon">📊</div>
-        <h3>No suppliers selected</h3>
+        <h2>No suppliers selected</h2>
         <p>Add suppliers to compare their services, pricing, and ratings side by side</p>
         <button class="ef-cta btn btn-primary" id="add-first-supplier">Add Your First Supplier</button>
       </div>
@@ -539,7 +539,7 @@ class SupplierComparison {
         margin-bottom: 20px;
       }
 
-      .comparison-empty h3 {
+      .comparison-empty h2 {
         margin: 0 0 12px 0;
         color: var(--ink-dark, #0F172A);
       }
