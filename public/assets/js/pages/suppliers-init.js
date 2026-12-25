@@ -274,7 +274,7 @@ function createSupplierCard(supplier, position) {
         const detailBtn = pkgHref
           ? `<a href="${escapeHtml(pkgHref)}"
                 class="sp-btn sp-btn--secondary sp-btn--pkg btn-pkg-detail"
-                aria-label="View details for ${escapeHtml(pkg.title)}">
+                aria-label="Detailed View: ${escapeHtml(pkg.title)}">
                Detailed View
              </a>`
           : '';
@@ -305,7 +305,7 @@ function createSupplierCard(supplier, position) {
                     data-package-title="${escapeHtml(pkg.title)}"
                     data-package-price="${escapeHtml(displayPrice)}"
                     data-supplier-id="${escapeHtml(supplier.id)}"
-                    aria-label="Add ${escapeHtml(pkg.title)} to your plan">
+                    aria-label="Add to plan: ${escapeHtml(pkg.title)}">
               Add to plan
             </button>
             ${detailBtn}
@@ -379,7 +379,7 @@ function createSupplierCard(supplier, position) {
         </button>
         <a href="${profileHref}"
            class="sp-btn sp-btn--secondary"
-           aria-label="View ${escapeHtml(supplier.name)} profile">
+           aria-label="View Profile: ${escapeHtml(supplier.name)}">
           View Profile
         </a>
         <button class="ef-cta sp-btn sp-btn--primary btn-contact-supplier"

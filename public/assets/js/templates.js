@@ -145,7 +145,7 @@
       .map(
         t => `
       <button class="ef-template-card" data-template-id="${t.id}"
-              type="button" aria-label="Use ${esc(t.name)} template">
+              type="button">
         <span class="ef-template-emoji" aria-hidden="true">${t.emoji}</span>
         <div class="ef-template-body">
           <h4 class="ef-template-name">${esc(t.name)}</h4>

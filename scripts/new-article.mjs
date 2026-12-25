@@ -163,7 +163,7 @@ function document_(opts) {
 <meta content="${today}" property="article:published_time"/>
 <meta content="${today}" property="article:modified_time"/>
 <meta content="${SITE}/about" property="article:author"/>
-<link href="/assets/css/styles.css?v=18.5.2" rel="stylesheet"/>
+<link href="/assets/css/styles.css?v=18.5.3" rel="stylesheet"/>
 <link href="/assets/css/eventflow-17.0.0.css?v=18.3.0" rel="stylesheet"/>
 <link href="/assets/css/utilities.css?v=18.3.0" rel="stylesheet"/>
 <link href="/assets/css/components.css?v=18.4.5" rel="stylesheet"/>

@@ -411,7 +411,6 @@
 
       /* Update ARIA on the toggle button */
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Hide advanced filters' : 'Show advanced filters');
 
       /* Swap the button label text */
       const labelEl = toggle.querySelector('.sp-adv-toggle-label');
