@@ -1343,3 +1343,18 @@ Left over, smaller:
 - Presses before `DOMContentLoaded` (and the `#photos` deep link) still hit unbound buttons, as before.
 - If the profile request fails, pressing "Edit profile" afterwards still opens a blank "Create your profile" form (older behaviour, worth a look).
 - Session 76 items: `label-content-name-mismatch` on `/start`, `/suppliers`, `/guides`; signed-in pages not swept by axe.
+
+### 2026-12-25 — session 79
+
+Run lock clear. **Merged PR #1972** (merge `d491f7ff`). Swept signed-in and public pages with axe against a local server with seeded users. Fixed: the budget, guest, checklist and timeline boxes on `/plan` kept dark-theme colours on a white card (text at 1.93:1); `aria-label`s that replaced the visible words (WCAG 2.5.3) on supplier search and profile, start templates, guides, notifications and dashboard suggestions; Delete all contrast; two skipped heading levels.
+
+Head `1dd2912`: 34 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 880 passed, 880 of 887 total / Tests: 50 skipped, 18108 passed, 18158 total". Codex completed on the first commit (`e9f0913`) with no findings; it did not see `1dd2912`, which fixes three minor findings from a cold review by a separate agent and was self re-read.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 05:53:43-06:01:48 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc3`. Railway not queried this run. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-25T06:01:48.514Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":1099,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Ten days without a deploy (#1953): the owner needs to deploy the latest `main` in Railway.
+
+Notes for later:
+
+- Left in the vendored chat widget: teaser text contrast and the small dismiss button (axe `target-size`). Check again after #1968.
+- `middleware/legacyApiDeprecation.js` sends `Sunset: 31 Dec 2026` on unversioned `/api/...`. It only sets headers; nothing stops working on that date. The date will be in the past from January.
+- Local `npm run test:e2e:backend` did not start this run (web server stayed at 503 for 240s with MongoDB up, although a hand-started server connected fine). Cause not found; CI's browser journeys passed.
+- A handy sweep recipe: start `server.js` with `NODE_ENV=test E2E_MODE=full`, `POST /__e2e/seed` with header `x-eventflow-e2e: backend-suite`, log in as the returned users, run `@axe-core/playwright` per page.
