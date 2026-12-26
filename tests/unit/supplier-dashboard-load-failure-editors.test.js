@@ -70,11 +70,26 @@ describe('supplier dashboard editors after a failed profile load', () => {
     expect(page.events).toEqual(['profile']);
   });
 
-  test('the buttons work again once a later load succeeds', () => {
-    const page = dashboard();
-    page.editors.ready();
-    page.window._efCachedSuppliers = [{ id: 's1' }];
-    page.buttons['toggle-package-form'].press();
-    expect(page.events).toEqual(['package']);
+  test('a failed load leaves the profile list unset, which is what the buttons go by', () => {
+    const load = appJs.slice(
+      appJs.indexOf('async function loadSuppliers()'),
+      appJs.indexOf('function populateSupplierForm(')
+    );
+    const onFailure = load.slice(load.indexOf('} catch (err) {'));
+    expect(onFailure).toContain('showSupplierLoadError()');
+    expect(onFailure).not.toContain('_efCachedSuppliers');
+  });
+
+  test("the profile card's Try again reloads the page, the only thing that asks for it again", () => {
+    const home = fs.readFileSync(
+      path.join(__dirname, '../../public/assets/js/pages/supplier-dashboard-home.js'),
+      'utf8'
+    );
+    const card = appJs.slice(
+      appJs.indexOf('function showSupplierLoadError()'),
+      appJs.indexOf('function renderSupplierCards(')
+    );
+    expect(card).toContain('data-sdh-action="reload-page"');
+    expect(home).toContain("'reload-page': () => window.location.reload()");
   });
 });

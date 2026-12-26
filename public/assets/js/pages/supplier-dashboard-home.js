@@ -2538,6 +2538,8 @@
     'reload-packages': () => window._efLoadPackages?.(),
     'retry-request': node => retryReviewRequest(node),
     reload: () => refresh(),
+    // The profile is only requested when the page loads, so refresh() would not bring it back.
+    'reload-page': () => window.location.reload(),
   };
 
   /** Runs one of the page's data-sdh-action buttons. */
