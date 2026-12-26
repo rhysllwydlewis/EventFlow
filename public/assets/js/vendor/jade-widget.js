@@ -1,11 +1,11 @@
-(function (w) {
+(function (k) {
   'use strict';
-  const y = 'jade-launcher-assets-style',
-    S = 'jadeassist:widget-dismissed',
-    T = 'jadeassist:widget-restored';
-  class E {
-    constructor(e, a, s) {
-      ((this.decorating = !1), (this.root = e), (this.widget = a), (this.config = s));
+  const S = 'jade-launcher-assets-style',
+    z = 'jadeassist:widget-dismissed',
+    q = 'jadeassist:widget-restored';
+  class L {
+    constructor(e, t, a) {
+      ((this.decorating = !1), (this.root = e), (this.widget = t), (this.config = a));
     }
     start() {
       this.hasActiveDismissal() ? this.setVisible(!1) : (this.setVisible(!0), this.decorate());
@@ -22,13 +22,13 @@
       (this.widget.close(),
         this.persistDismissal(),
         this.setVisible(!1),
-        window.dispatchEvent(new CustomEvent(S, { detail: { source: e, timestamp: Date.now() } })));
+        window.dispatchEvent(new CustomEvent(z, { detail: { source: e, timestamp: Date.now() } })));
     }
     show(e = 'api') {
       (this.clearDismissal(),
         this.setVisible(!0),
         this.decorate(),
-        window.dispatchEvent(new CustomEvent(T, { detail: { source: e, timestamp: Date.now() } })));
+        window.dispatchEvent(new CustomEvent(q, { detail: { source: e, timestamp: Date.now() } })));
     }
     isVisible() {
       return this.root.isConnected && !this.root.hidden;
@@ -53,10 +53,10 @@
       }
     }
     ensureStyles(e) {
-      if (e.getElementById(y)) return;
-      const a = document.createElement('style');
-      ((a.id = y),
-        (a.textContent = `
+      if (e.getElementById(S)) return;
+      const t = document.createElement('style');
+      ((t.id = S),
+        (t.textContent = `
       .jade-widget-container {
         overflow: visible !important;
       }
@@ -173,67 +173,67 @@
         }
       }
     `),
-        e.appendChild(a));
+        e.appendChild(t));
     }
     decorateAvatar(e) {
-      const a = e.querySelector('.jade-avatar-img');
-      a && ((a.alt = `${this.config.assistantName} chat assistant`), (a.decoding = 'async'));
+      const t = e.querySelector('.jade-avatar-img');
+      t && ((t.alt = `${this.config.assistantName} chat assistant`), (t.decoding = 'async'));
     }
     decorateNotificationBadge(e) {
-      const a = e.querySelector('.jade-avatar-badge');
-      if (!a || a.dataset.assetEnhanced === 'true') return;
-      ((a.dataset.assetEnhanced = 'true'), (a.textContent = ''));
-      const s = document.createElement('img');
-      ((s.className = 'jade-avatar-badge-asset'),
-        (s.src = this.config.notificationBadgeUrl),
-        (s.alt = ''),
-        s.setAttribute('aria-hidden', 'true'),
-        (s.decoding = 'async'),
-        s.addEventListener('error', () => {
-          (s.remove(), (a.textContent = '1'));
+      const t = e.querySelector('.jade-avatar-badge');
+      if (!t || t.dataset.assetEnhanced === 'true') return;
+      ((t.dataset.assetEnhanced = 'true'), (t.textContent = ''));
+      const a = document.createElement('img');
+      ((a.className = 'jade-avatar-badge-asset'),
+        (a.src = this.config.notificationBadgeUrl),
+        (a.alt = ''),
+        a.setAttribute('aria-hidden', 'true'),
+        (a.decoding = 'async'),
+        a.addEventListener('error', () => {
+          (a.remove(), (t.textContent = '1'));
         }),
-        a.appendChild(s));
+        t.appendChild(a));
     }
     ensureDismissButton(e) {
-      var i;
+      var o;
       if (!this.config.launcherDismissible) {
-        (i = e.querySelector('.jade-launcher-dismiss')) == null || i.remove();
+        (o = e.querySelector('.jade-launcher-dismiss')) == null || o.remove();
         return;
       }
-      const a = e.querySelector('.jade-widget-container');
-      if (!a || a.querySelector('.jade-launcher-dismiss')) return;
-      const s = document.createElement('button');
-      ((s.type = 'button'),
-        (s.className = 'jade-launcher-dismiss'),
-        s.setAttribute('aria-label', `Hide ${this.config.assistantName} chat assistant`),
-        (s.title = `Hide ${this.config.assistantName}`));
-      const o = document.createElement('img');
-      ((o.className = 'jade-launcher-dismiss-asset'),
-        (o.src = this.config.closeButtonUrl),
-        (o.alt = ''),
-        o.setAttribute('aria-hidden', 'true'),
-        (o.decoding = 'async'));
-      const t = document.createElement('span');
-      ((t.className = 'jade-launcher-dismiss-fallback'),
-        (t.textContent = '×'),
-        t.setAttribute('aria-hidden', 'true'),
-        o.addEventListener('error', () => {
-          ((o.style.display = 'none'), (t.style.display = 'flex'));
+      const t = e.querySelector('.jade-widget-container');
+      if (!t || t.querySelector('.jade-launcher-dismiss')) return;
+      const a = document.createElement('button');
+      ((a.type = 'button'),
+        (a.className = 'jade-launcher-dismiss'),
+        a.setAttribute('aria-label', `Hide ${this.config.assistantName} chat assistant`),
+        (a.title = `Hide ${this.config.assistantName}`));
+      const n = document.createElement('img');
+      ((n.className = 'jade-launcher-dismiss-asset'),
+        (n.src = this.config.closeButtonUrl),
+        (n.alt = ''),
+        n.setAttribute('aria-hidden', 'true'),
+        (n.decoding = 'async'));
+      const i = document.createElement('span');
+      ((i.className = 'jade-launcher-dismiss-fallback'),
+        (i.textContent = '×'),
+        i.setAttribute('aria-hidden', 'true'),
+        n.addEventListener('error', () => {
+          ((n.style.display = 'none'), (i.style.display = 'flex'));
         }),
-        s.append(o, t),
-        s.addEventListener('click', n => {
-          (n.preventDefault(), n.stopPropagation(), this.hide('launcher-close-button'));
+        a.append(n, i),
+        a.addEventListener('click', r => {
+          (r.preventDefault(), r.stopPropagation(), this.hide('launcher-close-button'));
         }),
-        a.appendChild(s));
+        t.appendChild(a));
     }
     hasActiveDismissal() {
       if (this.config.launcherDismissDurationMs <= 0) return !1;
       try {
         const e = localStorage.getItem(this.config.launcherDismissStorageKey);
         if (!e) return !1;
-        const a = Number(e),
-          s = Number.isFinite(a) && Date.now() - a < this.config.launcherDismissDurationMs;
-        return (s || localStorage.removeItem(this.config.launcherDismissStorageKey), s);
+        const t = Number(e),
+          a = Number.isFinite(t) && Date.now() - t < this.config.launcherDismissDurationMs;
+        return (a || localStorage.removeItem(this.config.launcherDismissStorageKey), a);
       } catch {
         return !1;
       }
@@ -256,21 +256,21 @@
           : this.root.setAttribute('aria-hidden', 'true'));
     }
   }
-  const b = 1e3,
-    x = 'https://cdn.jsdelivr.net/gh/rhysllwydlewis/JadeAssist@main/packages/widget/assets',
-    M = `${x}/jadeassist-agent.png`,
-    $ = `${x}/jadeassist-notification-badge.png`,
-    C = `${x}/jadeassist-close-button.png`,
-    j = {
+  const x = 1e3,
+    v = 'https://cdn.jsdelivr.net/gh/rhysllwydlewis/JadeAssist@main/packages/widget/assets',
+    U = `${v}/jadeassist-agent.png`,
+    B = `${v}/jadeassist-notification-badge.png`,
+    _ = `${v}/jadeassist-close-button.png`,
+    $ = {
       apiBaseUrl: '',
       authToken: '',
       assistantName: 'Jade',
       greetingText:
-        "Hi! 👋 I'm Jade, your event planning assistant. Can I help you plan your special day?",
+        "Hi! 👋 I'm Jade, your event planning assistant. Can I help you plan your next event?",
       greetingTooltipText: '👋 Hi! Need help planning your event?',
-      avatarUrl: M,
-      notificationBadgeUrl: $,
-      closeButtonUrl: C,
+      avatarUrl: U,
+      notificationBadgeUrl: B,
+      closeButtonUrl: _,
       launcherDismissible: !0,
       launcherDismissStorageKey: 'jade-widget-launcher-dismissed-at',
       launcherDismissDurationMs: 30 * 24 * 60 * 60 * 1e3,
@@ -291,7 +291,7 @@
       enableSpeechOutput: !1,
       speechLanguage: 'en-GB',
     },
-    c = {
+    h = {
       STATE: 'jade-widget-state',
       MESSAGES: 'jade-widget-messages',
       CONVERSATION_ID: 'jade-widget-conversation-id',
@@ -299,18 +299,18 @@
       SOUND_ENABLED: 'jade-widget-sound-enabled',
       SOUND_VOLUME: 'jade-widget-sound-volume',
     };
-  class l {
+  class u {
     static saveState(e) {
       try {
-        const s = { ...this.loadState(), ...e };
-        localStorage.setItem(c.STATE, JSON.stringify(s));
-      } catch (a) {
-        console.warn('Failed to save widget state:', a);
+        const a = { ...this.loadState(), ...e };
+        localStorage.setItem(h.STATE, JSON.stringify(a));
+      } catch (t) {
+        console.warn('Failed to save widget state:', t);
       }
     }
     static loadState() {
       try {
-        const e = localStorage.getItem(c.STATE);
+        const e = localStorage.getItem(h.STATE);
         return e ? JSON.parse(e) : {};
       } catch (e) {
         return (console.warn('Failed to load widget state:', e), {});
@@ -318,14 +318,14 @@
     }
     static saveMessages(e) {
       try {
-        localStorage.setItem(c.MESSAGES, JSON.stringify(e));
-      } catch (a) {
-        console.warn('Failed to save messages:', a);
+        localStorage.setItem(h.MESSAGES, JSON.stringify(e));
+      } catch (t) {
+        console.warn('Failed to save messages:', t);
       }
     }
     static loadMessages() {
       try {
-        const e = localStorage.getItem(c.MESSAGES);
+        const e = localStorage.getItem(h.MESSAGES);
         return e ? JSON.parse(e) : [];
       } catch (e) {
         return (console.warn('Failed to load messages:', e), []);
@@ -333,45 +333,45 @@
     }
     static saveConversationId(e) {
       try {
-        localStorage.setItem(c.CONVERSATION_ID, e);
-      } catch (a) {
-        console.warn('Failed to save conversation ID:', a);
+        localStorage.setItem(h.CONVERSATION_ID, e);
+      } catch (t) {
+        console.warn('Failed to save conversation ID:', t);
       }
     }
     static loadConversationId() {
       try {
-        return localStorage.getItem(c.CONVERSATION_ID);
+        return localStorage.getItem(h.CONVERSATION_ID);
       } catch (e) {
         return (console.warn('Failed to load conversation ID:', e), null);
       }
     }
     static clearAll() {
       try {
-        (localStorage.removeItem(c.STATE),
-          localStorage.removeItem(c.MESSAGES),
-          localStorage.removeItem(c.CONVERSATION_ID),
-          localStorage.removeItem(c.GREETING_DISMISSED));
+        (localStorage.removeItem(h.STATE),
+          localStorage.removeItem(h.MESSAGES),
+          localStorage.removeItem(h.CONVERSATION_ID),
+          localStorage.removeItem(h.GREETING_DISMISSED));
       } catch (e) {
         console.warn('Failed to clear storage:', e);
       }
     }
     static isGreetingDismissed() {
       try {
-        return localStorage.getItem(c.GREETING_DISMISSED) === 'true';
+        return localStorage.getItem(h.GREETING_DISMISSED) === 'true';
       } catch (e) {
         return (console.warn('Failed to check greeting dismissed state:', e), !1);
       }
     }
     static setGreetingDismissed() {
       try {
-        localStorage.setItem(c.GREETING_DISMISSED, 'true');
+        localStorage.setItem(h.GREETING_DISMISSED, 'true');
       } catch (e) {
         console.warn('Failed to save greeting dismissed state:', e);
       }
     }
     static loadSoundEnabled() {
       try {
-        const e = localStorage.getItem(c.SOUND_ENABLED);
+        const e = localStorage.getItem(h.SOUND_ENABLED);
         return e === null ? !1 : e === 'true';
       } catch (e) {
         return (console.warn('Failed to load sound enabled state:', e), !1);
@@ -379,110 +379,288 @@
     }
     static saveSoundEnabled(e) {
       try {
-        localStorage.setItem(c.SOUND_ENABLED, String(e));
-      } catch (a) {
-        console.warn('Failed to save sound enabled state:', a);
+        localStorage.setItem(h.SOUND_ENABLED, String(e));
+      } catch (t) {
+        console.warn('Failed to save sound enabled state:', t);
       }
     }
     static loadSoundVolume() {
       try {
-        const e = localStorage.getItem(c.SOUND_VOLUME);
+        const e = localStorage.getItem(h.SOUND_VOLUME);
         if (e === null) return 0.5;
-        const a = parseFloat(e);
-        return isNaN(a) ? 0.5 : Math.min(1, Math.max(0, a));
+        const t = parseFloat(e);
+        return isNaN(t) ? 0.5 : Math.min(1, Math.max(0, t));
       } catch (e) {
         return (console.warn('Failed to load sound volume:', e), 0.5);
       }
     }
     static saveSoundVolume(e) {
       try {
-        localStorage.setItem(c.SOUND_VOLUME, String(e));
-      } catch (a) {
-        console.warn('Failed to save sound volume:', a);
+        localStorage.setItem(h.SOUND_VOLUME, String(e));
+      } catch (t) {
+        console.warn('Failed to save sound volume:', t);
       }
     }
   }
-  function k() {
-    if (typeof window > 'u') return !1;
-    const r = window.location.hostname.toLowerCase();
-    return !['localhost', '127.0.0.1', '0.0.0.0'].includes(r) && !r.endsWith('.local');
+  const F = '£$€';
+  function G(s) {
+    const e = /\b(budget|spend|cost|afford|price)\b/.test(s),
+      t = new RegExp(
+        `(under\\s+|up to\\s+)?([${F}])?\\s?(\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)\\s*(k|thousand|grand)?\\b`,
+        'g'
+      );
+    let a;
+    for (; (a = t.exec(s)) !== null;) {
+      const [, n, i, o, r] = a,
+        d = s.slice(a.index + a[0].length).trimStart();
+      if (/^(guests?|people|attendees?|pax|adults|children|kids)\b/.test(d) || (!i && !r && !e))
+        continue;
+      let c = Number(o.replace(/,/g, ''));
+      if (
+        (r && (c *= 1e3),
+        !Number.isFinite(c) || c < 100 || (!i && !r && c >= 1900 && c <= 2100 && !o.includes(',')))
+      )
+        continue;
+      const g = `${i || '£'}${Math.round(c).toLocaleString('en-GB')}`;
+      return { label: n ? `under ${g}` : g, value: c };
+    }
   }
-  function I(r, e = 0.75) {
+  function V(s) {
+    const e = /\b(\d{1,3}(?:,\d{3})*|\d+)\s*(guests?|people|attendees?|pax)\b/.exec(s);
+    if (e) {
+      const t = Number(e[1].replace(/,/g, ''));
+      return { label: String(t), value: t };
+    }
+    if (s.includes('under 30') || /\bintimate\b/.test(s)) return { label: '20–30' };
+    if (s.includes('150+') || /\blarge\b/.test(s)) return { label: '150+' };
+  }
+  function H(s) {
+    return /\b(no thanks|no thank you|nope,? thanks|no,? thanks|not right now,? thanks)\b/.test(s);
+  }
+  function w(s, e) {
+    return e.some(t => new RegExp(`\\b${t}\\b`).test(s));
+  }
+  function T(s) {
+    switch (s) {
+      case 'corporate':
+        return 'corporate event';
+      case 'birthday':
+        return 'birthday celebration';
+      case void 0:
+      case '':
+        return 'event';
+      default:
+        return s;
+    }
+  }
+  function y(s) {
+    return `${/^[aeiou]/i.test(s) ? 'an' : 'a'} ${s}`;
+  }
+  function P(s) {
+    return s === 'memorial'
+      ? 'Flowers, music, order of service and memorial touches: 10–20%'
+      : s === 'christening'
+        ? 'Photography, cake and keepsakes: 10–20%'
+        : 'Photography, entertainment or main experience: 10–20%';
+  }
+  function W(s) {
+    const e = "I'm in degraded demo mode.";
+    if (!s.eventType)
+      return {
+        content: `${e} To give you useful advice, what type of event are you planning?`,
+        quickReplies: ['Wedding', 'Birthday Party', 'Corporate Event', 'Anniversary', 'Other'],
+      };
+    const t = T(s.eventType),
+      a = [];
+    (s.eventDate && a.push(s.eventDate),
+      s.guestCount && a.push(`${s.guestCount} guests`),
+      s.budget && a.push(`a budget of ${s.budget}`),
+      s.location && a.push(`in ${s.location}`));
+    const n = a.length ? `Got it — ${y(t)}, ${a.join(', ')}.` : `Lovely, ${y(t)}.`;
+    return s.eventDate
+      ? s.guestCount
+        ? s.budget
+          ? s.location
+            ? {
+                content: `${e} ${n} I have the basics, so what would you like help with next?`,
+                quickReplies: [
+                  'Find suppliers',
+                  'Budget breakdown',
+                  'Venue checklist',
+                  'Planning timeline',
+                ],
+              }
+            : {
+                content: `${e} ${n} Which area of the UK is it in?`,
+                quickReplies: ['London', 'South East', 'North West', 'Planning timeline'],
+              }
+          : {
+              content: `${e} ${n} Do you have a rough budget in mind?`,
+              quickReplies: ['£5,000', '£10,000', '£20,000', 'Planning timeline'],
+            }
+        : {
+            content: `${e} ${n} Roughly how many guests are you expecting?`,
+            quickReplies: ['30 guests', '80 guests', '150 guests', 'Planning timeline'],
+          }
+      : {
+          content: `${e} ${n} When are you thinking of holding it?`,
+          quickReplies: ['This year', 'Next year', 'Planning timeline'],
+        };
+  }
+  const E =
+    'january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec';
+  function J(s) {
+    if (/\bthis year\b/.test(s)) return 'this year';
+    if (/\bnext year\b/.test(s)) return 'next year';
+    if (
+      /\b(not sure|unsure|no date|don'?t know|tbc|undecided)\b.*\b(date|when|yet)\b|\b(date|when)\b.*\b(not sure|tbc|undecided)\b|\bnot sure yet\b/.test(
+        s
+      )
+    )
+      return 'date to be decided';
+    const e = new RegExp(
+      `\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${E})\\b(?:\\s+(20\\d{2}))?`
+    ).exec(s);
+    if (e) return `${e[1]} ${e[2]}${e[3] ? ' ' + e[3] : ''}`;
+    const t = /\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2}|\d{2})\b/.exec(s);
+    if (t) return t[0];
+    const a = new RegExp(`\\b(?:(next|in|this)\\s+)?(${E})(?:\\s+(20\\d{2}))?\\b`).exec(s);
+    if (a && (!/^(may|mar)$/.test(a[2]) || a[1] || a[3]))
+      return [a[1], a[2], a[3]].filter(Boolean).join(' ');
+    const n =
+      /\b(?:in|within)\s+(?:about\s+|around\s+)?(\d{1,2}|a|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(weeks?|months?)\b/.exec(
+        s
+      );
+    if (n) return n[0];
+    const i =
+      /\b(next month|next week|this (?:spring|summer|autumn|fall|winter|christmas)|(?:spring|summer|autumn|winter)\s+20\d{2}|christmas|easter|new year'?s? eve)\b/.exec(
+        s
+      );
+    if (i) return i[0];
+  }
+  function M() {
+    if (typeof window > 'u') return !1;
+    const s = window.location.hostname.toLowerCase();
+    return !['localhost', '127.0.0.1', '0.0.0.0'].includes(s) && !s.endsWith('.local');
+  }
+  function Y(s, e = 0.75) {
     return {
-      mode: r,
+      mode: s,
       confidence: e,
-      uiActions: r === 'degraded' ? [{ type: 'show_degraded_mode_banner' }] : [],
+      uiActions: s === 'degraded' ? [{ type: 'show_degraded_mode_banner' }] : [],
     };
   }
-  class A {
-    constructor(e, a) {
+  class m extends Error {
+    constructor(e, t, a) {
+      (super(e), (this.name = 'ApiError'), (this.status = t), (this.code = a));
+    }
+  }
+  function K(s) {
+    const e = s instanceof m ? s.status : 0,
+      t = s instanceof Error ? s.message : '';
+    return e === 429 || (!e && (t.includes('429') || t.toLowerCase().includes('rate limit')))
+      ? "I'm getting a lot of requests right now — please wait a moment and try again. ⏳"
+      : e === 401 || e === 403 || (!e && (t.includes('401') || t.includes('403')))
+        ? "I couldn't authenticate your request. Please refresh the page and try again."
+        : e === 502 ||
+            e === 503 ||
+            e === 504 ||
+            (!e && (t.includes('503') || t.includes('Failed to fetch')))
+          ? "I'm having trouble connecting right now. Please check your connection and try again."
+          : "I'm sorry, something went wrong. Please try again.";
+  }
+  const Q = 6e4;
+  class C {
+    constructor(e, t, a = Q) {
       ((this.demoState = {}),
+        (this.timeoutMs = a),
         (this.baseUrl = e || ''),
-        (this.authToken = a || ''),
+        (this.authToken = t || ''),
         (this.demoMode = !e),
         this.demoMode &&
-          k() &&
+          M() &&
           console.warn(
             '[JadeAssist] apiBaseUrl is not configured on a production-like host. The widget will show explicit degraded guidance rather than silent demo-mode intelligence.'
           ));
     }
-    async sendMessage(e, a) {
-      var n, u, p, m, f;
+    async sendMessage(e, t) {
+      var g, b, I, A, R, D, O, N;
       if (this.demoMode) return this.mockResponse(e);
-      const s = { 'Content-Type': 'application/json' };
-      this.authToken && (s.Authorization = `Bearer ${this.authToken}`);
-      const o = await fetch(`${this.baseUrl}/api/widget/chat`, {
-          method: 'POST',
-          headers: s,
-          body: JSON.stringify({ message: e, conversationId: a, userId: 'anonymous' }),
-        }),
-        t = await this.parseJsonResponse(o);
+      const a = { 'Content-Type': 'application/json' };
+      this.authToken && (a.Authorization = `Bearer ${this.authToken}`);
+      const n = new AbortController(),
+        i = setTimeout(() => n.abort(), this.timeoutMs),
+        o = () => new m('Request timed out', 504, 'TIMEOUT');
+      let r, d;
+      try {
+        if (
+          ((r = await fetch(`${this.baseUrl}/api/widget/chat`, {
+            method: 'POST',
+            headers: a,
+            body: JSON.stringify({ message: e, conversationId: t, userId: 'anonymous' }),
+            signal: n.signal,
+          })),
+          (d = await this.parseJsonResponse(r)),
+          n.signal.aborted)
+        )
+          throw o();
+      } catch (ie) {
+        throw n.signal.aborted ? o() : ie;
+      } finally {
+        clearTimeout(i);
+      }
       if (
-        o.status === 421 &&
-        ((n = t == null ? void 0 : t.error) == null ? void 0 : n.code) === 'WRONG_SERVICE'
+        r.status === 421 &&
+        ((g = d == null ? void 0 : d.error) == null ? void 0 : g.code) === 'WRONG_SERVICE'
       )
         throw new Error(
           'The JadeAssist widget is pointed at the widget/static Railway service instead of the backend API service. Update apiBaseUrl to the backend service domain.'
         );
-      if (o.status === 429)
-        throw new Error(
-          ((u = t == null ? void 0 : t.error) == null ? void 0 : u.message) ||
-            '429: Rate limit exceeded. Please wait and try again.'
+      if (r.status === 429)
+        throw new m(
+          ((b = d == null ? void 0 : d.error) == null ? void 0 : b.message) ||
+            '429: Rate limit exceeded. Please wait and try again.',
+          429,
+          (I = d == null ? void 0 : d.error) == null ? void 0 : I.code
         );
-      if (o.status === 401 || o.status === 403)
-        throw new Error(
-          ((p = t == null ? void 0 : t.error) == null ? void 0 : p.message) ||
-            `${o.status}: Authentication failed.`
+      if (r.status === 401 || r.status === 403)
+        throw new m(
+          ((A = d == null ? void 0 : d.error) == null ? void 0 : A.message) ||
+            `${r.status}: Authentication failed.`,
+          r.status,
+          (R = d == null ? void 0 : d.error) == null ? void 0 : R.code
         );
-      if (!o.ok)
-        throw new Error(
-          ((m = t == null ? void 0 : t.error) == null ? void 0 : m.message) ||
-            `API error: ${o.status}`
+      if (!r.ok)
+        throw new m(
+          ((D = d == null ? void 0 : d.error) == null ? void 0 : D.message) ||
+            `API error: ${r.status}`,
+          r.status,
+          (O = d == null ? void 0 : d.error) == null ? void 0 : O.code
         );
-      if (!(t != null && t.success) || !t.data)
+      if (!(d != null && d.success) || !d.data)
         throw new Error(
-          ((f = t == null ? void 0 : t.error) == null ? void 0 : f.message) || 'API request failed'
+          ((N = d == null ? void 0 : d.error) == null ? void 0 : N.message) || 'API request failed'
         );
-      const i = t.data.assistantResponse
+      const c = d.data.assistantResponse
         ? {
-            mode: t.data.assistantResponse.mode,
-            confidence: t.data.assistantResponse.confidence,
-            nextQuestion: t.data.assistantResponse.nextQuestion,
-            uiActions: t.data.assistantResponse.uiActions,
-            statePatch: t.data.assistantResponse.statePatch,
+            mode: d.data.assistantResponse.mode,
+            confidence: d.data.assistantResponse.confidence,
+            nextQuestion: d.data.assistantResponse.nextQuestion,
+            uiActions: d.data.assistantResponse.uiActions,
+            statePatch: d.data.assistantResponse.statePatch,
           }
         : void 0;
       return {
-        conversationId: t.data.conversationId,
-        conversation: t.data.conversation,
-        searchResults: t.data.searchResults,
+        conversationId: d.data.conversationId,
+        conversation: d.data.conversation,
+        searchResults: d.data.searchResults,
         message: {
-          id: t.data.message.id,
+          id: d.data.message.id,
           role: 'assistant',
-          content: t.data.message.content,
+          content: d.data.message.content,
           timestamp: Date.now(),
-          quickReplies: t.data.suggestions,
-          assistantMeta: i,
+          quickReplies: d.data.suggestions,
+          assistantMeta: c,
         },
       };
     }
@@ -490,41 +668,46 @@
       if (!(e.headers.get('content-type') || '').includes('application/json')) return null;
       try {
         return await e.json();
-      } catch (s) {
-        return (console.warn('Failed to parse JadeAssist API response:', s), null);
+      } catch (a) {
+        return (console.warn('Failed to parse JadeAssist API response:', a), null);
       }
     }
     async mockResponse(e) {
-      await new Promise(n => setTimeout(n, 700 + Math.random() * 400));
-      const a = 'demo-' + Date.now(),
-        s = e.toLowerCase();
-      this.updateDemoState(s);
-      const { content: o, quickReplies: t } = this.buildDemoResponse(s),
-        i = k() ? 'Jade is not connected to the live planning service on this page. ' : '';
+      await new Promise(r => setTimeout(r, 700 + Math.random() * 400));
+      const t = 'demo-' + Date.now(),
+        a = e.toLowerCase();
+      this.updateDemoState(a);
+      const { content: n, quickReplies: i } = this.buildDemoResponse(a),
+        o = M() ? 'Jade is not connected to the live planning service on this page. ' : '';
       return {
-        conversationId: a,
+        conversationId: t,
         conversation: {
           eventType: this.demoState.eventType,
-          guestCount: this.demoState.guestCount ? Number(this.demoState.guestCount) : void 0,
-          budget:
-            (this.demoState.budget && Number(this.demoState.budget.replace(/[^0-9]/g, ''))) ||
-            void 0,
+          guestCount: this.demoState.guestCountValue,
+          budget: this.demoState.budgetValue,
           location: this.demoState.location,
           planningStage: this.demoState.eventType ? 'brief-building' : 'discovery',
-          contextCompleteness: Object.values(this.demoState).filter(Boolean).length * 20,
+          contextCompleteness:
+            [
+              this.demoState.eventType,
+              this.demoState.budget,
+              this.demoState.location,
+              this.demoState.guestCount,
+              this.demoState.eventDate,
+            ].filter(Boolean).length * 20,
         },
         message: {
           id: 'msg-' + Date.now(),
           role: 'assistant',
-          content: `${i}${o}`,
+          content: `${o}${n}`,
           timestamp: Date.now(),
-          quickReplies: t,
-          assistantMeta: I('degraded', 0.45),
+          quickReplies: i,
+          assistantMeta: Y('degraded', 0.45),
         },
       };
     }
     updateDemoState(e) {
-      (e.includes('wedding') || e.includes('civil partnership')
+      e.includes('wedding') || e.includes('civil partnership')
         ? (this.demoState.eventType = 'wedding')
         : e.includes('birthday')
           ? (this.demoState.eventType = 'birthday')
@@ -535,25 +718,18 @@
             ? (this.demoState.eventType = 'corporate')
             : e.includes('conference') || e.includes('seminar')
               ? (this.demoState.eventType = 'conference')
-              : e.includes('anniversary')
-                ? (this.demoState.eventType = 'anniversary')
-                : (e.includes('party') || e.includes('celebration')) &&
-                  (this.demoState.eventType = 'party'),
-        /under\s*[£$]?5k\b/i.test(e) || /under\s*£?5,000\b/.test(e)
-          ? (this.demoState.budget = 'under £5,000')
-          : /\b[£$]?50k\b|\b50,000\b/.test(e)
-            ? (this.demoState.budget = '£50,000+')
-            : /\b[£$]?20k\b|\b20,000\b/.test(e)
-              ? (this.demoState.budget = '£20,000–£50,000')
-              : /\b[£$]?10k\b|\b10,000\b/.test(e)
-                ? (this.demoState.budget = '£10,000–£20,000')
-                : /\b[£$]?5k\b|\b5,000\b/.test(e) && (this.demoState.budget = '£5,000–£10,000'));
-      const a = /\b(\d{1,3}(?:,\d{3})*|\d+)\s*(guests?|people|attendees?|pax)\b/.exec(e);
-      (a
-        ? (this.demoState.guestCount = a[1].replace(/,/g, ''))
-        : e.includes('under 30') || e.includes('intimate')
-          ? (this.demoState.guestCount = '20–30')
-          : (e.includes('150+') || e.includes('large')) && (this.demoState.guestCount = '150+'),
+              : /\b(funeral|wake|memorial)\b/.test(e)
+                ? (this.demoState.eventType = 'memorial')
+                : e.includes('christening')
+                  ? (this.demoState.eventType = 'christening')
+                  : e.includes('anniversary')
+                    ? (this.demoState.eventType = 'anniversary')
+                    : (e.includes('party') || e.includes('celebration')) &&
+                      (this.demoState.eventType = 'party');
+      const t = G(e);
+      t && ((this.demoState.budget = t.label), (this.demoState.budgetValue = t.value));
+      const a = V(e);
+      (a && ((this.demoState.guestCount = a.label), (this.demoState.guestCountValue = a.value)),
         e.includes('london')
           ? (this.demoState.location = 'London')
           : e.includes('scotland') || e.includes('edinburgh') || e.includes('glasgow')
@@ -579,41 +755,38 @@
                               e.includes('bristol') ||
                               e.includes('cornwall') ||
                               e.includes('devon')) &&
-                            (this.demoState.location = 'South West'),
-        e.includes('this year')
-          ? (this.demoState.eventDate = 'this year')
-          : e.includes('next year') && (this.demoState.eventDate = 'next year'));
+                            (this.demoState.location = 'South West'));
+      const n = J(e);
+      n && (this.demoState.eventDate = n);
     }
     buildDemoResponse(e) {
-      const a = this.demoState;
+      const t = this.demoState;
       return ((e.includes('yes') && e.includes('please')) ||
         e === 'help' ||
         e === 'start' ||
         e === 'hi' ||
         e === 'hello' ||
         e === 'hey') &&
-        !a.eventType
+        !t.eventType
         ? {
             content:
               "I'm in degraded demo mode, but I can still help you capture the brief manually. What type of event are you organising? 🎉",
             quickReplies: ['Wedding', 'Birthday Party', 'Corporate Event', 'Anniversary', 'Other'],
           }
-        : e.includes('no') && e.includes('thanks')
+        : H(e)
           ? {
               content:
                 "No problem — I'm here whenever you're ready. Feel free to come back any time! 😊",
             }
-          : this.buildDetailedDemoResponse(e, a);
+          : this.buildDetailedDemoResponse(e, t);
     }
-    buildDetailedDemoResponse(e, a) {
-      const s = a.eventType || 'event',
-        o = a.location || 'your area';
-      return e.includes('venue') ||
-        e.includes('supplier') ||
-        e.includes('search') ||
-        e.includes('recommend')
+    buildDetailedDemoResponse(e, t) {
+      const a = T(t.eventType),
+        n = y(a),
+        i = t.location || 'your area';
+      return w(e, ['venues?', 'suppliers?', 'search', 'recommend(?:ation)?s?'])
         ? {
-            content: `I'm in degraded demo mode. In live mode I can search Event-Flow.co.uk suppliers and website sections. For now, here is the supplier approach I would use for a ${s} in ${o}:
+            content: `I'm in degraded demo mode. In live mode I can search Event-Flow.co.uk suppliers and website sections. For now, here is the supplier approach I would use for ${n} in ${i}:
 
 - Shortlist 3 options so you can compare like-for-like.
 - Ask for full written quotes, not headline prices.
@@ -628,25 +801,22 @@ In live mode, I would return actual supplier or website results from Event-Flow.
               'Supplier questions',
             ],
           }
-        : e.includes('budget') || e.includes('cost') || e.includes('price')
+        : w(e, ['budget', 'cost', 'costs', 'price', 'prices'])
           ? {
-              content: `I'm in degraded demo mode. For a ${s} in ${o}, start with this practical budget split:
+              content: `I'm in degraded demo mode. For ${n} in ${i}, start with this practical budget split:
 
 - Venue: 25–35%
 - Food and drink: 30–40%
-- Photography, entertainment or main experience: 10–20%
+- ${P(t.eventType)}
 - Styling, stationery and extras: 10–15%
 - Contingency: keep 10% back
 
 If you give me your guest count and rough budget, I can make the numbers more specific.`,
               quickReplies: ['Venue checklist', 'Planning timeline', 'Supplier questions'],
             }
-          : e.includes('timeline') ||
-              e.includes('schedule') ||
-              e.includes('when') ||
-              e.includes('plan')
+          : w(e, ['timeline', 'schedule', 'when', 'plan', 'checklist'])
             ? {
-                content: `I'm in degraded demo mode. A sensible ${s} planning order is:
+                content: `I'm in degraded demo mode. A sensible ${a} planning order is:
 
 - Confirm budget, guest count and location.
 - Shortlist and secure the venue/date.
@@ -655,20 +825,27 @@ If you give me your guest count and rough budget, I can make the numbers more sp
 - In the final month, lock final numbers, balances and the day schedule.`,
                 quickReplies: ['Find suppliers', 'Budget breakdown', 'Venue checklist'],
               }
-            : {
-                content:
-                  "I'm in degraded demo mode. To give you useful advice, what type of event are you planning?",
-                quickReplies: [
-                  'Wedding',
-                  'Birthday Party',
-                  'Corporate Event',
-                  'Anniversary',
-                  'Other',
-                ],
-              };
+            : W(t);
     }
   }
-  function D(r, e, a, s, o, t, i, n, u, p) {
+  class X {
+    constructor() {
+      ((this.generation = 0), (this.pending = !1));
+    }
+    get isPending() {
+      return this.pending;
+    }
+    begin() {
+      return this.pending ? null : ((this.pending = !0), (this.generation += 1), this.generation);
+    }
+    finish(e) {
+      return !this.pending || e !== this.generation ? !1 : ((this.pending = !1), !0);
+    }
+    cancel() {
+      ((this.pending = !1), (this.generation += 1));
+    }
+  }
+  function Z(s, e, t, a, n, i, o, r, d, c) {
     return `
     * {
       box-sizing: border-box;
@@ -679,7 +856,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     :host {
       all: initial;
       display: block;
-      font-family: ${a};
+      font-family: ${t};
       font-size: 14px;
       line-height: 1.5;
       color: #1f2937;
@@ -687,22 +864,22 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       -moz-osx-font-smoothing: grayscale;
       
       /* CSS Custom Properties for positioning - can be overridden by consumers */
-      --jade-offset-bottom: ${s};
-      --jade-offset-right: ${o};
-      --jade-offset-left: ${t};
-      --jade-scale: ${p};
-      --jade-primary-color: ${r};
+      --jade-offset-bottom: ${a};
+      --jade-offset-right: ${n};
+      --jade-offset-left: ${i};
+      --jade-scale: ${c};
+      --jade-primary-color: ${s};
       --jade-accent-color: ${e};
     }
 
     .jade-widget-container {
       position: fixed;
-      bottom: var(--jade-offset-bottom, ${s});
-      ${t ? `left: var(--jade-offset-left, ${t});` : `right: var(--jade-offset-right, ${o});`}
-      ${t ? 'right: auto;' : ''}
+      bottom: var(--jade-offset-bottom, ${a});
+      ${i ? `left: var(--jade-offset-left, ${i});` : `right: var(--jade-offset-right, ${n});`}
+      ${i ? 'right: auto;' : ''}
       z-index: 999999;
-      transform: scale(var(--jade-scale, ${p}));
-      transform-origin: ${t ? 'left' : 'right'} bottom;
+      transform: scale(var(--jade-scale, ${c}));
+      transform-origin: ${i ? 'left' : 'right'} bottom;
     }
 
     /* Avatar Button */
@@ -710,7 +887,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--jade-primary-color, ${r}) 0%, var(--jade-accent-color, ${e}) 100%);
+      background: linear-gradient(135deg, var(--jade-primary-color, ${s}) 0%, var(--jade-accent-color, ${e}) 100%);
       border: 3px solid white;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -767,7 +944,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, ${r} 0%, ${e} 100%);
+      background: linear-gradient(135deg, ${s} 0%, ${e} 100%);
     }
 
     .jade-avatar-badge {
@@ -803,7 +980,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     .jade-greeting-tooltip {
       position: absolute;
       bottom: 84px;
-      ${t ? 'left: 0;' : 'right: 0;'}
+      ${i ? 'left: 0;' : 'right: 0;'}
       background: white;
       padding: 18px 42px 18px 22px;
       border-radius: 16px;
@@ -833,7 +1010,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       content: '';
       position: absolute;
       bottom: -8px;
-      ${t ? 'left: 24px;' : 'right: 24px;'}
+      ${i ? 'left: 24px;' : 'right: 24px;'}
       width: 16px;
       height: 16px;
       background: white;
@@ -883,7 +1060,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     .jade-chat-popup {
       position: absolute;
       bottom: 84px;
-      ${t ? 'left: 0;' : 'right: 0;'}
+      ${i ? 'left: 0;' : 'right: 0;'}
       width: 400px;
       height: 600px;
       border-radius: 22px;
@@ -923,7 +1100,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       align-items: center;
       justify-content: space-between;
       padding: 20px 24px;
-      background: linear-gradient(135deg, ${r} 0%, ${e} 100%);
+      background: linear-gradient(135deg, ${s} 0%, ${e} 100%);
       color: white;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
@@ -1152,7 +1329,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-sound-toggle--on {
-      background: ${r};
+      background: ${s};
     }
 
     .jade-sound-toggle-knob {
@@ -1173,7 +1350,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-sound-toggle:focus-visible {
-      outline: 2px solid ${r};
+      outline: 2px solid ${s};
       outline-offset: 2px;
     }
 
@@ -1215,7 +1392,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       appearance: none;
       width: 15px;
       height: 15px;
-      background: ${r};
+      background: ${s};
       border-radius: 50%;
       cursor: pointer;
       box-shadow: 0 1px 4px rgba(0,0,0,0.25);
@@ -1229,7 +1406,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     .jade-volume-slider::-moz-range-thumb {
       width: 15px;
       height: 15px;
-      background: ${r};
+      background: ${s};
       border-radius: 50%;
       border: none;
       cursor: pointer;
@@ -1337,7 +1514,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-modal-btn:focus-visible {
-      outline: 2px solid ${r};
+      outline: 2px solid ${s};
       outline-offset: 2px;
     }
 
@@ -1425,7 +1602,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-message-avatar.assistant {
-      background: linear-gradient(135deg, ${r} 0%, ${e} 100%);
+      background: linear-gradient(135deg, ${s} 0%, ${e} 100%);
       color: white;
       overflow: hidden;
     }
@@ -1464,7 +1641,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-message-user .jade-message-bubble {
-      background: linear-gradient(135deg, ${r} 0%, ${e} 100%);
+      background: linear-gradient(135deg, ${s} 0%, ${e} 100%);
       color: white;
       border-bottom-right-radius: 4px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
@@ -1517,7 +1694,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-search-card:hover {
-      border-color: ${r};
+      border-color: ${s};
       box-shadow: 0 4px 12px rgba(11, 128, 115, 0.14);
       transform: translateY(-1px);
     }
@@ -1549,7 +1726,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       margin-top: 7px;
       font-size: 11.5px;
       font-weight: 700;
-      color: ${r};
+      color: ${s};
     }
 
     /* Quick Replies */
@@ -1562,9 +1739,9 @@ If you give me your guest count and rough budget, I can make the numbers more sp
 
     .jade-quick-reply-btn {
       padding: 7px 14px;
-      border: 1.5px solid ${r};
+      border: 1.5px solid ${s};
       background: white;
-      color: ${r};
+      color: ${s};
       border-radius: 20px;
       font-size: 12.5px;
       font-weight: 500;
@@ -1575,7 +1752,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-quick-reply-btn:hover {
-      background: ${r};
+      background: ${s};
       color: white;
       transform: translateY(-1px);
       box-shadow: 0 3px 8px rgba(0,0,0,0.15);
@@ -1617,7 +1794,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
 
     .jade-chat-input:focus {
-      border-color: ${r};
+      border-color: ${s};
       background: white;
       box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.12);
     }
@@ -1644,7 +1821,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       width: 40px;
       height: 40px;
       border: none;
-      background: linear-gradient(135deg, ${r} 0%, ${e} 100%);
+      background: linear-gradient(135deg, ${s} 0%, ${e} 100%);
       color: white;
       border-radius: 50%;
       cursor: pointer;
@@ -1657,19 +1834,24 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    .jade-chat-send-btn:hover:not(:disabled) {
+    .jade-chat-send-btn:hover:not([aria-disabled="true"]) {
       transform: scale(1.08);
       box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     }
 
-    .jade-chat-send-btn:active:not(:disabled) {
+    .jade-chat-send-btn:active:not([aria-disabled="true"]) {
       transform: scale(0.96);
     }
 
-    .jade-chat-send-btn:disabled {
+    .jade-chat-send-btn[aria-disabled="true"] {
       opacity: 0.4;
       cursor: not-allowed;
       box-shadow: none;
+    }
+
+    .jade-quick-reply-btn[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* Loading indicator */
@@ -1710,15 +1892,15 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     @media (max-width: 480px) {
       :host {
         /* Mobile-specific CSS custom properties */
-        --jade-offset-bottom: ${i || s};
-        --jade-offset-right: ${n || (o === '24px' ? '16px' : o)};
-        --jade-offset-left: ${u || (t && t === '24px' ? '16px' : t)};
+        --jade-offset-bottom: ${o || a};
+        --jade-offset-right: ${r || (n === '24px' ? '16px' : n)};
+        --jade-offset-left: ${d || (i && i === '24px' ? '16px' : i)};
       }
       
       .jade-widget-container {
         bottom: var(--jade-offset-bottom);
-        ${t ? 'left: var(--jade-offset-left);' : 'right: var(--jade-offset-right);'}
-        ${t ? 'right: auto;' : ''}
+        ${i ? 'left: var(--jade-offset-left);' : 'right: var(--jade-offset-right);'}
+        ${i ? 'right: auto;' : ''}
       }
 
       .jade-chat-popup {
@@ -1746,15 +1928,17 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     }
   `;
   }
-  const O =
+  const ee =
     '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="1" y1="1" x2="9" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="1" x2="1" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  class R {
+  class te {
     constructor(e = {}) {
       ((this.isMenuOpen = !1),
         (this.showClearConfirm = !1),
         (this.showExportToast = !1),
-        (this.config = { ...j, ...e }),
-        (this.apiClient = new A(this.config.apiBaseUrl, this.config.authToken)),
+        (this.requests = new X()),
+        (this.draft = ''),
+        (this.config = { ...$, ...e }),
+        (this.apiClient = new C(this.config.apiBaseUrl, this.config.authToken)),
         this.config.debug &&
           (console.log('[JadeWidget] Initializing with config:', this.config),
           console.log('[JadeWidget] Avatar URL:', this.config.avatarUrl)));
@@ -1765,25 +1949,25 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           '[JadeWidget] localStorage is unavailable – chat history, sound settings and session state will not be persisted across page loads.'
         );
       }
-      ((this.escapeKeyHandler = t => {
-        t.key === 'Escape' &&
+      ((this.escapeKeyHandler = i => {
+        i.key === 'Escape' &&
           (this.showClearConfirm
             ? ((this.showClearConfirm = !1), this.render())
             : this.isMenuOpen
               ? ((this.isMenuOpen = !1), this.render())
               : this.state.isOpen && this.closeChat());
       }),
-        (this.soundEnabled = l.loadSoundEnabled()),
-        (this.soundVolume = l.loadSoundVolume()));
-      const a = l.loadState(),
-        s = l.loadMessages(),
-        o = l.loadConversationId();
+        (this.soundEnabled = u.loadSoundEnabled()),
+        (this.soundVolume = u.loadSoundVolume()));
+      const t = u.loadState(),
+        a = u.loadMessages(),
+        n = u.loadConversationId();
       ((this.state = {
-        isOpen: a.isOpen || !1,
-        isMinimized: a.isMinimized || !1,
+        isOpen: t.isOpen || !1,
+        isMinimized: t.isMinimized || !1,
         showGreeting: !1,
-        conversationId: o || void 0,
-        messages: s.length > 0 ? s : this.getInitialMessages(),
+        conversationId: n || void 0,
+        messages: a.length > 0 ? a : this.getInitialMessages(),
       }),
         (this.container = document.createElement('div')),
         (this.container.className = 'jade-widget-root'),
@@ -1803,18 +1987,23 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       ];
     }
     render() {
-      const e = D(
-        this.config.primaryColor,
-        this.config.accentColor,
-        this.config.fontFamily,
-        this.config.offsetBottom,
-        this.config.offsetRight,
-        this.config.offsetLeft,
-        this.config.offsetBottomMobile,
-        this.config.offsetRightMobile,
-        this.config.offsetLeftMobile,
-        this.config.scale
-      );
+      var r;
+      const e = Z(
+          this.config.primaryColor,
+          this.config.accentColor,
+          this.config.fontFamily,
+          this.config.offsetBottom,
+          this.config.offsetRight,
+          this.config.offsetLeft,
+          this.config.offsetBottomMobile,
+          this.config.offsetRightMobile,
+          this.config.offsetLeftMobile,
+          this.config.scale
+        ),
+        t = this.shadowRoot.querySelector(':focus'),
+        a = (t == null ? void 0 : t.hasAttribute('data-input')) ?? !1,
+        n = t == null ? void 0 : t.getAttribute('data-action'),
+        i = a ? [t.selectionStart, t.selectionEnd] : void 0;
       this.shadowRoot.innerHTML = `
       <style>${e}</style>
       <div class="jade-widget-container">
@@ -1823,20 +2012,30 @@ If you give me your guest count and rough budget, I can make the numbers more sp
         ${this.state.isOpen ? this.renderChatPopup() : ''}
       </div>
     `;
+      const o = this.shadowRoot.querySelector('[data-input]');
+      (o && this.draft && ((o.value = this.draft), this.fitInput(o)),
+        o && i && (o.focus({ preventScroll: !0 }), o.setSelectionRange(i[0], i[1])),
+        n &&
+          n !== 'quick-reply' &&
+          ((r = this.shadowRoot.querySelector(
+            `button[data-action="${n}"], input[data-action="${n}"]`
+          )) == null ||
+            r.focus({ preventScroll: !0 })),
+        this.requests.isPending && this.showTypingIndicator());
     }
     renderAvatar() {
       const e = this.config.avatarUrl
           ? `<img src="${this.escapeHtml(this.config.avatarUrl)}" alt="Chat Assistant" class="jade-avatar-icon jade-avatar-img" />
          <span class="jade-avatar-icon jade-avatar-fallback" style="display:none;">💬</span>`
           : '<span class="jade-avatar-icon">💬</span>',
-        a =
+        t =
           this.state.showGreeting && !this.state.isOpen
             ? '<span class="jade-avatar-badge" aria-label="1 new notification">1</span>'
             : '';
       return `
       <button class="jade-avatar-button" aria-label="Toggle chat" data-action="toggle-chat">
         ${e}
-        ${a}
+        ${t}
       </button>
     `;
     }
@@ -1844,7 +2043,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       return this.config.greetingTooltipText
         ? `
       <div class="jade-greeting-tooltip" data-action="open-chat" role="tooltip" aria-live="polite">
-        <button class="jade-greeting-close" aria-label="Dismiss greeting" data-action="close-greeting">${O}</button>
+        <button class="jade-greeting-close" aria-label="Dismiss greeting" data-action="close-greeting">${ee}</button>
         <div class="jade-greeting-text">${this.escapeHtml(this.config.greetingTooltipText)}</div>
       </div>
     `
@@ -1972,27 +2171,27 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     renderMessages() {
       return `
       <div class="jade-chat-messages" data-messages-container>
-        ${this.state.messages.map(a => this.renderMessage(a)).join('')}
+        ${this.state.messages.map(t => this.renderMessage(t)).join('')}
       </div>
     `;
     }
     renderMessage(e) {
-      const a = e.role === 'user',
-        s = new Date(e.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        o =
-          !a && e.quickReplies
+      const t = e.role === 'user',
+        a = new Date(e.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        n =
+          !t && e.quickReplies
             ? `
       <div class="jade-quick-replies">
-        ${e.quickReplies.map(u => `<button class="jade-quick-reply-btn" data-action="quick-reply" data-reply="${this.escapeHtml(u)}">${this.escapeHtml(u)}</button>`).join('')}
+        ${e.quickReplies.map(d => `<button class="jade-quick-reply-btn" data-action="quick-reply" data-reply="${this.escapeHtml(d)}" aria-disabled="${this.requests.isPending}">${this.escapeHtml(d)}</button>`).join('')}
       </div>
     `
             : '',
-        t =
-          !a && e.searchResults && e.searchResults.length > 0
+        i =
+          !t && e.searchResults && e.searchResults.length > 0
             ? this.renderSearchResultCards(e.searchResults)
             : '',
-        i = a ? this.escapeHtml(e.content) : this.renderMarkdown(e.content),
-        n = a
+        o = t ? this.escapeHtml(e.content) : this.renderMarkdown(e.content),
+        r = t
           ? '👤'
           : this.config.avatarUrl
             ? `<img src="${this.escapeHtml(this.config.avatarUrl)}" alt="${this.escapeHtml(this.config.assistantName)}" class="jade-msg-avatar-img" />`
@@ -2000,35 +2199,35 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       return `
       <div class="jade-message jade-message-${e.role}" data-message-id="${e.id}">
         <div class="jade-message-avatar ${e.role}">
-          ${n}
+          ${r}
         </div>
         <div class="jade-message-content">
-          <div class="jade-message-bubble">${i}</div>
-          ${t}
-          <div class="jade-message-time">${s}</div>
-          ${o}
+          <div class="jade-message-bubble">${o}</div>
+          ${i}
+          <div class="jade-message-time">${a}</div>
+          ${n}
         </div>
       </div>
     `;
     }
     renderSearchResultCards(e) {
-      const a = e
-        .filter(s => s.url)
+      const t = e
+        .filter(a => a.url)
         .slice(0, 4)
-        .map(s => {
-          const o = this.searchSourceLabel(s.source),
-            t = [s.location, s.category, o].filter(Boolean).join(' • ');
+        .map(a => {
+          const n = this.searchSourceLabel(a.source),
+            i = [a.location, a.category, n].filter(Boolean).join(' • ');
           return `
-          <a class="jade-search-card" href="${this.escapeHtml(s.url ?? '#')}" target="_blank" rel="noopener noreferrer">
-            <span class="jade-search-card-title">${this.escapeHtml(s.title)}</span>
-            ${t ? `<span class="jade-search-card-meta">${this.escapeHtml(t)}</span>` : ''}
-            <span class="jade-search-card-description">${this.escapeHtml(s.description)}</span>
-            <span class="jade-search-card-cta">${['online-search', 'google-places', 'serpapi-maps', 'brave-search'].includes(s.source) ? 'Open result' : 'View profile'}</span>
+          <a class="jade-search-card" href="${this.escapeHtml(a.url ?? '#')}" target="_blank" rel="noopener noreferrer">
+            <span class="jade-search-card-title">${this.escapeHtml(a.title)}</span>
+            ${i ? `<span class="jade-search-card-meta">${this.escapeHtml(i)}</span>` : ''}
+            <span class="jade-search-card-description">${this.escapeHtml(a.description)}</span>
+            <span class="jade-search-card-cta">${['online-search', 'google-places', 'serpapi-maps', 'brave-search'].includes(a.source) ? 'Open result' : 'View profile'}</span>
           </a>
         `;
         })
         .join('');
-      return a ? `<div class="jade-search-cards">${a}</div>` : '';
+      return t ? `<div class="jade-search-cards">${t}</div>` : '';
     }
     searchSourceLabel(e) {
       switch (e) {
@@ -2049,38 +2248,38 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       }
     }
     renderMarkdown(e) {
-      const o = this.escapeHtml(e)
+      const n = this.escapeHtml(e)
           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*([^*\n]+?)\*/g, (u, p) => `<em>${p}</em>`)
+          .replace(/\*([^*\n]+?)\*/g, (d, c) => `<em>${c}</em>`)
           .replace(/`([^`\n]+?)`/g, '<code class="jade-inline-code">$1</code>').split(`
 `),
-        t = [];
-      let i = !1,
-        n = null;
-      for (let u = 0; u < o.length; u++) {
-        const p = o[u],
-          m = /^[-*•]\s+(.*)/.exec(p),
-          f = /^\d+\.\s+(.*)/.exec(p);
-        m
-          ? ((!i || n !== 'ul') &&
-              (i && t.push(n === 'ol' ? '</ol>' : '</ul>'),
-              t.push('<ul class="jade-md-list">'),
-              (i = !0),
-              (n = 'ul')),
-            t.push(`<li>${m[1]}</li>`))
-          : f
-            ? ((!i || n !== 'ol') &&
-                (i && t.push(n === 'ul' ? '</ul>' : '</ol>'),
-                t.push('<ol class="jade-md-list">'),
-                (i = !0),
-                (n = 'ol')),
-              t.push(`<li>${f[1]}</li>`))
-            : (i && (t.push(n === 'ol' ? '</ol>' : '</ul>'), (i = !1), (n = null)),
-              p.trim() === '' ? t.push('<br>') : t.push(p));
+        i = [];
+      let o = !1,
+        r = null;
+      for (let d = 0; d < n.length; d++) {
+        const c = n[d],
+          g = /^[-*•]\s+(.*)/.exec(c),
+          b = /^\d+\.\s+(.*)/.exec(c);
+        g
+          ? ((!o || r !== 'ul') &&
+              (o && i.push(r === 'ol' ? '</ol>' : '</ul>'),
+              i.push('<ul class="jade-md-list">'),
+              (o = !0),
+              (r = 'ul')),
+            i.push(`<li>${g[1]}</li>`))
+          : b
+            ? ((!o || r !== 'ol') &&
+                (o && i.push(r === 'ul' ? '</ul>' : '</ol>'),
+                i.push('<ol class="jade-md-list">'),
+                (o = !0),
+                (r = 'ol')),
+              i.push(`<li>${b[1]}</li>`))
+            : (o && (i.push(r === 'ol' ? '</ol>' : '</ul>'), (o = !1), (r = null)),
+              c.trim() === '' ? i.push('<br>') : i.push(c));
       }
       return (
-        i && t.push(n === 'ol' ? '</ol>' : '</ul>'),
-        t.join(`
+        o && i.push(r === 'ol' ? '</ol>' : '</ul>'),
+        i.join(`
 `)
       );
     }
@@ -2093,10 +2292,10 @@ If you give me your guest count and rough budget, I can make the numbers more sp
             placeholder="Type your message..."
             rows="1"
             aria-label="Message input"
-            maxlength="${b}"
+            maxlength="${x}"
             data-input
           ></textarea>
-          <button class="jade-chat-send-btn" aria-label="Send message" data-action="send" title="Send">
+          <button class="jade-chat-send-btn" aria-label="Send message" data-action="send" title="Send" aria-disabled="${this.requests.isPending}">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M15 1L7 9M15 1L10 15L7 9M15 1L1 6L7 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -2107,93 +2306,86 @@ If you give me your guest count and rough budget, I can make the numbers more sp
     `;
     }
     attachEventListeners() {
-      (this.shadowRoot.addEventListener('click', s => {
-        const t = s.target.closest('[data-action]'),
-          i = t == null ? void 0 : t.getAttribute('data-action');
+      (this.shadowRoot.addEventListener('click', a => {
+        const i = a.target.closest('[data-action]'),
+          o = i == null ? void 0 : i.getAttribute('data-action');
         if (
-          (this.config.debug && i && console.log('[JadeWidget] Menu action dispatched:', i),
-          i === 'toggle-chat')
+          (this.config.debug && o && console.log('[JadeWidget] Menu action dispatched:', o),
+          o === 'toggle-chat')
         )
           this.toggleChat();
-        else if (i === 'open-chat') this.openChat();
-        else if (i === 'close-chat') this.closeChat();
-        else if (i === 'minimize-chat') this.minimizeChat();
-        else if (i === 'close-greeting') (s.stopPropagation(), this.closeGreeting());
-        else if (i === 'send') this.handleSend();
-        else if (i === 'quick-reply') {
-          const n = t == null ? void 0 : t.getAttribute('data-reply');
-          n && this.handleQuickReply(n);
-        } else if (i === 'toggle-menu')
-          (s.stopPropagation(),
+        else if (o === 'open-chat') this.openChat();
+        else if (o === 'close-chat') this.closeChat();
+        else if (o === 'minimize-chat') this.minimizeChat();
+        else if (o === 'close-greeting') (a.stopPropagation(), this.closeGreeting());
+        else if (o === 'send') this.handleSend();
+        else if (o === 'quick-reply') {
+          const r = i == null ? void 0 : i.getAttribute('data-reply');
+          r && this.handleQuickReply(r);
+        } else if (o === 'toggle-menu')
+          (a.stopPropagation(),
             (this.isMenuOpen = !this.isMenuOpen),
             this.render(),
             this.isMenuOpen &&
               setTimeout(() => {
-                const n = this.shadowRoot.querySelector('.jade-menu-panel [role="menuitem"]');
-                n == null || n.focus();
+                const r = this.shadowRoot.querySelector('.jade-menu-panel [role="menuitem"]');
+                r == null || r.focus();
               }, 50));
-        else if (i === 'export-chat') ((this.isMenuOpen = !1), this.render(), this.exportChat());
-        else if (i === 'toggle-sound')
-          (s.stopPropagation(),
+        else if (o === 'export-chat') ((this.isMenuOpen = !1), this.render(), this.exportChat());
+        else if (o === 'toggle-sound')
+          (a.stopPropagation(),
             (this.soundEnabled = !this.soundEnabled),
-            l.saveSoundEnabled(this.soundEnabled),
+            u.saveSoundEnabled(this.soundEnabled),
             this.soundEnabled && this.unlockAudioContext(),
             this.render());
-        else if (i === 'show-clear-confirm')
+        else if (o === 'show-clear-confirm')
           ((this.isMenuOpen = !1),
             (this.showClearConfirm = !0),
             this.render(),
             setTimeout(() => {
-              const n = this.shadowRoot.querySelector('.jade-modal-btn--cancel');
-              n == null || n.focus();
+              const r = this.shadowRoot.querySelector('.jade-modal-btn--cancel');
+              r == null || r.focus();
             }, 50));
-        else if (i === 'cancel-clear-chat') ((this.showClearConfirm = !1), this.render());
-        else if (i === 'confirm-clear-chat')
+        else if (o === 'cancel-clear-chat') ((this.showClearConfirm = !1), this.render());
+        else if (o === 'confirm-clear-chat')
           ((this.showClearConfirm = !1), this.performClearChat());
-        else if (i === 'modal-stop') {
-          s.stopPropagation();
+        else if (o === 'modal-stop') {
+          a.stopPropagation();
           return;
         }
         this.isMenuOpen &&
-          i !== 'toggle-menu' &&
-          !(t != null && t.closest('.jade-menu-panel')) &&
+          o !== 'toggle-menu' &&
+          !(i != null && i.closest('.jade-menu-panel')) &&
           ((this.isMenuOpen = !1), this.render());
       }),
-        this.shadowRoot.addEventListener('keydown', s => {
-          const o = s,
-            t = s.target;
-          (t.hasAttribute('data-input') &&
-            o.key === 'Enter' &&
-            !o.shiftKey &&
-            (s.preventDefault(), this.handleSend()),
-            t.classList.contains('jade-menu-btn') &&
-              (o.key === 'Enter' || o.key === ' ') &&
-              (s.preventDefault(),
+        this.shadowRoot.addEventListener('keydown', a => {
+          const n = a,
+            i = a.target;
+          (i.hasAttribute('data-input') &&
+            n.key === 'Enter' &&
+            !n.shiftKey &&
+            (a.preventDefault(), this.handleSend()),
+            i.classList.contains('jade-menu-btn') &&
+              (n.key === 'Enter' || n.key === ' ') &&
+              (a.preventDefault(),
               (this.isMenuOpen = !this.isMenuOpen),
               this.render(),
               this.isMenuOpen &&
                 setTimeout(() => {
-                  const i = this.shadowRoot.querySelector('.jade-menu-panel [role="menuitem"]');
-                  i == null || i.focus();
+                  const o = this.shadowRoot.querySelector('.jade-menu-panel [role="menuitem"]');
+                  o == null || o.focus();
                 }, 50)));
         }),
-        this.shadowRoot.addEventListener('input', s => {
-          const o = s.target;
-          if (o.hasAttribute('data-input')) {
-            const t = o;
-            ((t.style.height = 'auto'), (t.style.height = Math.min(t.scrollHeight, 100) + 'px'));
-            const i = this.shadowRoot.querySelector('.jade-char-count');
-            if (i) {
-              const n = t.value.length;
-              n > b * 0.8
-                ? ((i.textContent = `${n}/${b}`), i.classList.add('jade-char-count-visible'))
-                : ((i.textContent = ''), i.classList.remove('jade-char-count-visible'));
-            }
-          } else if (o.getAttribute('data-action') === 'volume-change') {
-            const i = parseInt(o.value, 10) / 100;
-            ((this.soundVolume = i), l.saveSoundVolume(i));
-            const n = this.shadowRoot.querySelector('.jade-volume-value');
-            n && (n.textContent = `${Math.round(i * 100)}%`);
+        this.shadowRoot.addEventListener('input', a => {
+          const n = a.target;
+          if (n.hasAttribute('data-input')) {
+            const i = n;
+            ((this.draft = i.value), this.fitInput(i));
+          } else if (n.getAttribute('data-action') === 'volume-change') {
+            const o = parseInt(n.value, 10) / 100;
+            ((this.soundVolume = o), u.saveSoundVolume(o));
+            const r = this.shadowRoot.querySelector('.jade-volume-value');
+            r && (r.textContent = `${Math.round(o * 100)}%`);
           }
         }),
         document.addEventListener('keydown', this.escapeKeyHandler));
@@ -2203,31 +2395,41 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           (this.config.debug &&
             console.error('[JadeWidget] Failed to load avatar image:', this.config.avatarUrl),
             e.setAttribute('style', 'display:none;'));
-          const s = this.shadowRoot.querySelector('.jade-avatar-fallback');
-          s && s.setAttribute('style', 'display:flex;');
+          const a = this.shadowRoot.querySelector('.jade-avatar-fallback');
+          a && a.setAttribute('style', 'display:flex;');
         }),
         e.addEventListener('load', () => {
           this.config.debug &&
             console.log('[JadeWidget] Avatar image loaded successfully:', this.config.avatarUrl);
         }));
-      const a = this.shadowRoot.querySelector('.jade-header-avatar-img');
-      a &&
-        (a.addEventListener('error', () => {
+      const t = this.shadowRoot.querySelector('.jade-header-avatar-img');
+      t &&
+        (t.addEventListener('error', () => {
           this.config.debug &&
             console.error(
               '[JadeWidget] Failed to load header avatar image:',
               this.config.avatarUrl
             );
-          const s = a.parentElement;
-          s && (s.innerHTML = '💬');
+          const a = t.parentElement;
+          a && (a.innerHTML = '💬');
         }),
-        a.addEventListener('load', () => {
+        t.addEventListener('load', () => {
           this.config.debug &&
             console.log(
               '[JadeWidget] Header avatar image loaded successfully:',
               this.config.avatarUrl
             );
         }));
+    }
+    fitInput(e) {
+      ((e.style.height = 'auto'), (e.style.height = Math.min(e.scrollHeight, 100) + 'px'));
+      const t = this.shadowRoot.querySelector('.jade-char-count');
+      if (t) {
+        const a = e.value.length;
+        a > x * 0.8
+          ? ((t.textContent = `${a}/${x}`), t.classList.add('jade-char-count-visible'))
+          : ((t.textContent = ''), t.classList.remove('jade-char-count-visible'));
+      }
     }
     toggleChat() {
       this.state.isOpen ? this.closeChat() : this.openChat();
@@ -2236,8 +2438,8 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       ((this.state.isOpen = !0),
         (this.state.showGreeting = !1),
         this.greetingTimeout && clearTimeout(this.greetingTimeout),
-        l.setGreetingDismissed(),
-        l.saveState({ isOpen: !0, showGreeting: !1 }),
+        u.setGreetingDismissed(),
+        u.saveState({ isOpen: !0, showGreeting: !1 }),
         this.render(),
         this.scrollToBottom(),
         this.focusInput());
@@ -2246,7 +2448,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       ((this.state.isOpen = !1),
         (this.isMenuOpen = !1),
         (this.showClearConfirm = !1),
-        l.saveState({ isOpen: !1 }),
+        u.saveState({ isOpen: !1 }),
         this.render());
     }
     minimizeChat() {
@@ -2254,73 +2456,61 @@ If you give me your guest count and rough budget, I can make the numbers more sp
         (this.state.isOpen = !1),
         (this.isMenuOpen = !1),
         (this.showClearConfirm = !1),
-        l.saveState({ isOpen: !1, isMinimized: !0 }),
+        u.saveState({ isOpen: !1, isMinimized: !0 }),
         this.render());
     }
     closeGreeting() {
-      ((this.state.showGreeting = !1), l.setGreetingDismissed(), this.render());
+      ((this.state.showGreeting = !1), u.setGreetingDismissed(), this.render());
     }
-    async handleSend() {
-      const e = this.shadowRoot.querySelector('[data-input]');
-      if (!e) return;
-      const a = e.value.trim();
+    async handleSend(e) {
+      const t = this.shadowRoot.querySelector('[data-input]');
+      if (!t) return;
+      const a = (e ?? t.value).trim();
       if (!a) return;
-      const s = { id: 'user-' + Date.now(), role: 'user', content: a, timestamp: Date.now() };
-      (this.state.messages.push(s),
-        l.saveMessages(this.state.messages),
-        (e.value = ''),
-        (e.style.height = 'auto'),
+      const n = this.requests.begin();
+      if (n === null) return;
+      const i = { id: 'user-' + Date.now(), role: 'user', content: a, timestamp: Date.now() };
+      (this.state.messages.push(i),
+        u.saveMessages(this.state.messages),
+        e === void 0 && (this.draft = ''),
         this.render(),
         this.scrollToBottom(),
-        this.soundEnabled && this.unlockAudioContext(),
-        this.showTypingIndicator());
+        this.soundEnabled && this.unlockAudioContext());
+      let o;
       try {
-        const o = await this.apiClient.sendMessage(a, this.state.conversationId);
-        (this.state.conversationId ||
-          ((this.state.conversationId = o.conversationId), l.saveConversationId(o.conversationId)),
-          this.state.messages.push({ ...o.message, searchResults: o.searchResults }),
-          l.saveMessages(this.state.messages),
-          this.playNotificationSound(),
-          this.removeTypingIndicator(),
-          this.render(),
-          this.scrollToBottom(),
-          this.focusInput());
-      } catch (o) {
-        (console.error('Failed to send message:', o), this.removeTypingIndicator());
-        const t = o instanceof Error ? o.message : '';
-        let i;
-        t.includes('429') || t.toLowerCase().includes('rate limit')
-          ? (i = "I'm getting a lot of requests right now — please wait a moment and try again. ⏳")
-          : t.includes('401') || t.includes('403')
-            ? (i = "I couldn't authenticate your request. Please refresh the page and try again.")
-            : t.includes('503') || t.includes('Failed to fetch')
-              ? (i =
-                  "I'm having trouble connecting right now. Please check your connection and try again.")
-              : (i = "I'm sorry, something went wrong. Please try again.");
-        const n = {
-          id: 'error-' + Date.now(),
-          role: 'assistant',
-          content: i,
-          timestamp: Date.now(),
-        };
-        (this.state.messages.push(n),
-          l.saveMessages(this.state.messages),
+        o = await this.apiClient.sendMessage(a, this.state.conversationId);
+      } catch (r) {
+        if (!this.requests.finish(n)) return;
+        console.error('Failed to send message:', r);
+        const d = K(r),
+          c = { id: 'error-' + Date.now(), role: 'assistant', content: d, timestamp: Date.now() };
+        (this.state.messages.push(c),
+          u.saveMessages(this.state.messages),
           this.render(),
           this.scrollToBottom());
+        return;
       }
+      this.requests.finish(n) &&
+        (this.state.conversationId ||
+          ((this.state.conversationId = o.conversationId), u.saveConversationId(o.conversationId)),
+        this.state.messages.push({ ...o.message, searchResults: o.searchResults }),
+        u.saveMessages(this.state.messages),
+        this.playNotificationSound(),
+        this.render(),
+        this.scrollToBottom(),
+        !this.isMenuOpen && !this.showClearConfirm && this.focusInput());
     }
     handleQuickReply(e) {
-      const a = this.shadowRoot.querySelector('[data-input]');
-      a && ((a.value = e), this.handleSend());
+      this.handleSend(e);
     }
     showTypingIndicator() {
       this.removeTypingIndicator();
       const e = this.shadowRoot.querySelector('[data-messages-container]');
       if (e) {
-        const a = document.createElement('div');
-        ((a.className = 'jade-message jade-message-assistant'),
-          a.setAttribute('data-typing-indicator', ''),
-          (a.innerHTML = `
+        const t = document.createElement('div');
+        ((t.className = 'jade-message jade-message-assistant'),
+          t.setAttribute('data-typing-indicator', ''),
+          (t.innerHTML = `
         <div class="jade-message-avatar assistant">💬</div>
         <div class="jade-message-content">
           <div class="jade-message-bubble">
@@ -2332,7 +2522,7 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           </div>
         </div>
       `),
-          e.appendChild(a),
+          e.appendChild(t),
           this.scrollToBottom());
       }
     }
@@ -2355,19 +2545,19 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           this.audioCtx ||
             (this.audioCtx = new (window.AudioContext || window.webkitAudioContext)());
           const e = this.audioCtx,
-            a = () => {
-              const s = e.createGain();
-              (s.gain.setValueAtTime(0, e.currentTime),
-                s.gain.linearRampToValueAtTime(this.soundVolume * 0.3, e.currentTime + 0.02),
-                s.gain.exponentialRampToValueAtTime(1e-4, e.currentTime + 0.5),
-                s.connect(e.destination),
-                [880, 1108].forEach((t, i) => {
-                  const n = e.createOscillator();
-                  ((n.type = 'sine'),
-                    n.frequency.setValueAtTime(t, e.currentTime + i * 0.12),
-                    n.connect(s),
-                    n.start(e.currentTime + i * 0.12),
-                    n.stop(e.currentTime + i * 0.12 + 0.35));
+            t = () => {
+              const a = e.createGain();
+              (a.gain.setValueAtTime(0, e.currentTime),
+                a.gain.linearRampToValueAtTime(this.soundVolume * 0.3, e.currentTime + 0.02),
+                a.gain.exponentialRampToValueAtTime(1e-4, e.currentTime + 0.5),
+                a.connect(e.destination),
+                [880, 1108].forEach((i, o) => {
+                  const r = e.createOscillator();
+                  ((r.type = 'sine'),
+                    r.frequency.setValueAtTime(i, e.currentTime + o * 0.12),
+                    r.connect(a),
+                    r.start(e.currentTime + o * 0.12),
+                    r.stop(e.currentTime + o * 0.12 + 0.35));
                 }));
             };
           e.state === 'suspended'
@@ -2377,35 +2567,35 @@ If you give me your guest count and rough budget, I can make the numbers more sp
                 ),
               e
                 .resume()
-                .then(a)
+                .then(t)
                 .catch(() => {
                   console.info(
                     '[JadeWidget] Notification sound skipped – AudioContext could not be resumed (likely no prior user gesture)'
                   );
                 }))
-            : a();
+            : t();
         } catch {}
       }
     }
     exportChat() {
       const e = {
           exportedAt: new Date().toISOString(),
-          messages: this.state.messages.map(i => ({
-            role: i.role,
-            content: i.content,
-            timestamp: new Date(i.timestamp).toISOString(),
+          messages: this.state.messages.map(o => ({
+            role: o.role,
+            content: o.content,
+            timestamp: new Date(o.timestamp).toISOString(),
           })),
         },
-        a = JSON.stringify(e, null, 2),
-        s = new Blob([a], { type: 'application/json' }),
-        o = URL.createObjectURL(s),
-        t = document.createElement('a');
-      ((t.href = o),
-        (t.download = `jade-chat-${new Date().toISOString().slice(0, 10)}.json`),
-        document.body.appendChild(t),
-        t.click(),
-        document.body.removeChild(t),
-        setTimeout(() => URL.revokeObjectURL(o), 500),
+        t = JSON.stringify(e, null, 2),
+        a = new Blob([t], { type: 'application/json' }),
+        n = URL.createObjectURL(a),
+        i = document.createElement('a');
+      ((i.href = n),
+        (i.download = `jade-chat-${new Date().toISOString().slice(0, 10)}.json`),
+        document.body.appendChild(i),
+        i.click(),
+        document.body.removeChild(i),
+        setTimeout(() => URL.revokeObjectURL(n), 500),
         this.exportToastTimeout && clearTimeout(this.exportToastTimeout),
         (this.showExportToast = !0),
         this.render(),
@@ -2414,9 +2604,10 @@ If you give me your guest count and rough budget, I can make the numbers more sp
         }, 3e3)));
     }
     performClearChat() {
-      (l.clearAll(),
+      (u.clearAll(),
         (this.isMenuOpen = !1),
         (this.showClearConfirm = !1),
+        this.abandonConversation(),
         (this.state = {
           isOpen: !1,
           isMinimized: !1,
@@ -2424,6 +2615,11 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           messages: this.getInitialMessages(),
         }),
         this.render());
+    }
+    abandonConversation() {
+      (this.requests.cancel(),
+        (this.draft = ''),
+        (this.apiClient = new C(this.config.apiBaseUrl, this.config.authToken)));
     }
     scrollToBottom() {
       setTimeout(() => {
@@ -2438,13 +2634,13 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       }, 100);
     }
     escapeHtml(e) {
-      const a = document.createElement('div');
-      return ((a.textContent = e), a.innerHTML);
+      const t = document.createElement('div');
+      return ((t.textContent = e), t.innerHTML);
     }
     shouldShowGreeting() {
-      const e = l.loadMessages(),
-        a = e.length === 0 || e.length === 1;
-      return !this.state.isOpen && a && !l.isGreetingDismissed();
+      const e = u.loadMessages(),
+        t = e.length === 0 || e.length === 1;
+      return !this.state.isOpen && t && !u.isGreetingDismissed();
     }
     mount(e) {
       ((e || document.body).appendChild(this.container),
@@ -2454,7 +2650,8 @@ If you give me your guest count and rough budget, I can make the numbers more sp
           }, 1e3)));
     }
     unmount() {
-      (this.container.remove(),
+      (this.requests.cancel(),
+        this.container.remove(),
         this.greetingTimeout && clearTimeout(this.greetingTimeout),
         this.exportToastTimeout && clearTimeout(this.exportToastTimeout),
         this.audioCtx && (this.audioCtx.close().catch(() => {}), (this.audioCtx = void 0)),
@@ -2470,7 +2667,8 @@ If you give me your guest count and rough budget, I can make the numbers more sp
       this.toggleChat();
     }
     reset() {
-      (l.clearAll(),
+      (u.clearAll(),
+        this.abandonConversation(),
         (this.state = {
           isOpen: !1,
           isMinimized: !1,
@@ -2480,69 +2678,69 @@ If you give me your guest count and rough budget, I can make the numbers more sp
         this.render());
     }
   }
-  let d,
-    g,
-    v = 0;
-  function z() {
-    (d == null || d.destroy(),
-      (d = void 0),
-      h.instance && (h.instance.unmount(), (h.instance = void 0)));
+  let l,
+    f,
+    j = 0;
+  function ae() {
+    (l == null || l.destroy(),
+      (l = void 0),
+      p.instance && (p.instance.unmount(), (p.instance = void 0)));
   }
-  function N(r = {}) {
-    v += 1;
-    const e = v;
-    (g !== void 0 && (window.clearTimeout(g), (g = void 0)), z());
-    const a = { ...j, ...r };
-    g = window.setTimeout(() => {
-      if (e !== v) return;
-      const s = new Set(Array.from(document.querySelectorAll('.jade-widget-root'))),
-        o = new R(a);
-      o.mount();
-      const t = Array.from(document.querySelectorAll('.jade-widget-root')),
-        i = t.find(n => !s.has(n)) ?? t[t.length - 1];
-      if (!i) {
-        (o.unmount(), console.error('[JadeWidget] Unable to locate the mounted widget root.'));
+  function se(s = {}) {
+    j += 1;
+    const e = j;
+    (f !== void 0 && (window.clearTimeout(f), (f = void 0)), ae());
+    const t = { ...$, ...s };
+    f = window.setTimeout(() => {
+      if (e !== j) return;
+      const a = new Set(Array.from(document.querySelectorAll('.jade-widget-root'))),
+        n = new te(t);
+      n.mount();
+      const i = Array.from(document.querySelectorAll('.jade-widget-root')),
+        o = i.find(r => !a.has(r)) ?? i[i.length - 1];
+      if (!o) {
+        (n.unmount(), console.error('[JadeWidget] Unable to locate the mounted widget root.'));
         return;
       }
-      ((h.instance = o), (d = new E(i, o, a)), d.start(), (g = void 0));
-    }, a.showDelayMs);
+      ((p.instance = n), (l = new L(o, n, t)), l.start(), (f = void 0));
+    }, t.showDelayMs);
   }
-  const h = {
-    init: N,
+  const p = {
+    init: se,
     open: () => {
-      var r;
-      (d == null || d.show('open-api'), (r = h.instance) == null || r.open());
+      var s;
+      (l == null || l.show('open-api'), (s = p.instance) == null || s.open());
     },
     close: () => {
-      var r;
-      (r = h.instance) == null || r.close();
+      var s;
+      (s = p.instance) == null || s.close();
     },
     toggle: () => {
-      var r, e, a;
-      if (!(d != null && d.isVisible())) {
-        (d == null || d.show('toggle-api'), (r = h.instance) == null || r.open());
+      var s, e, t;
+      if (!(l != null && l.isVisible())) {
+        (l == null || l.show('toggle-api'), (s = p.instance) == null || s.open());
         return;
       }
-      d != null && d.isOpen()
-        ? (e = h.instance) == null || e.close()
-        : (a = h.instance) == null || a.open();
+      l != null && l.isOpen()
+        ? (e = p.instance) == null || e.close()
+        : (t = p.instance) == null || t.open();
     },
     hide: () => {
-      d == null || d.hide('hide-api');
+      l == null || l.hide('hide-api');
     },
     show: () => {
-      d == null || d.show('show-api');
+      l == null || l.show('show-api');
     },
-    isOpen: () => (d == null ? void 0 : d.isOpen()) ?? !1,
-    isVisible: () => (d == null ? void 0 : d.isVisible()) ?? !1,
+    isOpen: () => (l == null ? void 0 : l.isOpen()) ?? !1,
+    isVisible: () => (l == null ? void 0 : l.isVisible()) ?? !1,
     reset: () => {
-      var r;
-      (d == null || d.show('reset-api'), (r = h.instance) == null || r.reset());
+      var s;
+      (l == null || l.show('reset-api'), (s = p.instance) == null || s.reset());
     },
   };
-  (typeof window < 'u' && (window.JadeWidget = h),
-    (w.default = h),
-    Object.defineProperties(w, {
+  (typeof window < 'u' && (window.JadeWidget = p),
+    (k.default = p),
+    Object.defineProperties(k, {
       __esModule: { value: !0 },
       [Symbol.toStringTag]: { value: 'Module' },
     }));
