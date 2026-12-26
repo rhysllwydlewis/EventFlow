@@ -1706,7 +1706,8 @@ const PKG_LIMIT_MESSAGE =
 /**
  * The supplier dashboard's "Edit profile" and "Create package" buttons. They are bound before the
  * first request: a press that comes before the saved profile and packages have arrived is held until
- * they do, so it is neither lost nor opens a half-filled editor.
+ * they do, so it is neither lost nor opens a half-filled editor. If the profile could not be loaded,
+ * neither editor opens: a blank one would tell a supplier who has a profile to create it again.
  * @returns {{ready: Function}} Call ready() once the profile and packages have been loaded.
  */
 function bindSupplierEditorButtons() {
@@ -1714,11 +1715,21 @@ function bindSupplierEditorButtons() {
   // The press being held, if any. The latest one wins, so two editors never open together.
   let held = null;
 
+  /** Opens (or closes) an editor, unless there is no saved profile to work from. */
+  const openEditor = toggle => {
+    // Set by loadSuppliers() on success only, to an empty list for a supplier with no profile.
+    if (!window._efCachedSuppliers) {
+      efSay('Your profile could not be loaded. Reload the page and try again.', 'error');
+      return;
+    }
+    toggle();
+  };
+
   const bind = (id, toggle) => {
     const button = document.getElementById(id);
     button?.addEventListener('click', () => {
       if (loaded) {
-        toggle();
+        openEditor(toggle);
         return;
       }
       held?.button.removeAttribute('aria-busy');
@@ -1737,11 +1748,10 @@ function bindSupplierEditorButtons() {
     const { button, toggle } = held;
     held = null;
     button.removeAttribute('aria-busy');
-    // Loading can disable the button (plan limit, supplier not approved). If the profile never
-    // arrived the page says so, and a blank "create" form must not open by itself. Nor may an editor
-    // open over a dialog that appeared in the meantime, such as the setup guide.
-    if (!button.disabled && window._efCachedSuppliers && !document.querySelector('dialog[open]')) {
-      toggle();
+    // Loading can disable the button (plan limit, supplier not approved). Nor may an editor open
+    // over a dialog that appeared in the meantime, such as the setup guide.
+    if (!button.disabled && !document.querySelector('dialog[open]')) {
+      openEditor(toggle);
     }
   };
 
