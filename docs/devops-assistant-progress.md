@@ -1358,3 +1358,17 @@ Notes for later:
 - `middleware/legacyApiDeprecation.js` sends `Sunset: 31 Dec 2026` on unversioned `/api/...`. It only sets headers; nothing stops working on that date. The date will be in the past from January.
 - Local `npm run test:e2e:backend` did not start this run (web server stayed at 503 for 240s with MongoDB up, although a hand-started server connected fine). Cause not found; CI's browser journeys passed.
 - A handy sweep recipe: start `server.js` with `NODE_ENV=test E2E_MODE=full`, `POST /__e2e/seed` with header `x-eventflow-e2e: backend-suite`, log in as the returned users, run `@axe-core/playwright` per page.
+
+### 2026-12-26 — session 80
+
+Run lock clear. **Merged PR #1974** (merge `18cae778`): when `/api/me/suppliers` failed, the supplier dashboard's "Edit profile" (and `#photos`) opened a blank "Create your profile" form, and "Create package" an editor with no profile. Both now say the profile could not be loaded. The profile card's "Try again" only refetched the summary; it now reloads the page. Reproduced and checked in a browser against a local server.
+
+Head `95fecf3f`: 34 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 881 passed, 881 of 888 total / Tests: 50 skipped, 18114 passed, 18164 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `7b97b4dd` with no findings; a separate agent's cold review of `7b97b4dd` found the "Try again" defect; `95fecf3f` was self re-read only.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 05:39:55-05:48:20 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc3`. Railway not queried this run. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-26T05:48:19.265Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":9357,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Eleven days without a deploy (#1953): deploy the latest `main` by hand in Railway.
+
+Open:
+
+- #1973: three `seed.js` demo suppliers are public and approved on the live site; their `source.unsplash.com` images fail (the UI shows fallbacks). Owner decision, no data changed. `server.js` still seeds demo suppliers and packages in production when those collections are empty.
+- #1969 item 1: whether the rename needs a policy version bump (owner).
+- Minor: the dashboard toast creates its `role="status"` region and fills it in the same tick, so a screen reader may miss the first message (`supplier-dashboard-home.js`); `#sr-announcer` could be used as well.
