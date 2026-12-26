@@ -2439,12 +2439,20 @@
       toggle.click();
     }
     const field = focusId ? byId(focusId) : null;
-    window.setTimeout(() => {
-      if (field) {
-        field.scrollIntoView({ block: 'center' });
-        field.focus({ preventScroll: true });
-      }
-    }, 120);
+    /** Scrolls to and focuses the asked-for field once the editor has settled. */
+    const focusField = () =>
+      window.setTimeout(() => {
+        if (field) {
+          field.scrollIntoView({ block: 'center' });
+          field.focus({ preventScroll: true });
+        }
+      }, 120);
+    // app.js holds a press made before the profile has loaded: wait for the editor to open.
+    if (toggle.getAttribute('aria-busy') === 'true') {
+      document.addEventListener('sdh:overlay-opened', focusField, { once: true });
+    } else {
+      focusField();
+    }
   }
 
   /** The supplier's profile as the verification form pre-fills it. */
@@ -2530,6 +2538,8 @@
     'reload-packages': () => window._efLoadPackages?.(),
     'retry-request': node => retryReviewRequest(node),
     reload: () => refresh(),
+    // The profile is only requested when the page loads, so refresh() would not bring it back.
+    'reload-page': () => window.location.reload(),
   };
 
   /** Runs one of the page's data-sdh-action buttons. */

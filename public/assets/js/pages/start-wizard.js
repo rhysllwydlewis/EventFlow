@@ -262,7 +262,7 @@
       .map(
         t => `
       <button class="wz-tpl-card" data-template-id="${escapeHtml(t.id)}"
-              type="button" aria-label="Use ${escapeHtml(t.name)} template">
+              type="button">
         <span class="wz-tpl-emoji" aria-hidden="true">${t.emoji}</span>
         <div class="wz-tpl-info">
           <strong class="wz-tpl-name">${escapeHtml(t.name)}</strong>

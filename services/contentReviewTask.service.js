@@ -205,7 +205,7 @@ async function updateTask(id, updates, actor) {
   return { ...task, ...next };
 }
 
-async function createProductChangeTask({ headSha, baseSha, files }) {
+async function createProductChangeTask({ headSha, baseSha, files, truncated = false }) {
   const id = `product-policy-review-${String(headSha).slice(0, 16)}`;
   const existing = await dbUnified.findOne(TASK_COLLECTION, { id });
   if (existing) {
@@ -216,8 +216,8 @@ async function createProductChangeTask({ headSha, baseSha, files }) {
     id,
     type: 'product_policy_impact',
     title: 'Product changes may require a policy review',
-    description: `${files.length} relevant file${files.length === 1 ? '' : 's'} changed between deployments. Review the affected features and record whether policy wording or operational controls need to change.`,
-    source: { headSha, baseSha, files: files.slice(0, 100) },
+    description: `${files.length} relevant file${files.length === 1 ? '' : 's'} changed between deployments. Review the affected features and record whether policy wording or operational controls need to change.${truncated ? ' The file list may be incomplete: diff the whole commit range, not just the files listed.' : ''}`,
+    source: { headSha, baseSha, files: files.slice(0, 100), truncated: Boolean(truncated) },
     period: reviewPeriod(),
     status: 'open',
     outcome: null,

@@ -1307,3 +1307,68 @@ Run lock clear (last branch commit ~24h old). No new commits on `main` since ses
 ### 2026-12-21 — session 75
 
 Run lock clear (last branch commit ~24h old, no open PR from this routine). No new commits on `main` since session 74 (`de0a48657`, #1954); nothing merged by this run. **Production is still behind `main` (sixth day):** `/deployment.json` -> commit `b1e46fc37` (generatedAt 2026-12-15T17:01:52Z); #1952 (rebrand) and #1954 not live; `deploy/production` status on `de0a48657` is `failure`. Not redeployed (outside this routine's stated authority). `/api/ready` -> HTTP 200 `{"status":"ready","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy",...}},"message":"All systems operational"}` (1 poll, 05:05:02 UTC). `/`, `/suppliers`, `/marketplace`, `/pricing`, `/faq`, `/auth`, `/community`, `/contact`, `/terms`, `/privacy`, `/guides`, `/api/suppliers` all 200. New Dependabot #1956 (mongodb 7.10.0 -> 7.10.1) is `clean`; open Dependabot PRs untouched. HTTP-status smoke only; no code changed. Decision for owner: redeploy `main` on Railway / fix the GitHub->Railway auto-deploy trigger.
+
+### 2026-12-22 — session 76
+
+Run lock clear. **Merged PR #1959** (merge `094da847`). An axe sweep of the public pages (360px and 1280px) found low-contrast text and invalid ARIA; fixed, with `?v=` bumps. CI then failed "Security Audit" on new high advisories in `main`'s own lockfile; removed the unused `link-preview-js` and updated `parse5` to 8.1.1. `npm run audit` -> "Nothing at high or above. Production dependencies pass."; `npm test` -> "Test Suites: 7 skipped, 878 passed, 878 of 885 total / Tests: 50 skipped, 18085 passed, 18135 total". Head `d00cbae`: 44 checks success, 6 skipped. Codex reviewed `d00cbae`: no major issues; self-review caught an accidental version bump on `admin-suppliers-init.js` before the PR opened.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 05:49:56-05:59:07 UTC, all HTTP 200, `/deployment.json` commit stayed `b1e46fc37`. Railway `list-deployments` shows nothing newer than #1951 (2026-12-15 17:00 UTC). Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-22T05:59:07.138Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":9751,"reason":null}},"message":"All systems operational"}`. Production is healthy, so no revert. #1952, #1954 and #1959 are all waiting. The GitHub->Railway auto-deploy trigger has now missed three merges: owner needs to deploy the latest `main` commit in Railway (not "Redeploy" on the old deployment) and check the service's GitHub source connection. Owner notified this session; future runs need not re-notify unless something changes.
+
+Open: `label-content-name-mismatch` (axe) on `/start`, `/suppliers`, `/guides`; Facebook button contrast 4.23:1 left as Meta brand blue; Dependabot PRs untouched.
+
+Sweep candidate for next session: the items above, or signed-in pages (not swept).
+
+### 2026-12-23 — session 77
+
+Run lock clear. **Merged PR #1963** (merge `5476394c`): fixes the Supply Chain Evidence container gate (#1960), red on every `main` push since 2026-12-10. Docker works in this environment (`dockerd` starts by hand; add the proxy CA to a temporary Dockerfile copy), so the image can be built and scanned with Trivy locally. Cause: busybox/busybox-binsh/ssl_client 1.37.0-r31 and axios 1.20.0. After the fix: local Trivy `--exit-code 1` -> exit 0; `npm test` -> "Test Suites: 7 skipped, 878 passed, 878 of 885 total / Tests: 50 skipped, 18086 passed, 18136 total"; `npm run audit` -> "Nothing at high or above. Production dependencies pass." Head `ca5e0af`: 42 check runs success, 5 skipped, 4 DeepSource statuses success; Codex completed with no findings; self re-review changed nothing. On `main` at `5476394c`, "Container scan, SBOM and provenance" -> success. #1960 is still open (can be closed); #1961 (owner's to review) is now only a diagnostic aid.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 20 polls of `/api/ready` 05:30:23-05:39:27 UTC plus a final one, all HTTP 200; `/deployment.json` commit stayed `b1e46fc37` (generatedAt 2026-12-15T17:01:52Z). Railway `list-deployments` for `eventflow` production shows nothing newer than 2026-12-15. Final poll: `HTTP/2 200` `{"status":"ready","timestamp":"2026-12-23T05:39:54.512Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":3716,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. #1952, #1954, #1959 and #1963 are waiting. The service config still points at `rhysllwydlewis/EventFlow` `main` (`checkSuites: false`), and Railway made a PR environment for #1961, so its GitHub connection is at least partly working; check auto-deploy under the service's Settings -> Source, or deploy the latest `main` commit by hand.
+
+Open: the session 76 sweep items (`label-content-name-mismatch` on `/start`, `/suppliers`, `/guides`; signed-in pages not swept).
+
+### 2026-12-24 — session 78
+
+Run lock clear. **Merged PR #1967** (merge `1332d279`): the supplier dashboard's "Edit profile" and "Create package" buttons were bound only after the profile and package requests finished, so early presses did nothing. That also failed the nightly Mongo-backed browser journeys on `main` (run 51490854815, dozen-photos test). Presses are now bound before the first request and held until the data arrives.
+
+Head `4ffc2348`: 33 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 878 passed, 878 of 885 total / Tests: 50 skipped, 18086 passed, 18136 total". `npm run test:e2e:backend -- --project=chromium` -> "240 passed (2.7m)" (before a last comment-only change). Codex completed on the first commit (`5a2e85e`) with no findings; it did not see the later commits, which got a cold review by a separate agent (first pass) and a self re-read (its fixes).
+
+Running backend browser tests here: `npm ci`; start a replica set with `MongoMemoryReplSet` on port 27017; the pinned Playwright needs a temporary config setting `launchOptions.executablePath: '/opt/pw-browsers/chromium'`.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 06:06:06-06:14:53 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc37`. Railway `list-deployments` for `eventflow` shows nothing newer than 2026-12-15. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-24T06:14:54.033Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":9544,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Everything merged since #1951 is waiting for a manual deploy of the latest `main` commit.
+
+Left over, smaller:
+
+- The same nightly run had one flaky test (30s navigation in "a setup guide that was skipped stays skipped on another device", passed on retry). Not investigated beyond the step timing.
+- The held-press state is `aria-busy` plus dimming only; screen readers are not told.
+- Presses before `DOMContentLoaded` (and the `#photos` deep link) still hit unbound buttons, as before.
+- If the profile request fails, pressing "Edit profile" afterwards still opens a blank "Create your profile" form (older behaviour, worth a look).
+- Session 76 items: `label-content-name-mismatch` on `/start`, `/suppliers`, `/guides`; signed-in pages not swept by axe.
+
+### 2026-12-25 — session 79
+
+Run lock clear. **Merged PR #1972** (merge `d491f7ff`). Swept signed-in and public pages with axe against a local server with seeded users. Fixed: the budget, guest, checklist and timeline boxes on `/plan` kept dark-theme colours on a white card (text at 1.93:1); `aria-label`s that replaced the visible words (WCAG 2.5.3) on supplier search and profile, start templates, guides, notifications and dashboard suggestions; Delete all contrast; two skipped heading levels.
+
+Head `1dd2912`: 34 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 880 passed, 880 of 887 total / Tests: 50 skipped, 18108 passed, 18158 total". Codex completed on the first commit (`e9f0913`) with no findings; it did not see `1dd2912`, which fixes three minor findings from a cold review by a separate agent and was self re-read.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 05:53:43-06:01:48 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc3`. Railway not queried this run. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-25T06:01:48.514Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":1099,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Ten days without a deploy (#1953): the owner needs to deploy the latest `main` in Railway.
+
+Notes for later:
+
+- Left in the vendored chat widget: teaser text contrast and the small dismiss button (axe `target-size`). Check again after #1968.
+- `middleware/legacyApiDeprecation.js` sends `Sunset: 31 Dec 2026` on unversioned `/api/...`. It only sets headers; nothing stops working on that date. The date will be in the past from January.
+- Local `npm run test:e2e:backend` did not start this run (web server stayed at 503 for 240s with MongoDB up, although a hand-started server connected fine). Cause not found; CI's browser journeys passed.
+- A handy sweep recipe: start `server.js` with `NODE_ENV=test E2E_MODE=full`, `POST /__e2e/seed` with header `x-eventflow-e2e: backend-suite`, log in as the returned users, run `@axe-core/playwright` per page.
+
+### 2026-12-26 — session 80
+
+Run lock clear. **Merged PR #1974** (merge `18cae778`): when `/api/me/suppliers` failed, the supplier dashboard's "Edit profile" (and `#photos`) opened a blank "Create your profile" form, and "Create package" an editor with no profile. Both now say the profile could not be loaded. The profile card's "Try again" only refetched the summary; it now reloads the page. Reproduced and checked in a browser against a local server.
+
+Head `95fecf3f`: 34 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 881 passed, 881 of 888 total / Tests: 50 skipped, 18114 passed, 18164 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `7b97b4dd` with no findings; a separate agent's cold review of `7b97b4dd` found the "Try again" defect; `95fecf3f` was self re-read only.
+
+**Deploy: MERGED BUT NOT DEPLOYED.** 22 polls of `/api/ready` 05:39:55-05:48:20 UTC, all HTTP 200; `/deployment.json` commit stayed `b1e46fc3`. Railway not queried this run. Final poll: HTTP 200 `{"status":"ready","timestamp":"2026-12-26T05:48:19.265Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":9357,"reason":null}},"message":"All systems operational"}`. Healthy, so no revert. Eleven days without a deploy (#1953): deploy the latest `main` by hand in Railway.
+
+Open:
+
+- #1973: three `seed.js` demo suppliers are public and approved on the live site; their `source.unsplash.com` images fail (the UI shows fallbacks). Owner decision, no data changed. `server.js` still seeds demo suppliers and packages in production when those collections are empty.
+- #1969 item 1: whether the rename needs a policy version bump (owner).
+- Minor: the dashboard toast creates its `role="status"` region and fills it in the same tick, so a screen reader may miss the first message (`supplier-dashboard-home.js`); `#sr-announcer` could be used as well.

@@ -67,11 +67,11 @@
 
   <!-- Preload critical CSS -->
   <link rel="preload" href="/assets/css/tokens.css?v=18.3.0" as="style" />
-  <link rel="preload" href="/assets/css/styles.css?v=18.5.2" as="style" />
+  <link rel="preload" href="/assets/css/styles.css?v=18.5.3" as="style" />
   <link rel="preload" href="/assets/css/eventflow-17.0.0.css?v=18.3.0" as="style" />
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=18.3.0">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=18.5.2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=18.5.3">
   <link rel="stylesheet" href="/assets/css/eventflow-17.0.0.css?v=18.3.0">
   <link rel="stylesheet" href="/assets/css/utilities.css?v=18.3.0">
   <link rel="stylesheet" href="/assets/css/components.css?v=18.4.5">
@@ -377,8 +377,7 @@
         class="ef-cta sp-adv-toggle"
         type="button"
         aria-expanded="false"
-        aria-controls="sp-advanced-filters"
-        aria-label="Show advanced filters">
+        aria-controls="sp-advanced-filters">
         <svg class="sp-adv-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/></svg>
         <span class="sp-adv-toggle-label">More filters</span>
         <span id="sp-adv-badge" class="sp-adv-badge" hidden aria-hidden="true"></span>
@@ -460,6 +459,7 @@
     </div>
 
     <!-- RESULTS CONTAINER -->
+    <h2 class="sr-only">Search results</h2>
     <div id="results" role="region" aria-live="polite" aria-label="Supplier search results">
       <div aria-hidden="true" id="initial-skeleton">
         <div class="sp-card">
@@ -595,12 +595,12 @@
     <!-- Shared canonical link helper must load before the suppliers page init -->
     <script src="/assets/js/utils/supplier-link.js" defer></script>
     <script src="/assets/js/utils/category-link.js" defer></script>
-    <script src="/assets/js/pages/suppliers-init.js?v=19.3.6" type="module" defer></script>
+    <script src="/assets/js/pages/suppliers-init.js?v=19.3.7" type="module" defer></script>
     <!-- Mobile UX: advanced filter toggle, touch-swipe carousel, per-session panel state -->
-    <script src="/assets/js/pages/suppliers-mobile.js" defer></script>
+    <script src="/assets/js/pages/suppliers-mobile.js?v=1" defer></script>
     <script src="/assets/js/utils/pexels-client.js" defer></script>
     <script src="/assets/js/config/page-init.js"></script>
-  <script src="/assets/js/app.js?v=18.7.1" defer></script>
+  <script src="/assets/js/app.js?v=18.7.3" defer></script>
     
     <script src="/assets/js/pages/suppliers-map-init.js"></script>
   </div>
