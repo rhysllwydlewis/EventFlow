@@ -1372,3 +1372,23 @@ Open:
 - #1973: three `seed.js` demo suppliers are public and approved on the live site; their `source.unsplash.com` images fail (the UI shows fallbacks). Owner decision, no data changed. `server.js` still seeds demo suppliers and packages in production when those collections are empty.
 - #1969 item 1: whether the rename needs a policy version bump (owner).
 - Minor: the dashboard toast creates its `role="status"` region and fills it in the same tick, so a screen reader may miss the first message (`supplier-dashboard-home.js`); `#sr-announcer` could be used as well.
+
+### 2026-12-27 — session 81
+
+Run lock clear. **Merged PR #1977** (merge `329e11c8`): the Sunday full audit (#1976; also red on 13 and 20 December) ran every spec in `e2e/` against the real app and hit its 20-minute limit after 11 spec files. It now runs the classified `@backend` suite. A dispatched full audit on the branch (run 52061091437) passed: backend check "240 passed (3.9m)", 11 PASS, 0 FAIL, 1 npm-audit warning. That run closed #1976.
+
+Checks: head `1e45c2b`, 29 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` (on `cd458ee`, before a doc-only commit) -> "Test Suites: 7 skipped, 881 passed, 881 of 888 total / Tests: 50 skipped, 18115 passed, 18165 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `cd458ee` with no findings; a separate agent's cold review of `cd458ee` found the lost coverage below and a stale doc line (fixed).
+
+**Deploy: MERGED BUT NOT DEPLOYED** (tooling, test and doc change only, so nothing the site serves changed). 22 polls of `/api/ready`, all HTTP 200; `/deployment.json` commit stayed `b1e46fc3`. Railway (read-only) shows 2026-12-15 17:00 UTC as the latest `eventflow` deployment. Final poll:
+
+```
+05:52:13 {"status":"ready","timestamp":"2026-12-27T05:52:13.448Z","services":{"server":"running","mongodb":"connected","activeBackend":"mongodb","messagingQueue":{"ready":true,"mode":"redis","producer":"ready","worker":"healthy","workerHeartbeatAgeMs":781,"reason":null}},"message":"All systems operational"} HTTP 200
+```
+
+Open:
+
+- **#1953, 12 days without a deploy:** the owner needs to deploy the latest `main` in Railway. Fixes merged since 15 December are not live.
+- 407 untagged tests in 29 specs quarantined in `e2e/static-suite-classification.json` now run in no scheduled or CI workflow. Repair them (fixtures) or delete the stale ones.
+- `scripts/test-audit.mjs` reads `test.outcome`, but Playwright's JSON uses `status`: browser pass counts are reported as 0, and a pass-on-retry is listed as a failing test.
+- GitHub's push message reports 16 Dependabot alerts on `main` (1 critical, 3 high). This token cannot read them; the production audit shows nothing high or above.
+- #1973 and #1969 item 1 still need the owner.
