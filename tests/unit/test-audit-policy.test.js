@@ -51,6 +51,17 @@ describe('scheduled test audit policy', () => {
     });
   });
 
+  describe('backend browser check', () => {
+    test('runs the classified backend suite, not every spec in e2e/', () => {
+      // `test:e2e:full` also runs the mocked static-server specs against the real
+      // app. They failed, retried, and used up the time limit 11 spec files in, so
+      // every Sunday run was red and most backend journeys never started.
+      const source = fs.readFileSync(AUDIT_SCRIPT, 'utf8');
+      expect(source).toContain('npm run test:e2e:backend -- --include-quarantined');
+      expect(source).not.toContain('npm run test:e2e:full');
+    });
+  });
+
   describe('timeouts', () => {
     const timeouts = () => evaluate('policy.CHECK_TIMEOUTS_MS');
 

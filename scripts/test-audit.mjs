@@ -94,7 +94,11 @@ const allChecks = [
   {
     id: 'playwright-full',
     area: 'Backend Playwright e2e',
-    command: 'PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/playwright-full.json npm run test:e2e:full',
+    // The classified backend journeys, not every spec in e2e/: the unfiltered suite
+    // also runs specs written for the mocked static server, which fail against the
+    // real app and used up the whole time limit before most journeys had started.
+    command:
+      'PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/playwright-full.json npm run test:e2e:backend -- --include-quarantined',
     preCommand: "pgrep -f '[s]cripts/serve-static.js' | xargs -r kill",
     log: 'playwright-full.log',
     modes: ['full'],
@@ -179,8 +183,8 @@ function gitInfo(cmd) {
 }
 
 // Env vars that only the isolated full-backend Playwright suite (playwright-full,
-// launched via `npm run test:e2e:full` / `test:e2e:backend`, both of which already
-// set E2E_MODE=full themselves) is meant to see. The scheduled test-audit workflow
+// launched via `npm run test:e2e:backend`, which already sets E2E_MODE=full itself)
+// is meant to see. The scheduled test-audit workflow
 // sets these at job/step scope for that suite's benefit, but every check here inherits
 // the same process env. Plain Jest checks (jest-ci/smoke/full-regression) are written
 // and verified against per-file isolated local storage; leaking a real, persistent

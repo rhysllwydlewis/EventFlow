@@ -13,7 +13,7 @@ npm run test:audit:ci
 
 - `test:audit:quick` runs linting, formatting, smoke Jest tests, Jest CI, and static Playwright where practical.
 - `test:audit` adds the full Jest regression and local security-header checks.
-- `test:audit:full` runs every practical local check, including full/backend Playwright, visual regression, a11y, local go-live audit, and production dependency audit.
+- `test:audit:full` runs every practical local check, including the `@backend` browser journeys (`npm run test:e2e:backend -- --include-quarantined`), visual regression, a11y, local go-live audit, and production dependency audit. Specs quarantined in `e2e/static-suite-classification.json` are not run here, apart from any `@backend` tests in them.
 - `test:audit:ci` uses the default audit set and exits non-zero if checks fail, so it is suitable for diagnostic CI jobs.
 
 All modes continue after failures. Raw logs are written under `test-audit/logs/`, while the readable report is written to `test-audit/TEST_AUDIT_REPORT.md`. Machine-readable output is written to `results.json`, individual failures to `failing-tests.json`, `failing-tests.md`, and `failing-tests.csv`, and pass totals to `passing-summary.md`.
