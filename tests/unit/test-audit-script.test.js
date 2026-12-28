@@ -39,7 +39,7 @@ JSON
     mkdir -p test-results playwright-report
     echo report > playwright-report/index.html; echo trace > test-results/trace.txt
     cat > test-results/playwright-static.json <<'JSON'
-{"suites":[{"file":"e2e/a.spec.js","specs":[{"title":"ok one","tests":[{"outcome":"expected","results":[{"status":"passed"}]}]},{"title":"broken one","tests":[{"outcome":"unexpected","results":[{"status":"failed","error":{"message":"Timeout 30000ms exceeded locating chromium"}}]}]}],"suites":[{"file":"e2e/b.spec.js","specs":[{"title":"nested ok","tests":[{"outcome":"expected","results":[{"status":"passed"}]}]}]}]}]}
+{"suites":[{"file":"e2e/a.spec.js","specs":[{"title":"ok one","tests":[{"status":"expected","results":[{"status":"passed"}]}]},{"title":"passed on retry","tests":[{"status":"flaky","results":[{"status":"failed","error":{"message":"first try"}},{"status":"passed"}]}]},{"title":"known failure","tests":[{"status":"expected","results":[{"status":"failed","error":{"message":"as expected"}}]}]},{"title":"cut off","tests":[{"status":"skipped","results":[{"status":"interrupted"}]}]},{"title":"left out","tests":[{"status":"skipped","results":[{"status":"skipped"}]}]},{"title":"broken one","tests":[{"status":"unexpected","results":[{"status":"failed","error":{"message":"Timeout 30000ms exceeded locating chromium"}}]}]}],"suites":[{"file":"e2e/b.spec.js","specs":[{"title":"nested ok","tests":[{"status":"expected","results":[{"status":"passed"}]}]}]}]}]}
 JSON
     echo "2 passed 1 failed"; exit 1 ;;
   *"test:headers"*) echo "headers ok"; exit 0 ;;
@@ -173,12 +173,13 @@ describe('scripts/test-audit.mjs end to end', () => {
       expect(audit.failing.map(f => [f.runner, f.name, f.category])).toEqual([
         ['Jest', 'a fails', 'Stale test expectation'],
         ['Jest', 'needs env', 'Environment/config issue'],
+        ['Playwright', 'cut off', 'Unknown/manual review required'],
         ['Playwright', 'broken one', 'Environment/config issue'],
       ]);
       expect(audit.failingCsv.split('\n')[0]).toBe(
         '"Test runner","Test file","Test name","Failure message","Likely category","Suggested next action"'
       );
-      expect(audit.failingCsv.trim().split('\n')).toHaveLength(4);
+      expect(audit.failingCsv.trim().split('\n')).toHaveLength(5);
       expect(audit.failingMd).toContain('| Playwright | e2e/a.spec.js | broken one |');
     });
 
@@ -187,7 +188,7 @@ describe('scripts/test-audit.mjs end to end', () => {
         expect.arrayContaining([
           { id: 'smoke', passedTestSuites: 54, passedTests: 567, totalTests: 567 },
           { id: 'jest-ci', passedTestSuites: 10, passedTests: 100, totalTests: 102 },
-          { id: 'playwright-static', passed: 2 },
+          { id: 'playwright-static', passed: 3, flaky: 1 },
           { id: 'lint' },
         ])
       );
