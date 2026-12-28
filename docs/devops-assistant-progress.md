@@ -1392,3 +1392,23 @@ Open:
 - `scripts/test-audit.mjs` reads `test.outcome`, but Playwright's JSON uses `status`: browser pass counts are reported as 0, and a pass-on-retry is listed as a failing test.
 - GitHub's push message reports 16 Dependabot alerts on `main` (1 critical, 3 high). This token cannot read them; the production audit shows nothing high or above.
 - #1973 and #1969 item 1 still need the owner.
+
+### 2026-12-28 — session 82
+
+**PRODUCTION IS DOWN (not caused by a merge from this routine).** From 05:04 UTC, `/`, `/api/health`, `/api/ready`, `/deployment.json` and `www` all returned Railway's edge 404:
+
+```
+HTTP/2 404
+x-railway-fallback: true
+{"status":"error","code":404,"message":"Application not found","request_id":"JZBnrkPSQpaf8hLos26xSg"}
+```
+
+Railway (read-only): the `eventflow`, `Redis` and Supplier Bot deployments show `REMOVED` at about 2026-12-27 19:30 UTC, no production service in the project has a running deployment, and another project in the same workspace was removed at the same minute. The cause looks like the Railway account, not the code; details were sent to the owner privately. The volumes are still listed as live. **Nothing was redeployed or changed in Railway.**
+
+To recover (owner): sort the account out, then bring up `MongoDB` and `Redis` first, check they mount the existing volumes, then deploy the latest `main` of `eventflow` (not "Redeploy" on an old deployment, which would ship 15 December code). Then confirm `/api/ready` is 200 and `/deployment.json` shows the new commit. The missing auto-deploys (#1953) may have the same cause; not proven.
+
+**Next session: check `/api/ready` first.** If it is still this 404, do not revert anything and do not notify again unless something has changed.
+
+Also done: `scripts/test-audit.mjs` read `test.outcome`, which Playwright's JSON does not have (it uses `status`). Browser pass counts were 0, and pass-on-retry and `test.fail()` tests were listed as failures. Confirmed with a real Playwright run; the test fixture used the same made-up field and is corrected. Tooling only.
+
+Open: the 407 quarantined tests, Dependabot alerts, #1973 and #1969 item 1 (owner).

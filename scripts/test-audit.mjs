@@ -297,25 +297,33 @@ async function parseJest(check) {
   };
 }
 
-function walkPlaywrightSuites(suites = [], failing = [], passing = { passed: 0 }) {
+// `test.status` is Playwright's verdict across retries: expected, unexpected, flaky or
+// skipped. A single failed attempt is not a failure: it may have passed on retry, or
+// belong to a `test.fail()` test. An interrupted test never got a verdict, so keep it.
+function walkPlaywrightSuites(suites, failing, passing) {
   for (const suite of suites) {
     walkPlaywrightSuites(suite.suites || [], failing, passing);
     for (const spec of suite.specs || []) {
       for (const test of spec.tests || []) {
-        const bad = (test.results || []).find(
-          r => r.status && r.status !== 'passed' && r.status !== 'skipped'
-        );
-        if (bad || test.outcome === 'unexpected') {
+        const results = test.results || [];
+        const interrupted = results.some(r => r.status === 'interrupted');
+        if (test.status === 'unexpected' || interrupted) {
+          const bad = results.find(r => r.error) || {};
           failing.push({
             runner: 'Playwright',
             file: suite.file || '',
             name: spec.title,
-            message: (bad?.error?.message || test.outcome || 'Failed').slice(0, 1000),
+            message: (bad.error?.message || (interrupted ? 'Interrupted' : 'Failed')).slice(
+              0,
+              1000
+            ),
             category: 'Unknown/manual review required',
             action: 'Review Playwright trace/screenshot/log.',
           });
-        } else if (test.outcome === 'expected') {
+        } else if (test.status === 'expected') {
           passing.passed += 1;
+        } else if (test.status === 'flaky') {
+          passing.flaky += 1;
         }
       }
     }
@@ -329,7 +337,7 @@ async function parsePlaywright(check) {
   }
   const data = JSON.parse(await readFile(file, 'utf8'));
   const failing = [];
-  const passing = { passed: 0 };
+  const passing = { passed: 0, flaky: 0 };
   walkPlaywrightSuites(data.suites || [], failing, passing);
   return { failing, passing };
 }
