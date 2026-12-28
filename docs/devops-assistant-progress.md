@@ -1412,3 +1412,11 @@ To recover (owner): sort the account out, then bring up `MongoDB` and `Redis` fi
 Also done: `scripts/test-audit.mjs` read `test.outcome`, which Playwright's JSON does not have (it uses `status`). Browser pass counts were 0, and pass-on-retry and `test.fail()` tests were listed as failures. Confirmed with a real Playwright run; the test fixture used the same made-up field and is corrected. Tooling only.
 
 Open: the 407 quarantined tests, Dependabot alerts, #1973 and #1969 item 1 (owner).
+
+**Outcome:** PR #1981 merged (`75bc5d384`, on `main`). Head `560b5aa`: all check runs success, 2 skipped, DeepSource statuses success; Codex completed with no findings; self re-read changed nothing.
+
+**Deploy: NOT VERIFIED**, because production was already down before the merge. One poll, not the usual 10-minute series; no revert (the outage predates the merge):
+
+```
+05:26:32 {"status":"error","code":404,"message":"Application not found","request_id":"_QwGNWUHTQCBgDePhePKzA"} HTTP 404
+```
