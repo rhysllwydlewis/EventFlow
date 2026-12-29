@@ -1420,3 +1420,19 @@ Open: the 407 quarantined tests, Dependabot alerts, #1973 and #1969 item 1 (owne
 ```
 05:26:32 {"status":"error","code":404,"message":"Application not found","request_id":"_QwGNWUHTQCBgDePhePKzA"} HTTP 404
 ```
+
+### 2026-12-29 — session 83
+
+Run lock clear. **Production is still down** (second day): `/`, `/api/ready` and `/deployment.json` return Railway's edge 404 "Application not found"; Railway (read-only) shows no deployment newer than the ones `REMOVED` on 27 December. Nothing changed in Railway; no new outage alert. Recovery steps are in the session 82 entry.
+
+**Merged PR #1984** (`b3fd3e647`): supplier dashboard toasts could go unread by screen readers, because the toast was hidden between messages and filled as it was shown, and nothing outside an open modal dialog can be heard. Toasts now go to a live region: `#sr-announcer`, or one inside the open dialog. This closes the toast item from session 80. Checked in headless Chromium, not with a real screen reader.
+
+Head `a789877`: 34 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 882 passed, 882 of 889 total / Tests: 50 skipped, 18121 passed, 18171 total". `npm run audit` (on `c6337d1`) -> "Nothing at high or above. Production dependencies pass." Codex completed on `c6337d1` with no findings; it did not see `a789877`. A separate agent's cold review of `c6337d1` raised the dialog gap that `a789877` fixes; `a789877` was self re-read only.
+
+**Deploy: NOT VERIFIED** — production was down before the merge, so no revert. 6 polls, 05:36:47-05:39:20 UTC (stopped short of 10 minutes: there is no service to come up). Final poll:
+
+```
+05:39:20 {"status":"error","code":404,"message":"Application not found","request_id":"ep8lhVq4QUmyhf8gFFmdQQ"} HTTP 404
+```
+
+Open: restoring production (owner), the 407 quarantined tests, Dependabot alerts and PRs (#1983 is new), #1973 and #1969 item 1 (owner).
