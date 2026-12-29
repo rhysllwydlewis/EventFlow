@@ -797,15 +797,29 @@
    * Notices: toast, announcements, confirmation dialog
    * ------------------------------------------------------------------ */
 
-  /** Announces a message to screen readers through the page's live region. */
+  let announceTimer = 0;
+  let announceQueue = [];
+
+  /**
+   * Announces a message to screen readers through the page's live region. The region is filled a
+   * moment after being emptied, so the same message twice running is still read, and messages that
+   * arrive together are read together instead of the last one replacing the others.
+   */
   function announce(message) {
     const region = byId('sr-announcer');
-    if (region) {
-      region.textContent = message;
-      window.setTimeout(() => {
+    if (!region) {
+      return;
+    }
+    announceQueue.push(message);
+    region.textContent = '';
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      region.textContent = announceQueue.join(' ');
+      announceQueue = [];
+      announceTimer = window.setTimeout(() => {
         region.textContent = '';
       }, 1000);
-    }
+    }, 100);
   }
 
   let toastTimer = 0;
@@ -820,13 +834,15 @@
     if (!node) {
       node = document.createElement('div');
       node.className = 'sdh-toast';
-      node.setAttribute('role', 'status');
       document.body.appendChild(node);
     }
     node.dataset.tone = type || 'info';
     node.textContent = text;
     node.hidden = false;
     showOnTop(node);
+    // The toast is not a live region itself: it is hidden between messages, and text put in as it
+    // appears is often not read.
+    announce(text);
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       node.hidden = true;
