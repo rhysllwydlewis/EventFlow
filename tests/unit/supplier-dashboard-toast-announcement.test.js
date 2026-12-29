@@ -31,10 +31,12 @@ const element = () => ({
 function load() {
   const announcer = element();
   const added = [];
+  const dialogs = [];
   const context = {
     window: { setTimeout, clearTimeout },
     document: {
       querySelector: () => added[0] || null,
+      querySelectorAll: () => dialogs.filter(dialog => dialog.open),
       createElement: element,
       body: { appendChild: node => added.push(node) },
     },
@@ -44,7 +46,18 @@ function load() {
   };
   vm.createContext(context);
   const api = vm.runInContext(`${notices}\n({ announce, toast });`, context);
-  return { ...api, region: () => announcer.textContent, shown: () => added };
+  const openDialog = () => {
+    const children = [];
+    const dialog = {
+      open: true,
+      children,
+      querySelector: () => children[0] || null,
+      appendChild: node => children.push(node),
+    };
+    dialogs.push(dialog);
+    return dialog;
+  };
+  return { ...api, openDialog, region: () => announcer.textContent, shown: () => added };
 }
 
 describe('supplier dashboard toast announcements', () => {
@@ -84,5 +97,24 @@ describe('supplier dashboard toast announcements', () => {
     expect(region()).toBe('Package deleted. Profile health: 80% complete');
     jest.advanceTimersByTime(1000);
     expect(region()).toBe('');
+  });
+
+  test('with a modal dialog open the message is read from a region inside it', () => {
+    const { toast, region, openDialog } = load();
+    const dialog = openDialog();
+    toast('Write a reply first.', 'error');
+    jest.advanceTimersByTime(100);
+    expect(dialog.children[0].textContent).toBe('Write a reply first.');
+    expect(dialog.children[0].attributes['aria-live']).toBe('polite');
+    expect(region()).toBe('');
+  });
+
+  test('a dialog that closes before the message is read hands it to the page region', () => {
+    const { toast, region, openDialog } = load();
+    const dialog = openDialog();
+    toast('Profile saved.', 'success');
+    dialog.open = false;
+    jest.advanceTimersByTime(100);
+    expect(region()).toBe('Profile saved.');
   });
 });
