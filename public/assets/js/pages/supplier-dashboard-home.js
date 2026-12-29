@@ -797,15 +797,53 @@
    * Notices: toast, announcements, confirmation dialog
    * ------------------------------------------------------------------ */
 
-  /** Announces a message to screen readers through the page's live region. */
+  let announceTimer = 0;
+  let announceQueue = [];
+
+  /**
+   * The live region that can be heard now. An open modal dialog makes the rest of the page inert,
+   * the page's own region included, so while one is open the message needs a region inside it.
+   */
+  function liveRegion() {
+    // Of two open dialogs the later one in the page is on top (the confirm dialog comes last).
+    const dialog = Array.from(document.querySelectorAll('dialog[open]')).pop();
+    if (!dialog) {
+      return byId('sr-announcer');
+    }
+    let region = dialog.querySelector(':scope > [data-sdh-announcer]');
+    if (!region) {
+      region = document.createElement('div');
+      region.className = 'sdh-sr';
+      region.setAttribute('data-sdh-announcer', '');
+      region.setAttribute('aria-live', 'polite');
+      region.setAttribute('aria-atomic', 'true');
+      dialog.appendChild(region);
+    }
+    return region;
+  }
+
+  /**
+   * Announces a message to screen readers. The region is filled a moment after being emptied, so
+   * the same message twice running is still read, and messages that arrive together are read
+   * together instead of the last one replacing the others.
+   */
   function announce(message) {
-    const region = byId('sr-announcer');
-    if (region) {
-      region.textContent = message;
-      window.setTimeout(() => {
+    const first = liveRegion();
+    if (!first) {
+      return;
+    }
+    announceQueue.push(message);
+    first.textContent = '';
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      // Asked again: the dialog may have closed, or another opened, since the message arrived.
+      const region = liveRegion() || first;
+      region.textContent = announceQueue.join(' ');
+      announceQueue = [];
+      announceTimer = window.setTimeout(() => {
         region.textContent = '';
       }, 1000);
-    }
+    }, 100);
   }
 
   let toastTimer = 0;
@@ -820,13 +858,15 @@
     if (!node) {
       node = document.createElement('div');
       node.className = 'sdh-toast';
-      node.setAttribute('role', 'status');
       document.body.appendChild(node);
     }
     node.dataset.tone = type || 'info';
     node.textContent = text;
     node.hidden = false;
     showOnTop(node);
+    // The toast is not a live region itself: it is hidden between messages, and text put in as it
+    // appears is often not read.
+    announce(text);
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       node.hidden = true;
