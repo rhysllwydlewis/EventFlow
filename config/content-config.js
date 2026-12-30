@@ -118,11 +118,15 @@ const contentConfig = {
  * @returns {Object} Flat object with all placeholder key-value pairs
  */
 function getPlaceholders() {
+  // Read the clock on every call: a server left running over New Year must not
+  // keep printing the year it started in.
+  const year = getCurrentYear().toString();
+
   return {
     ...getPolicyPlaceholders(),
     // Date placeholders
-    CURRENT_YEAR: contentConfig.dates.currentYear.toString(),
-    COPYRIGHT_YEAR: contentConfig.dates.copyrightYear.toString(),
+    CURRENT_YEAR: year,
+    COPYRIGHT_YEAR: year,
     LEGAL_LAST_UPDATED: contentConfig.dates.legalLastUpdated,
     LEGAL_EFFECTIVE_DATE: contentConfig.dates.legalEffectiveDate,
     SITEMAP_LAST_MOD: contentConfig.dates.sitemapLastMod,

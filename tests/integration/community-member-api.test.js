@@ -274,7 +274,11 @@ describe('community search', () => {
       { ...discussion, createdAt: '2019-01-01', lastActivityAt: '2019-02-01' },
     ]);
     const stale = await request(app).get('/api/v1/community/search?q=marquee');
-    mockDb.seed('community_discussions', [discussion]);
+    // Freshness is measured from today, so the "fresh" copy has to be dated today.
+    const today = new Date().toISOString();
+    mockDb.seed('community_discussions', [
+      { ...discussion, createdAt: today, lastActivityAt: today },
+    ]);
     const fresh = await request(app).get('/api/v1/community/search?q=marquee');
     expect(fresh.body.results[0].relevance).toBeGreaterThan(stale.body.results[0].relevance);
   });

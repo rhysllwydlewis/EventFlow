@@ -445,7 +445,7 @@ async function summaryScenarios() {
   const plan = {
     id: 'p1',
     name: 'Our wedding',
-    eventDate: '2027-06-19',
+    eventDate: '2099-06-19',
     guestCount: 80,
     budget: 5000,
     packages: ['pk1'],
@@ -655,7 +655,7 @@ async function openPage(server, { beforeScripts } = {}) {
 }
 
 const okMe = () => answer(200, { user: { id: 'u1', firstName: 'Ann', verified: true } });
-const wedding = { id: 'p1', name: 'Our wedding', eventDate: '2027-06-19', location: 'Bristol' };
+const wedding = { id: 'p1', name: 'Our wedding', eventDate: '2099-06-19', location: 'Bristol' };
 const plansReply = plans => () => answer(200, { plans, limit: 3 });
 
 async function pageScenarios() {
@@ -1378,7 +1378,7 @@ async function fixScenarios() {
   out.escapeOnDirtyForm.cleanPrevented = cleanEscape.defaultPrevented;
 
   /* ---- a deleted plan does not come back when the refresh after it fails ---- */
-  const hen = { id: 'p2', name: 'Hen weekend', eventDate: '2027-09-04', location: 'Bath' };
+  const hen = { id: 'p2', name: 'Hen weekend', eventDate: '2099-09-04', location: 'Bath' };
   let refreshFails = false;
   page = await openPage({
     me: okMe,
