@@ -527,7 +527,9 @@ async function getFileFromHandle(handle, filePath, requestPath, req) {
   }
 
   const authBucket = isAnonymousRequest(req) ? 'anon' : 'auth';
-  const cacheKey = `${filePath}:${configMtime}:${policyMetadataMtime}:${authBucket}`;
+  // The year is baked into the cached page, so it is part of the key.
+  const year = new Date().getFullYear();
+  const cacheKey = `${filePath}:${configMtime}:${policyMetadataMtime}:${authBucket}:${year}`;
 
   if (cachingEnabled && templateCache.has(cacheKey)) {
     const cached = templateCache.get(cacheKey);

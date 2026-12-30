@@ -95,7 +95,8 @@ test('cashout enrichment keeps existing response fields and adds safety summarie
         userId: 'user_1',
         status: 'active',
         cashoutIdentityStatus: 'verified',
-        cashoutIdentityVerifiedAt: '2026-07-01T12:00:00.000Z',
+        // enrichCashout reads the real clock, so a fixed date would age past the limit.
+        cashoutIdentityVerifiedAt: new Date().toISOString(),
         cashoutIdentityEmailSnapshot: 'partner@example.com',
       },
     ],

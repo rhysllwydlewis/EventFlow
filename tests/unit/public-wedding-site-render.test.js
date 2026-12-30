@@ -34,10 +34,10 @@ describe('public wedding website renderer', () => {
           json: async () => ({
             website: {
               coupleNames: 'Jamie & Taylor',
-              eventDate: '2027-08-22',
+              eventDate: '2099-08-22',
               ceremonyVenueName: 'Rosewood Hall',
               ceremonyVenueAddress: 'York',
-              rsvpDeadline: '2027-08-01',
+              rsvpDeadline: '2099-08-01',
               arrivalTime: '12:30',
               ceremonyTime: '13:00',
               coverImageUrl: 'data:image/png;base64,aaaa',

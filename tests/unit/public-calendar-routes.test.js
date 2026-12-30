@@ -115,8 +115,8 @@ const NON_PUBLISHER_SUPPLIER_DOC = {
 const SAMPLE_EVENT = {
   id: 'pce_event1',
   title: 'Spring Wedding Fayre',
-  startDate: '2027-03-01T10:00:00.000Z',
-  endDate: '2027-03-01T17:00:00.000Z',
+  startDate: '2099-03-01T10:00:00.000Z',
+  endDate: '2099-03-01T17:00:00.000Z',
   location: 'Manchester',
   category: 'Wedding Fayre',
   description: 'A big wedding fayre',
@@ -284,7 +284,7 @@ describe('POST /api/public-calendar/events', () => {
   let app;
   const validBody = {
     title: 'Test Event',
-    startDate: '2027-06-01T10:00:00Z',
+    startDate: '2099-06-01T10:00:00Z',
     location: 'London',
     category: 'Wedding Fayre',
   };
@@ -338,7 +338,7 @@ describe('POST /api/public-calendar/events', () => {
 
   it('returns 400 when title is missing', async () => {
     const res = await withAuth(
-      request(app).post('/api/public-calendar/events').send({ startDate: '2027-06-01' }),
+      request(app).post('/api/public-calendar/events').send({ startDate: '2099-06-01' }),
       PUBLISHER_SUPPLIER_USER
     );
     expect(res.status).toBe(400);
@@ -427,7 +427,7 @@ describe('PUT /api/public-calendar/events/:id — ownership', () => {
     const res = await withAuth(
       request(app)
         .put('/api/public-calendar/events/pce_missing')
-        .send({ title: 'x', startDate: '2027-01-01' }),
+        .send({ title: 'x', startDate: '2099-01-01' }),
       PUBLISHER_SUPPLIER_USER
     );
     expect(res.status).toBe(404);
@@ -667,10 +667,10 @@ describe('GET /api/public-calendar/events — case-insensitive category filter',
 
 describe('GET /api/public-calendar/events — bare-date filter is timezone-safe', () => {
   let app;
-  // An event starting at UTC midnight on 2027-03-01.
-  const eventOnDay = { ...SAMPLE_EVENT, id: 'pce_day', startDate: '2027-03-01T00:00:00.000Z' };
+  // An event starting at UTC midnight on 2099-03-01.
+  const eventOnDay = { ...SAMPLE_EVENT, id: 'pce_day', startDate: '2099-03-01T00:00:00.000Z' };
   // An event starting the day before.
-  const eventBefore = { ...SAMPLE_EVENT, id: 'pce_before', startDate: '2027-02-28T23:59:59.000Z' };
+  const eventBefore = { ...SAMPLE_EVENT, id: 'pce_before', startDate: '2099-02-28T23:59:59.000Z' };
 
   beforeEach(() => {
     app = buildApp();
@@ -678,14 +678,14 @@ describe('GET /api/public-calendar/events — bare-date filter is timezone-safe'
   });
 
   it('includes event on the start date when filtering with a bare date', async () => {
-    const res = await request(app).get('/api/public-calendar/events?startDate=2027-03-01');
+    const res = await request(app).get('/api/public-calendar/events?startDate=2099-03-01');
     expect(res.status).toBe(200);
     expect(res.body.events.map(e => e.id)).toContain('pce_day');
     expect(res.body.events.map(e => e.id)).not.toContain('pce_before');
   });
 
   it('excludes events after the end date when filtering with a bare date', async () => {
-    const res = await request(app).get('/api/public-calendar/events?endDate=2027-02-28');
+    const res = await request(app).get('/api/public-calendar/events?endDate=2099-02-28');
     expect(res.status).toBe(200);
     expect(res.body.events.map(e => e.id)).toContain('pce_before');
     expect(res.body.events.map(e => e.id)).not.toContain('pce_day');
@@ -705,7 +705,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'XSS Event',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         imageUrl: 'javascript:alert(1)',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -720,7 +720,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Data Event',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         imageUrl: 'data:text/html,<script>alert(1)</script>',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -735,7 +735,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'XSS Ext',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         externalUrl: 'javascript:void(0)',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -751,7 +751,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Good Image',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         imageUrl: 'https://example.com/image.jpg',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -765,7 +765,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Good Ext',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         externalUrl: 'http://example.com/booking',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -779,7 +779,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'No Image',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         imageUrl: '',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -793,7 +793,7 @@ describe('POST /api/public-calendar/events — URL validation', () => {
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Cat Test',
-        startDate: '2027-06-01T10:00:00Z',
+        startDate: '2099-06-01T10:00:00Z',
         category: 'Wedding Fayre',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -918,7 +918,7 @@ describe('Public calendar lifecycle, richer fields, export and publishing reques
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Venue Tour Evening',
-        startDate: '2027-07-01T18:00:00Z',
+        startDate: '2099-07-01T18:00:00Z',
         eventType: 'Venue Tour',
         priceType: 'free',
         bookingRequired: true,
@@ -944,7 +944,7 @@ describe('Public calendar lifecycle, richer fields, export and publishing reques
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Approval Needed',
-        startDate: '2027-07-01T18:00:00Z',
+        startDate: '2099-07-01T18:00:00Z',
         status: 'published',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -959,8 +959,8 @@ describe('Public calendar lifecycle, richer fields, export and publishing reques
     const res = await withAuth(
       request(app).post('/api/public-calendar/events').send({
         title: 'Bad Event',
-        startDate: '2027-07-02T18:00:00Z',
-        endDate: '2027-07-01T18:00:00Z',
+        startDate: '2099-07-02T18:00:00Z',
+        endDate: '2099-07-01T18:00:00Z',
         externalBookingUrl: 'data:text/html,bad',
       }),
       PUBLISHER_SUPPLIER_USER
@@ -1069,7 +1069,7 @@ describe('Public calendar regression fixes', () => {
         {
           ...SAMPLE_EVENT,
           id: 'pce_future_no_end',
-          startDate: '2027-01-01T10:00:00.000Z',
+          startDate: '2099-01-01T10:00:00.000Z',
           endDate: '',
           status: 'published',
         },
@@ -1098,7 +1098,7 @@ describe('Public calendar regression fixes', () => {
     const res = await withAuth(
       request(app)
         .put(`/api/public-calendar/events/${SAMPLE_EVENT.id}`)
-        .send({ startDate: '2027-03-02T10:00:00.000Z' }),
+        .send({ startDate: '2099-03-02T10:00:00.000Z' }),
       PUBLISHER_SUPPLIER_USER
     );
     expect(res.status).toBe(400);
