@@ -39,12 +39,13 @@ describe('footer copyright year', () => {
     expect(newYear.content).toContain('2025-2027 2027');
   });
 
-  test('no public page hardcodes the end of the copyright range', () => {
+  test('no public page hardcodes a copyright year', () => {
     const hardcoded = fs
       .readdirSync(PUBLIC_DIR, { recursive: true })
       .filter(name => String(name).endsWith('.html'))
       .filter(name =>
-        /(©|&copy;)\s*2025\s*(-|–|&ndash;)\s*\d{4}/.test(
+        // Catches "© 2027" and "© 2025–2027"; "© 2025–{{CURRENT_YEAR}}" is fine.
+        /(©|&copy;)\s*(\d{4}\s*(-|–|&ndash;)\s*)?\d{4}(?!\d|\s*(-|–|&ndash;))/.test(
           fs.readFileSync(path.join(PUBLIC_DIR, String(name)), 'utf8')
         )
       );

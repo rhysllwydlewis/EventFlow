@@ -46,7 +46,7 @@ test.describe('Wedding website smoke coverage', () => {
         body: JSON.stringify({
           website: {
             coupleNames: 'Alex & Sam',
-            eventDate: '2027-09-10',
+            eventDate: '2099-09-10',
             ceremonyVenueName: 'Hilltop House',
             ceremonyTime: '2:00pm',
             rsvpEnabled: true,
