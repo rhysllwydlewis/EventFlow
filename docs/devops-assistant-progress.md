@@ -1436,3 +1436,27 @@ Head `a789877`: 34 check runs success, 3 skipped, 4 DeepSource statuses success.
 ```
 
 Open: restoring production (owner), the 407 quarantined tests, Dependabot alerts and PRs (#1983 is new), #1973 and #1969 item 1 (owner).
+
+### 2026-12-30 — session 84
+
+Run lock clear. **Production is still down** (third day): Railway's edge 404 "Application not found"; Railway (read-only) shows every production service offline and no deployment since the ones `REMOVED` on 27 December. Nothing changed in Railway. Recovery steps are in the session 82 entry.
+
+**Merged PR #1986** (`66dc703`): two problems due on 1 January. With the clock moved forward the Jest suite failed (one test on 2 January 2027, 12 in five files by 2029) because fixtures used fixed dates as "future" or "recent". Five pages hardcoded "2025–2026" in the footer, and `{{CURRENT_YEAR}}` itself was read at server start and then held in the production template cache.
+
+Head `fa0a5c5`: 35 check runs success, 3 skipped, 4 DeepSource statuses success. `npm test` -> "Test Suites: 7 skipped, 883 passed, 883 of 890 total / Tests: 50 skipped, 18123 passed, 18173 total". The same totals passed under `faketime` at 2027-01-02 and 2029-01-10 (on `e16d173`). `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `e16d173` with no findings; it did not see `fa0a5c5`. A separate agent's cold review of `e16d173` found the admin-settings year, a browser fixture and a narrow guard test, fixed in `fa0a5c5` (self re-read only).
+
+Changed: application code (`config/content-config.js`, `utils/template-renderer.js`), six public HTML pages, tests. No dependencies.
+
+**Deploy: NOT VERIFIED** — production was down before the merge, so no revert. 22 polls, 05:57:49-06:06:00 UTC, all 404. Final poll:
+
+```
+06:06:00 {"status":"error","code":404,"message":"Application not found","request_id":"gCkpQYp_Qk2gCQEbc9o55Q"} HTTP 404
+```
+
+Open:
+
+- **Owner, urgent:** `pricing.html`, `supplier/subscription.html` and `checkout.js` say Early Access ends 31 December 2026. The offer is switched on by a flag, not the date, so it will still be shown afterwards. Extend or remove (bump `checkout.js?v=` if edited).
+- Percent-encoded URLs (`/%63heckout.html`, `/index%2Ehtml`) skip `utils/template-renderer.js` and are served by `express.static` with raw `{{...}}` placeholders. Minor; no link produces them.
+- `routes/plans-legacy.js` and `middleware/legacyApiDeprecation.js` send `Sunset` dates of 1 January 2027 and 31 December 2026. Headers only; nothing stops working.
+- To look for expiring tests again: `FAKETIME_DONT_FAKE_MONOTONIC=1 faketime '<date>' npx jest --coverage=false` (`apt-get install faketime`). Browser specs were not run this way.
+- Unchanged: the 407 quarantined tests, Dependabot alerts and PRs, #1973 and #1969 item 1 (owner).
