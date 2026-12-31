@@ -588,7 +588,7 @@ export PEXELS_DEBUG=true
 
 - [Pexels API Documentation](https://www.pexels.com/api/documentation/)
 - [Main Integration Guide](./PEXELS_INTEGRATION.md)
-- [Deep Dive Analysis](./PEXELS_API_ANALYSIS.md)
+- [Deep Dive Analysis](../history/PEXELS_API_ANALYSIS.md)
 
 ### Endpoints
 

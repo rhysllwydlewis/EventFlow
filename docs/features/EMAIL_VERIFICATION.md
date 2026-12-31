@@ -14,7 +14,7 @@
 - ✅ Comprehensive logging for debugging
 - ✅ 92% code coverage with 47+ tests
 
-**See:** [`docs/TOKEN_SECURITY.md`](docs/TOKEN_SECURITY.md) for detailed JWT implementation and security information.
+**See:** [`docs/TOKEN_SECURITY.md`](../TOKEN_SECURITY.md) for detailed JWT implementation and security information.
 
 ---
 

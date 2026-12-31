@@ -471,7 +471,7 @@ For issues or questions:
 
 - [Security Model](./SECURITY.md) - Security architecture and threat model
 - [README.md](../README.md) - General setup and deployment
-- [Deployment Guide](../DEPLOYMENT_GUIDE.md) - Production deployment
+- [Deployment Guide](../.github/docs/DEPLOYMENT_GUIDE.md) - Production deployment
 
 ---
 

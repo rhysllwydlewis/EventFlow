@@ -178,7 +178,7 @@ npm run test:integration
 npm test -- --coverage
 ```
 
-For more details, see [TESTING.md](TESTING.md).
+For more details, see [TESTING.md](docs/testing/TESTING.md).
 
 ## Submitting Changes
 

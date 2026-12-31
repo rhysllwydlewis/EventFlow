@@ -21,13 +21,13 @@ We've refactored the supplier dashboard (`dashboard-supplier.html`) to remove in
 
 ### Documentation (Read These!)
 
-1. **[CSS Class System Guide](docs/CSS_CLASS_SYSTEM.md)** 📘
+1. **[CSS Class System Guide](../CSS_CLASS_SYSTEM.md)** 📘
    - Complete reference for all new CSS classes
    - Naming conventions and best practices
    - Usage examples and migration guide
    - **Start here to understand the new system**
 
-2. **[Production Monitoring Guide](docs/PRODUCTION_MONITORING.md)** 🔍
+2. **[Production Monitoring Guide](../PRODUCTION_MONITORING.md)** 🔍
    - What to monitor after deployment
    - How to troubleshoot issues
    - 48-hour monitoring checklist
@@ -41,12 +41,12 @@ We've refactored the supplier dashboard (`dashboard-supplier.html`) to remove in
 
 ### Configuration Files
 
-4. **[.stylelintrc.json](.stylelintrc.json)** ⚙️
+4. **[.stylelintrc.json](../../.stylelintrc.json)** ⚙️
    - CSS linting configuration (optional)
    - Requires: `npm install --save-dev stylelint stylelint-config-standard`
    - Ready to use with pre-commit hooks
 
-5. **[Validation Script](scripts/validate-dashboard-changes.sh)** 🧪
+5. **[Validation Script](../../scripts/validate-dashboard-changes.sh)** 🧪
    - Automated pre-deployment validation
    - 16 critical checks
    - Run with: `bash scripts/validate-dashboard-changes.sh`
@@ -189,8 +189,8 @@ element.style.display = 'block';
 
 ### Internal Documentation
 
-- [CSS Class System Guide](docs/CSS_CLASS_SYSTEM.md) - Complete reference
-- [Production Monitoring Guide](docs/PRODUCTION_MONITORING.md) - Operations guide
+- [CSS Class System Guide](../CSS_CLASS_SYSTEM.md) - Complete reference
+- [Production Monitoring Guide](../PRODUCTION_MONITORING.md) - Operations guide
 - [Pre-Deployment Checklist](PRE_DEPLOYMENT_CHECKLIST.md) - Quality assurance
 
 ### External Resources
@@ -231,14 +231,14 @@ element.style.display = 'block';
 
 ### Questions?
 
-1. Check the [CSS Class System Guide](docs/CSS_CLASS_SYSTEM.md)
+1. Check the [CSS Class System Guide](../CSS_CLASS_SYSTEM.md)
 2. Review the [FAQ](#-faq) section above
 3. Ask in #frontend Slack channel
 4. Create GitHub issue with label `css-architecture`
 
 ### Issues?
 
-1. Check the [Production Monitoring Guide](docs/PRODUCTION_MONITORING.md)
+1. Check the [Production Monitoring Guide](../PRODUCTION_MONITORING.md)
 2. Follow troubleshooting steps
 3. Escalate if critical (see guide)
 4. Document in GitHub issues

@@ -179,4 +179,4 @@ After deployment, run these checks:
    - "Host: <your-cluster>.mongodb.net"
    - No connection errors
 
-See [docs/MONGODB_VERIFICATION.md](./docs/MONGODB_VERIFICATION.md) for detailed verification guide.
+See [docs/MONGODB_VERIFICATION.md](../MONGODB_VERIFICATION.md) for detailed verification guide.
