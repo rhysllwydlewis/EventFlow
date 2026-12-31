@@ -1460,3 +1460,25 @@ Open:
 - `routes/plans-legacy.js` and `middleware/legacyApiDeprecation.js` send `Sunset` dates of 1 January 2027 and 31 December 2026. Headers only; nothing stops working.
 - To look for expiring tests again: `FAKETIME_DONT_FAKE_MONOTONIC=1 faketime '<date>' npx jest --coverage=false` (`apt-get install faketime`). Browser specs were not run this way.
 - Unchanged: the 407 quarantined tests, Dependabot alerts and PRs, #1973 and #1969 item 1 (owner).
+
+### 2026-12-31 — session 85
+
+Run lock clear. **Production is still down** (fourth day): Railway's edge 404 "Application not found". Nothing changed in Railway; no new outage alert. Recovery steps are in the session 82 entry.
+
+**Merged PR #1990** (`a3e4b86`, on `main`): page guards could be skipped by spelling the address differently (`//admin-users.html`, `/%61dmin-users.html`, a `#fragment`, an absolute-form target), and by `/gallery.html`, `/support.html`, `/partner/dashboard.html`, `/admin/community` and `/dashboard-customer`. Page shells only; data stayed behind the APIs. Also `ws` 8.23.4 and `js-yaml` 4.3.3, as `npm run audit` had started failing on `main`.
+
+Head `4324b11`: 43 check runs success, 7 skipped. `npm test` -> "Test Suites: 7 skipped, 884 passed, 884 of 891 total / Tests: 50 skipped, 18160 passed, 18210 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `f3c58cc` with no findings; it did not see the later commits. A separate agent's cold review of `f3c58cc` found that the first fix was incomplete (fixed in `05ce126`); a second agent probed `05ce126` and found nothing new; `4324b11` was self re-read only.
+
+**Deploy: NOT VERIFIED** — production was down before the merge, so no revert. 22 polls of `/api/ready` from 06:03:45 UTC, all 404. Final poll:
+
+```
+06:11:34 {"status":"error","code":404,"message":"Application not found","request_id":"ZuyQ6_TSTj6Q4uWJO8poTA"} HTTP 404
+```
+
+Open:
+
+- **Owner, due today:** Early Access text says it ends 31 December 2026 and is shown by a flag, not the date (#1988). Extend or remove.
+- **Owner:** this routine's environment sets `MONGODB_URI` to the Railway database, so a locally started server tries to connect to live data. Remove it from the environment. Until then start local servers and tests with `env -u MONGODB_URI`. This session's early local runs had it set; the one log checked shows the connection failing, and nothing was written.
+- Still served without a server-side login (older, not changed): `/supplier/subscription`, `/supplier/profile-customization`, `/supplier/marketplace-new-listing` (client-side guard only), and the `/dashboard` redirect stub.
+- `e2e/gallery-page.spec.js` and `support-page-ticket.spec.js` open the `.html` forms with a mock cookie: fine in static mode, would be sent to login in full mode.
+- Unchanged: production down (#1980), the 407 quarantined tests, Dependabot PRs, #1973 and #1969 item 1 (owner).
