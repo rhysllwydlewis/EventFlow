@@ -29,7 +29,7 @@ function adminPageProtectionMiddleware() {
   return (req, res, next) => {
     // Check if requesting an admin page (using allowlist for security)
     // Express routes ignore case and a trailing slash, so the guard has to as well.
-    if (GUARDED_PATHS.has(req.path.toLowerCase().replace(/\/+$/, ''))) {
+    if (GUARDED_PATHS.has(req.path.toLowerCase().replace(/\/$/, ''))) {
       const user = getUserFromCookie(req);
 
       // Not authenticated - redirect to auth with reason notice
