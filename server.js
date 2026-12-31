@@ -695,12 +695,13 @@ app.get('/supplier/:page.html', (req, res) => {
   res.redirect(301, `/supplier/${req.params.page}${qs}`);
 });
 
-// Dashboard role pages — redirect old .html paths to clean role-based routes
-app.get('/dashboard-customer.html', (req, res) => {
+// Dashboard role pages — redirect the file names to the guarded role-based routes.
+// Without .html too: the template middleware would otherwise append it.
+app.get(['/dashboard-customer', '/dashboard-customer.html'], (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(301, `/dashboard/customer${qs}`);
 });
-app.get('/dashboard-supplier.html', (req, res) => {
+app.get(['/dashboard-supplier', '/dashboard-supplier.html'], (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(301, `/dashboard/supplier${qs}`);
 });

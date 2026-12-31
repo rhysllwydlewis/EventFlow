@@ -43,21 +43,25 @@ function canonicalHtmlPathMiddleware({ root }) {
       return next();
     }
 
-    const queryStart = req.url.indexOf('?');
-    const rawPath = queryStart === -1 ? req.url : req.url.slice(0, queryStart);
+    // req.path is the parse the guards and express.static use: it drops a #fragment
+    // and the scheme://host of an absolute-form target, so splitting req.url on `?`
+    // would look up a different path from the one they end up serving.
     let decodedPath;
     try {
-      decodedPath = decodeURIComponent(rawPath);
+      decodedPath = decodeURIComponent(req.path);
     } catch {
       return next(); // Malformed encoding names no file
     }
 
     const pagePath = path.posix.normalize(decodedPath);
-    if (pagePath === rawPath || !pagePath.startsWith('/') || !servesHtmlPage(root, pagePath)) {
+    const isPlain = pagePath === req.path && !req.url.includes('#') && req.url.startsWith(req.path);
+    if (isPlain || !pagePath.startsWith('/') || !servesHtmlPage(root, pagePath)) {
       return next();
     }
 
-    req.url = encodeURI(pagePath) + (queryStart === -1 ? '' : req.url.slice(queryStart));
+    const queryStart = req.url.indexOf('?');
+    req.url =
+      encodeURI(pagePath) + (queryStart === -1 ? '' : req.url.slice(queryStart).split('#')[0]);
     // Guards build their login `?redirect=` from originalUrl. Left as sent, a value
     // such as //other.host/../plan would be carried into it.
     req.originalUrl = req.url;

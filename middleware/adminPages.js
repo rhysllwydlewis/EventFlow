@@ -16,6 +16,10 @@ const { getAdminPagesAllowlist } = require('../config/adminRegistry');
 // Add new pages to config/adminRegistry.js — do NOT edit this list directly.
 const ADMIN_PAGES = getAdminPagesAllowlist();
 
+// Other addresses an admin page is routed at, with no file of their own.
+const ADMIN_PAGE_ALIASES = ['/admin/community'];
+const GUARDED_PATHS = new Set([...ADMIN_PAGES, ...ADMIN_PAGE_ALIASES]);
+
 /**
  * Admin HTML Page Protection Middleware
  * Checks authentication and authorization for admin pages
@@ -24,7 +28,8 @@ const ADMIN_PAGES = getAdminPagesAllowlist();
 function adminPageProtectionMiddleware() {
   return (req, res, next) => {
     // Check if requesting an admin page (using allowlist for security)
-    if (ADMIN_PAGES.includes(req.path)) {
+    // Express routes ignore case and a trailing slash, so the guard has to as well.
+    if (GUARDED_PATHS.has(req.path.toLowerCase().replace(/\/+$/, ''))) {
       const user = getUserFromCookie(req);
 
       // Not authenticated - redirect to auth with reason notice

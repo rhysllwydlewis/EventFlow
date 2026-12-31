@@ -10,6 +10,7 @@ const http = require('http');
 const path = require('path');
 const express = require('express');
 const { canonicalHtmlPathMiddleware } = require('../../middleware/canonicalHtmlPath');
+const { adminPageProtectionMiddleware } = require('../../middleware/adminPages');
 
 const root = path.join(__dirname, '../../public');
 
@@ -54,6 +55,13 @@ describe('canonicalHtmlPathMiddleware', () => {
     ['/partner//dashboard.html', '/partner/dashboard.html'],
     ['//gallery?type=supplier&id=a%2Fb', '/gallery?type=supplier&id=a%2Fb'],
     ['//other.host/../plan', '/plan'],
+    ['//admin-users.html#', '/admin-users.html'],
+    ['/%61dmin-users.html#', '/admin-users.html'],
+    ['/admin-users.html#', '/admin-users.html'],
+    ['/\\admin-users.html#', '/admin-users.html'],
+    ['http://x/%61dmin-users.html', '/admin-users.html'],
+    ['http://x/plan', '/plan'],
+    ['//plan?a=1#frag', '/plan?a=1'],
   ])('reads %s as %s', async (sent, expected) => {
     await expect(seenAs(sent)).resolves.toEqual({ url: expected, originalUrl: expected });
   });
@@ -92,4 +100,27 @@ describe('canonicalHtmlPathMiddleware', () => {
       expect(list).toContain(`'${page}'`);
     }
   );
+});
+
+describe('admin page guard', () => {
+  function redirectFor(requestPath) {
+    const res = { redirect: jest.fn() };
+    const req = { path: requestPath, cookies: {}, ip: '::1', get: () => '' };
+    adminPageProtectionMiddleware()(req, res, () => {});
+    return res.redirect.mock.calls.length > 0;
+  }
+
+  it.each([
+    '/admin/community',
+    '/ADMIN/COMMUNITY/',
+    '/admin-community/',
+    '/Admin-Community',
+    '/admin-users',
+  ])('asks for a login at %s', requestPath => {
+    expect(redirectFor(requestPath)).toBe(true);
+  });
+
+  it('lets an ordinary page through', () => {
+    expect(redirectFor('/pricing')).toBe(false);
+  });
 });
