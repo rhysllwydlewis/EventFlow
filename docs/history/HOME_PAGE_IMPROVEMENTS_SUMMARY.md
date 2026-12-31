@@ -243,9 +243,9 @@ Features used:
 
 ## Related Documentation
 
-- [PEXELS_INTEGRATION.md](PEXELS_INTEGRATION.md) - Pexels API integration guide
+- [PEXELS_INTEGRATION.md](../features/PEXELS_INTEGRATION.md) - Pexels API integration guide
 - [HOMEPAGE_PRODUCTION_FIXES.md](HOMEPAGE_PRODUCTION_FIXES.md) - Previous homepage fixes
-- [ADMIN_GUIDE.md](ADMIN_GUIDE.md) - Admin features documentation
+- [ADMIN_GUIDE.md](../guides/ADMIN_GUIDE.md) - Admin features documentation
 
 ## Support
 

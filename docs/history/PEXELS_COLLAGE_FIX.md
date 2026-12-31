@@ -230,8 +230,8 @@ The fix uses standard DOM APIs:
 
 ## Related Documentation
 
-- [PEXELS_INTEGRATION.md](./PEXELS_INTEGRATION.md) - Pexels API integration guide
-- [PEXELS_ADVANCED_FEATURES.md](./PEXELS_ADVANCED_FEATURES.md) - Advanced Pexels features
+- [PEXELS_INTEGRATION.md](../features/PEXELS_INTEGRATION.md) - Pexels API integration guide
+- [PEXELS_ADVANCED_FEATURES.md](../features/PEXELS_ADVANCED_FEATURES.md) - Advanced Pexels features
 - [HOME_PAGE_IMPROVEMENTS_SUMMARY.md](./HOME_PAGE_IMPROVEMENTS_SUMMARY.md) - Homepage enhancements
 
 ## Future Enhancements

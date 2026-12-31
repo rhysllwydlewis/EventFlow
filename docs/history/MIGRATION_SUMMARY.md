@@ -208,9 +208,9 @@ All templates in `/email-templates/` directory:
 
 ## Documentation References
 
-- **Setup Guide**: [POSTMARK_SETUP.md](./POSTMARK_SETUP.md)
-- **Environment**: [.env.example](./.env.example)
-- **Main README**: [README.md](./README.md)
+- **Setup Guide**: [POSTMARK_SETUP.md](../guides/POSTMARK_SETUP.md)
+- **Environment**: [.env.example](../../.env.example)
+- **Main README**: [README.md](../../README.md)
 
 ## Migration Complete
 

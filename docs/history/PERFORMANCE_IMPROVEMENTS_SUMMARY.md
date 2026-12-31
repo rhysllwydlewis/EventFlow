@@ -159,10 +159,10 @@ curl http://localhost:3000/api/performance
 
 ## 📚 Documentation Links
 
-- [MongoDB Migration Plan](docs/mongodb-migration.md)
-- [Performance Testing Guide](docs/PERFORMANCE_TESTING.md)
-- [QA Checklist](docs/QA_CHECKLIST.md)
-- [README Performance Section](README.md#-performance)
+- [MongoDB Migration Plan](../mongodb-migration.md)
+- [Performance Testing Guide](../PERFORMANCE_TESTING.md)
+- [QA Checklist](../QA_CHECKLIST.md)
+- [README Performance Section](../../README.md#-performance)
 
 ## ✅ Acceptance Criteria Met
 

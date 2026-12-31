@@ -635,8 +635,8 @@ Successfully completed comprehensive deep dive into Pexels API integration with 
 
 - [PEXELS_API_ANALYSIS.md](./PEXELS_API_ANALYSIS.md) - Analysis & validation
 - [PEXELS_DEEP_DIVE_SUMMARY.md](./PEXELS_DEEP_DIVE_SUMMARY.md) - Phase 1 summary
-- [PEXELS_ADVANCED_FEATURES.md](./PEXELS_ADVANCED_FEATURES.md) - Phase 2 guide
-- [PEXELS_INTEGRATION.md](./PEXELS_INTEGRATION.md) - Main integration guide
+- [PEXELS_ADVANCED_FEATURES.md](../features/PEXELS_ADVANCED_FEATURES.md) - Phase 2 guide
+- [PEXELS_INTEGRATION.md](../features/PEXELS_INTEGRATION.md) - Main integration guide
 
 ### API Endpoints
 
