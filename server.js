@@ -83,6 +83,7 @@ const { apiCacheControlMiddleware, staticCachingMiddleware } = require('./middle
 const { emailAssetsCrossOrigin } = require('./middleware/emailAssets');
 const { noindexMiddleware } = require('./middleware/seo');
 const { adminPageProtectionMiddleware } = require('./middleware/adminPages');
+const { canonicalHtmlPathMiddleware } = require('./middleware/canonicalHtmlPath');
 const { apiLimiter, apiDocsLimiter } = require('./middleware/rateLimits');
 const { legacyApiDeprecation } = require('./middleware/legacyApiDeprecation');
 
@@ -339,6 +340,9 @@ if (shouldTrustProxy) {
 
 app.disable('x-powered-by');
 
+// Must run before anything that reads the request path, page guards above all.
+app.use(canonicalHtmlPathMiddleware({ root: path.join(__dirname, 'public') }));
+
 // Apply security middleware
 app.use(security.configureHTTPSRedirect(isProduction));
 app.use(security.configureHelmet(isProduction));
@@ -517,6 +521,11 @@ const canonicalPages = [
   'public-calendar',
   'suppliers',
   'marketplace',
+  // Signed-in pages: the guards below match only the clean URL, so the .html
+  // form has to redirect there rather than fall through to the static files.
+  'gallery',
+  'support',
+  'partner/dashboard',
 ];
 
 canonicalPages.forEach(page => {
@@ -686,12 +695,13 @@ app.get('/supplier/:page.html', (req, res) => {
   res.redirect(301, `/supplier/${req.params.page}${qs}`);
 });
 
-// Dashboard role pages — redirect old .html paths to clean role-based routes
-app.get('/dashboard-customer.html', (req, res) => {
+// Dashboard role pages — redirect the file names to the guarded role-based routes.
+// Without .html too: the template middleware would otherwise append it.
+app.get(['/dashboard-customer', '/dashboard-customer.html'], (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(301, `/dashboard/customer${qs}`);
 });
-app.get('/dashboard-supplier.html', (req, res) => {
+app.get(['/dashboard-supplier', '/dashboard-supplier.html'], (req, res) => {
   const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(301, `/dashboard/supplier${qs}`);
 });
