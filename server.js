@@ -83,6 +83,7 @@ const { apiCacheControlMiddleware, staticCachingMiddleware } = require('./middle
 const { emailAssetsCrossOrigin } = require('./middleware/emailAssets');
 const { noindexMiddleware } = require('./middleware/seo');
 const { adminPageProtectionMiddleware } = require('./middleware/adminPages');
+const { canonicalHtmlPathMiddleware } = require('./middleware/canonicalHtmlPath');
 const { apiLimiter, apiDocsLimiter } = require('./middleware/rateLimits');
 const { legacyApiDeprecation } = require('./middleware/legacyApiDeprecation');
 
@@ -339,6 +340,9 @@ if (shouldTrustProxy) {
 
 app.disable('x-powered-by');
 
+// Must run before anything that reads the request path, page guards above all.
+app.use(canonicalHtmlPathMiddleware({ root: path.join(__dirname, 'public') }));
+
 // Apply security middleware
 app.use(security.configureHTTPSRedirect(isProduction));
 app.use(security.configureHelmet(isProduction));
@@ -517,6 +521,11 @@ const canonicalPages = [
   'public-calendar',
   'suppliers',
   'marketplace',
+  // Signed-in pages: the guards below match only the clean URL, so the .html
+  // form has to redirect there rather than fall through to the static files.
+  'gallery',
+  'support',
+  'partner/dashboard',
 ];
 
 canonicalPages.forEach(page => {
