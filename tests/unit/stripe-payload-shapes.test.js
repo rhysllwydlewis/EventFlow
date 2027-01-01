@@ -131,6 +131,16 @@ describe('invoice events that must not take access away or grant it', () => {
     expect(updatesTo('sub-1').currentPeriodEnd).toBe(END_ISO);
   });
 
+  it('ignores a credit for unused time that reaches past the new period', async () => {
+    const credit = { ...line(START, END + 1000000), amount: -15000 };
+
+    await handlers.handleInvoicePaymentSucceeded(
+      invoice({ lines: { data: [credit, line(START, END)] } })
+    );
+
+    expect(updatesTo('sub-1').currentPeriodEnd).toBe(END_ISO);
+  });
+
   it('does not move the period back when an old invoice is paid late', async () => {
     storedAs({ currentPeriodEnd: END_ISO });
 

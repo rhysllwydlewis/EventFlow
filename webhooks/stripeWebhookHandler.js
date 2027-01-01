@@ -223,10 +223,11 @@ async function handleInvoicePaymentSucceeded(invoice) {
   }
 
   // Update billing dates from the line reaching furthest: after a plan change
-  // the proration lines for the old period come first. Never move backwards, so
-  // an old invoice paid late cannot end a newer period.
+  // the proration lines for the old period come first, and a credit for unused
+  // time can reach past the new period. Never move backwards, so an old invoice
+  // paid late cannot end a newer period.
   const [latest] = invoice.lines.data
-    .filter(line => line.period)
+    .filter(line => line.period && !(line.amount < 0))
     .sort((a, b) => b.period.end - a.period.end);
   const storedEnd = Date.parse(subscription.currentPeriodEnd) || 0;
   if (latest && latest.period.end * 1000 >= storedEnd) {
