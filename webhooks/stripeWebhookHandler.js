@@ -14,9 +14,14 @@ const { uid } = require('../store');
 const postmark = require('../utils/postmark');
 const { normalisePlanRequest } = require('../config/billingPlans');
 const { renderDetailRow } = require('../utils/emailComponents');
+const { subscriptionPeriod, invoiceSubscriptionId } = require('../utils/stripeShapes');
 
 function timestampToIso(timestamp) {
   return timestamp ? new Date(timestamp * 1000).toISOString() : null;
+}
+
+function sumAmounts(entries) {
+  return (entries || []).reduce((total, entry) => total + (entry.amount || 0), 0);
 }
 
 /**
@@ -118,7 +123,9 @@ function resolvePlanTier(planName) {
 async function handleInvoiceCreated(invoice) {
   logger.info('Processing invoice.created:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -139,15 +146,16 @@ async function handleInvoiceCreated(invoice) {
     subscriptionId: subscription.id,
     userId: subscription.userId,
     stripeInvoiceId: invoice.id,
-    stripePaymentIntentId: invoice.payment_intent,
+    // Omitted when absent (API 2025-03-31 dropped it): the schema wants a string.
+    ...(invoice.payment_intent && { stripePaymentIntentId: invoice.payment_intent }),
     amount: invoice.total / 100,
     currency: invoice.currency,
     status: invoice.status === 'paid' ? 'paid' : 'open',
     dueDate: invoice.due_date ? new Date(invoice.due_date * 1000).toISOString() : null,
     lineItems,
     subtotal: invoice.subtotal / 100,
-    tax: (invoice.tax ?? 0) / 100,
-    discount: (invoice.discount ?? 0) / 100,
+    tax: (invoice.tax ?? sumAmounts(invoice.total_taxes)) / 100,
+    discount: (invoice.discount ?? sumAmounts(invoice.total_discount_amounts)) / 100,
     attemptCount: 0,
     metadata: {
       stripeInvoiceNumber: invoice.number || '',
@@ -166,7 +174,9 @@ async function handleInvoiceCreated(invoice) {
 async function handleInvoicePaymentSucceeded(invoice) {
   logger.info('Processing invoice.payment_succeeded:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -200,30 +210,37 @@ async function handleInvoicePaymentSucceeded(invoice) {
     });
   }
 
-  // Update subscription status to active if it was past_due
-  if (subscription.status === 'past_due' || subscription.status === 'trialing') {
+  // Update subscription status to active if it was past_due. A trial's £0
+  // invoice does not end the trial.
+  const amountPaid = typeof invoice.amount_paid === 'number' ? invoice.amount_paid : invoice.total;
+  if (
+    subscription.status === 'past_due' ||
+    (subscription.status === 'trialing' && amountPaid > 0)
+  ) {
     await subscriptionService.updateSubscription(subscription.id, {
       status: 'active',
     });
   }
 
-  // Update billing dates
-  if (invoice.lines.data.length > 0) {
-    const line = invoice.lines.data[0];
-    if (line.period) {
-      await subscriptionService.updateBillingDates(
-        subscription.id,
-        new Date(line.period.start * 1000),
-        new Date(line.period.end * 1000)
-      );
-    }
+  // Update billing dates from the line reaching furthest: after a plan change
+  // the proration lines for the old period come first, and a credit for unused
+  // time can reach past the new period. Never move backwards, so an old invoice
+  // paid late cannot end a newer period.
+  const [latest] = invoice.lines.data
+    .filter(line => line.period && !(line.amount < 0))
+    .sort((a, b) => b.period.end - a.period.end);
+  const storedEnd = Date.parse(subscription.currentPeriodEnd) || 0;
+  if (latest && latest.period.end * 1000 >= storedEnd) {
+    await subscriptionService.updateBillingDates(
+      subscription.id,
+      new Date(latest.period.start * 1000),
+      new Date(latest.period.end * 1000)
+    );
   }
 
   // Award partner subscription bonus for first successful payment (non-blocking)
   // Skip trial activations and £0/free invoices — only award on real paid invoices
   try {
-    const amountPaid =
-      typeof invoice.amount_paid === 'number' ? invoice.amount_paid : invoice.total;
     if (amountPaid > 0) {
       const partnerService = require('../services/partnerService');
       await partnerService.awardSubscriptionBonus(subscription.userId);
@@ -242,7 +259,9 @@ async function handleInvoicePaymentSucceeded(invoice) {
 async function handleInvoicePaymentFailed(invoice) {
   logger.info('Processing invoice.payment_failed:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -252,6 +271,12 @@ async function handleInvoicePaymentFailed(invoice) {
   // Update invoice status and attempt count
   const invoices = await dbUnified.read('invoices');
   const invoiceRecord = invoices.find(inv => inv.stripeInvoiceId === invoice.id);
+
+  // A late or retried failure must not reopen a paid invoice or a cancelled plan.
+  if (subscription.status === 'canceled' || invoiceRecord?.status === 'paid') {
+    logger.info(`Ignoring stale payment failure for invoice ${logSafe(invoice.id)}`);
+    return;
+  }
 
   if (invoiceRecord) {
     await dbUnified.updateOne(
@@ -352,19 +377,18 @@ async function handleSubscriptionCreated(stripeSubscription) {
     logger.info('Subscription already exists, enriching with Stripe billing data:', existing.id);
     const enrichItem = stripeSubscription.items?.data?.[0];
     const enrichInterval = enrichItem?.price?.recurring?.interval || null;
-    const enrichStart = stripeSubscription.current_period_start
-      ? new Date(stripeSubscription.current_period_start * 1000).toISOString()
-      : null;
-    const enrichEnd = stripeSubscription.current_period_end
-      ? new Date(stripeSubscription.current_period_end * 1000).toISOString()
-      : null;
+    const enrichPeriod = subscriptionPeriod(stripeSubscription);
+    const enrichStart = timestampToIso(enrichPeriod.start);
+    const enrichEnd = timestampToIso(enrichPeriod.end);
     const enrichCoupon = stripeSubscription.discount?.coupon || null;
     const enrichUpdates = {
       ...(enrichInterval && { billingInterval: enrichInterval }),
       ...(enrichStart && { currentPeriodStart: enrichStart }),
       ...(enrichEnd && { currentPeriodEnd: enrichEnd, nextBillingDate: enrichEnd }),
-      discountName: enrichCoupon?.name || enrichCoupon?.id || null,
-      discountPercent: enrichCoupon?.percent_off || null,
+      ...('discount' in stripeSubscription && {
+        discountName: enrichCoupon?.name || enrichCoupon?.id || null,
+        discountPercent: enrichCoupon?.percent_off || null,
+      }),
     };
     await subscriptionService.updateSubscription(existing.id, enrichUpdates);
     return;
@@ -395,8 +419,9 @@ async function handleSubscriptionCreated(stripeSubscription) {
 
   const priceItem = stripeSubscription.items?.data?.[0];
   const billingInterval = priceItem?.price?.recurring?.interval || null;
-  const currentPeriodStart = timestampToIso(stripeSubscription.current_period_start);
-  const currentPeriodEnd = timestampToIso(stripeSubscription.current_period_end);
+  const period = subscriptionPeriod(stripeSubscription);
+  const currentPeriodStart = timestampToIso(period.start);
+  const currentPeriodEnd = timestampToIso(period.end);
   const discountCoupon = stripeSubscription.discount?.coupon || null;
   const discountName = discountCoupon?.name || discountCoupon?.id || null;
   const discountPercent = discountCoupon?.percent_off || null;
@@ -430,8 +455,8 @@ async function handleSubscriptionCreated(stripeSubscription) {
 
       const renewalDate = trialEnd
         ? trialEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-        : stripeSubscription.current_period_end
-          ? new Date(stripeSubscription.current_period_end * 1000).toLocaleDateString('en-GB', {
+        : period.end
+          ? new Date(period.end * 1000).toLocaleDateString('en-GB', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
@@ -486,8 +511,9 @@ async function handleSubscriptionUpdated(stripeSubscription) {
   }
 
   // Update subscription status and dates
-  const periodStart = timestampToIso(stripeSubscription.current_period_start);
-  const periodEnd = timestampToIso(stripeSubscription.current_period_end);
+  const period = subscriptionPeriod(stripeSubscription);
+  const periodStart = timestampToIso(period.start);
+  const periodEnd = timestampToIso(period.end);
   const updates = { status: stripeSubscription.status };
   if (periodStart) {
     updates.currentPeriodStart = periodStart;
@@ -506,8 +532,10 @@ async function handleSubscriptionUpdated(stripeSubscription) {
 
   // Discount / coupon
   const updatedCoupon = stripeSubscription.discount?.coupon || null;
-  updates.discountName = updatedCoupon?.name || updatedCoupon?.id || null;
-  updates.discountPercent = updatedCoupon?.percent_off || null;
+  if ('discount' in stripeSubscription) {
+    updates.discountName = updatedCoupon?.name || updatedCoupon?.id || null;
+    updates.discountPercent = updatedCoupon?.percent_off || null;
+  }
 
   if (stripeSubscription.canceled_at) {
     updates.canceledAt = timestampToIso(stripeSubscription.canceled_at);
@@ -783,10 +811,15 @@ async function handleSubscriptionDeleted(stripeSubscription) {
 async function handleInvoiceUpcoming(invoice) {
   logger.info('Processing invoice.upcoming:', logSafe(invoice.id || '(draft)'));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
-    logger.warn('Subscription not found for upcoming invoice:', logSafe(invoice.subscription));
+    logger.warn(
+      'Subscription not found for upcoming invoice:',
+      logSafe(invoiceSubscriptionId(invoice))
+    );
     return;
   }
 

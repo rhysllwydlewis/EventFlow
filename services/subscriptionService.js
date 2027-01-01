@@ -127,12 +127,13 @@ function addBillingPeriod(startIso, billingInterval = 'month') {
   if (!Number.isFinite(start.getTime())) {
     return null;
   }
+  // Clamp to the last day of the target month, as Stripe does: setMonth()
+  // alone turns 31 January + 1 month into 3 March.
   const end = new Date(start);
-  if (billingInterval === 'year') {
-    end.setFullYear(end.getFullYear() + 1);
-  } else {
-    end.setMonth(end.getMonth() + 1);
-  }
+  end.setUTCDate(1);
+  end.setUTCMonth(end.getUTCMonth() + (billingInterval === 'year' ? 12 : 1));
+  const lastDay = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+  end.setUTCDate(Math.min(start.getUTCDate(), lastDay));
   return end.toISOString();
 }
 
@@ -276,6 +277,11 @@ async function getSubscriptionByUserId(userId, options) {
 }
 
 function getSubscriptionByStripeId(stripeSubscriptionId) {
+  // An empty id must not reach the query: MongoDB matches it against every
+  // record that has no Stripe subscription at all.
+  if (!stripeSubscriptionId) {
+    return Promise.resolve(null);
+  }
   return dbUnified.findOne('subscriptions', { stripeSubscriptionId });
 }
 
