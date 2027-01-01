@@ -132,9 +132,11 @@ async function getDetailedMetrics() {
     // User metrics by month (last 12 months)
     const userSignupsByMonth = {};
     const last12Months = Array.from({ length: 12 }, (_, i) => {
-      const d = new Date();
-      d.setMonth(d.getMonth() - i);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      // Day 1, so stepping back a month cannot overflow into the next one.
+      // UTC to match the ISO `createdAt` strings these keys are compared with.
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+      return d.toISOString().slice(0, 7);
     }).reverse();
 
     last12Months.forEach(month => {
