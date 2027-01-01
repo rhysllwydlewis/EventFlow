@@ -1482,3 +1482,32 @@ Open:
 - Still served without a server-side login (older, not changed): `/supplier/subscription`, `/supplier/profile-customization`, `/supplier/marketplace-new-listing` (client-side guard only), and the `/dashboard` redirect stub.
 - `e2e/gallery-page.spec.js` and `support-page-ticket.spec.js` open the `.html` forms with a mock cookie: fine in static mode, would be sent to login in full mode.
 - Unchanged: production down (#1980), the 407 quarantined tests, Dependabot PRs, #1973 and #1969 item 1 (owner).
+
+### 2027-01-01 — session 86
+
+Run lock clear. **Production is still down** (fifth day): Railway's edge 404 "Application not found"; Railway (read-only) shows every EventFlow service offline. Recovery steps are in the session 82 entry.
+
+**Merged PR #1995** (`7fa3125`, on `main`):
+
+- Month arithmetic: a period computed by the app from 31 January ended on 3 March, and the admin 12-month signup series skipped months on the 29th to 31st.
+- Stripe API 2025-03-31 moved the billing period onto subscription items and an invoice's subscription under `parent`. Webhooks now read both shapes (`utils/stripeShapes.js`). An invoice with no subscription id no longer queries for `undefined`. Renewal dates ignore credit lines and never move backwards.
+
+Head `9f9aa379`: 33 check runs success, 3 skipped; DeepSource statuses success except JavaScript (known). `npm test` -> "Test Suites: 7 skipped, 886 passed, 886 of 893 total / Tests: 50 skipped, 18186 passed, 18236 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." Codex completed on `b0cd351` with no findings; it did not see the later commits. Separate agents' cold reviews covered `b0cd351`, `8e27f6a` and `83ce077`; `9f9aa379` was self re-read only. Not tried against live or test-mode Stripe.
+
+Changed: application code (`routes/`, `services/`, `webhooks/`, `utils/`), tests. No dependencies.
+
+**Deploy: NOT VERIFIED** — production was down before the merge, so no revert. 22 polls of `/api/ready`, all 404. Final poll:
+
+```
+05:57:48 {"status":"error","code":404,"message":"Application not found","request_id":"dfFnGngoSbOItNuYg4a9AQ"} HTTP 404
+```
+
+Open:
+
+- **Owner, time-limited:** once the site is back, resend the Stripe webhook events missed since about 19:30 UTC on 27 December (if Stripe is live). Stripe retries for three days only; the Dashboard can resend for 15 days after an event (oldest lapse about 11 January), the CLI for 30. Also check that the endpoint is still enabled, and note its API version.
+- Resent events arrive in no fixed order. The handlers have no general protection against an older `customer.subscription.updated` overwriting a newer one, so check resent subscriptions against Stripe afterwards.
+- `POST /api/v2/subscriptions` still expands `latest_invoice.payment_intent` and sends `coupon`, both removed from the pinned Stripe API version. No page in `public/` calls it. Fix or remove.
+- Invoices in the new shape have no `payment_intent`, which `partnerRewardStripeEvidenceService.js` requires, so referral subscription rewards would be refused. `subscription.discount` is also gone (now `discounts`), so discounts are not recorded on new subscriptions.
+- A yearly-to-monthly switch can leave `currentPeriodEnd` at the yearly date until `customer.subscription.updated` arrives.
+- Early Access text still names 31 December 2026, now past (#1988, owner).
+- Unchanged: the 407 quarantined tests, Dependabot PRs, #1973 and #1969 item 1 (owner).
