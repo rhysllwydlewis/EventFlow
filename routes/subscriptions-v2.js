@@ -8,6 +8,7 @@ const { writeLimiter } = require('../middleware/rateLimits');
 const { csrfProtection } = require('../middleware/csrf');
 const subscriptionService = require('../services/subscriptionService');
 const paymentService = require('../services/paymentService');
+const { subscriptionPeriod } = require('../utils/stripeShapes');
 const { processWebhookEvent } = require('../webhooks/stripeWebhookHandler');
 const dbUnified = require('../db-unified');
 const { formatInvoice } = require('../models/Invoice');
@@ -535,8 +536,8 @@ router.post(
           ? new Date(stripeSubscription.trial_end * 1000)
           : null,
         billingInterval: item?.price?.recurring?.interval || resolved.billingInterval,
-        currentPeriodStart: period(stripeSubscription.current_period_start),
-        currentPeriodEnd: period(stripeSubscription.current_period_end),
+        currentPeriodStart: period(subscriptionPeriod(stripeSubscription).start),
+        currentPeriodEnd: period(subscriptionPeriod(stripeSubscription).end),
         discountName:
           stripeSubscription.discount?.coupon?.name ||
           stripeSubscription.discount?.coupon?.id ||

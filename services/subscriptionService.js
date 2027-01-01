@@ -277,6 +277,11 @@ async function getSubscriptionByUserId(userId, options) {
 }
 
 function getSubscriptionByStripeId(stripeSubscriptionId) {
+  // An empty id must not reach the query: MongoDB matches it against every
+  // record that has no Stripe subscription at all.
+  if (!stripeSubscriptionId) {
+    return Promise.resolve(null);
+  }
   return dbUnified.findOne('subscriptions', { stripeSubscriptionId });
 }
 

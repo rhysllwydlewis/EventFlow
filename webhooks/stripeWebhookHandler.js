@@ -14,6 +14,7 @@ const { uid } = require('../store');
 const postmark = require('../utils/postmark');
 const { normalisePlanRequest } = require('../config/billingPlans');
 const { renderDetailRow } = require('../utils/emailComponents');
+const { subscriptionPeriod, invoiceSubscriptionId } = require('../utils/stripeShapes');
 
 function timestampToIso(timestamp) {
   return timestamp ? new Date(timestamp * 1000).toISOString() : null;
@@ -118,7 +119,9 @@ function resolvePlanTier(planName) {
 async function handleInvoiceCreated(invoice) {
   logger.info('Processing invoice.created:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -166,7 +169,9 @@ async function handleInvoiceCreated(invoice) {
 async function handleInvoicePaymentSucceeded(invoice) {
   logger.info('Processing invoice.payment_succeeded:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -242,7 +247,9 @@ async function handleInvoicePaymentSucceeded(invoice) {
 async function handleInvoicePaymentFailed(invoice) {
   logger.info('Processing invoice.payment_failed:', logSafe(invoice.id));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
     logger.warn('Subscription not found for invoice:', logSafe(invoice.id));
@@ -352,12 +359,9 @@ async function handleSubscriptionCreated(stripeSubscription) {
     logger.info('Subscription already exists, enriching with Stripe billing data:', existing.id);
     const enrichItem = stripeSubscription.items?.data?.[0];
     const enrichInterval = enrichItem?.price?.recurring?.interval || null;
-    const enrichStart = stripeSubscription.current_period_start
-      ? new Date(stripeSubscription.current_period_start * 1000).toISOString()
-      : null;
-    const enrichEnd = stripeSubscription.current_period_end
-      ? new Date(stripeSubscription.current_period_end * 1000).toISOString()
-      : null;
+    const enrichPeriod = subscriptionPeriod(stripeSubscription);
+    const enrichStart = timestampToIso(enrichPeriod.start);
+    const enrichEnd = timestampToIso(enrichPeriod.end);
     const enrichCoupon = stripeSubscription.discount?.coupon || null;
     const enrichUpdates = {
       ...(enrichInterval && { billingInterval: enrichInterval }),
@@ -395,8 +399,9 @@ async function handleSubscriptionCreated(stripeSubscription) {
 
   const priceItem = stripeSubscription.items?.data?.[0];
   const billingInterval = priceItem?.price?.recurring?.interval || null;
-  const currentPeriodStart = timestampToIso(stripeSubscription.current_period_start);
-  const currentPeriodEnd = timestampToIso(stripeSubscription.current_period_end);
+  const period = subscriptionPeriod(stripeSubscription);
+  const currentPeriodStart = timestampToIso(period.start);
+  const currentPeriodEnd = timestampToIso(period.end);
   const discountCoupon = stripeSubscription.discount?.coupon || null;
   const discountName = discountCoupon?.name || discountCoupon?.id || null;
   const discountPercent = discountCoupon?.percent_off || null;
@@ -430,8 +435,8 @@ async function handleSubscriptionCreated(stripeSubscription) {
 
       const renewalDate = trialEnd
         ? trialEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-        : stripeSubscription.current_period_end
-          ? new Date(stripeSubscription.current_period_end * 1000).toLocaleDateString('en-GB', {
+        : period.end
+          ? new Date(period.end * 1000).toLocaleDateString('en-GB', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
@@ -486,8 +491,9 @@ async function handleSubscriptionUpdated(stripeSubscription) {
   }
 
   // Update subscription status and dates
-  const periodStart = timestampToIso(stripeSubscription.current_period_start);
-  const periodEnd = timestampToIso(stripeSubscription.current_period_end);
+  const period = subscriptionPeriod(stripeSubscription);
+  const periodStart = timestampToIso(period.start);
+  const periodEnd = timestampToIso(period.end);
   const updates = { status: stripeSubscription.status };
   if (periodStart) {
     updates.currentPeriodStart = periodStart;
@@ -783,10 +789,15 @@ async function handleSubscriptionDeleted(stripeSubscription) {
 async function handleInvoiceUpcoming(invoice) {
   logger.info('Processing invoice.upcoming:', logSafe(invoice.id || '(draft)'));
 
-  const subscription = await subscriptionService.getSubscriptionByStripeId(invoice.subscription);
+  const subscription = await subscriptionService.getSubscriptionByStripeId(
+    invoiceSubscriptionId(invoice)
+  );
 
   if (!subscription) {
-    logger.warn('Subscription not found for upcoming invoice:', logSafe(invoice.subscription));
+    logger.warn(
+      'Subscription not found for upcoming invoice:',
+      logSafe(invoiceSubscriptionId(invoice))
+    );
     return;
   }
 
