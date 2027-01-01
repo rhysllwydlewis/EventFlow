@@ -20,6 +20,10 @@ function timestampToIso(timestamp) {
   return timestamp ? new Date(timestamp * 1000).toISOString() : null;
 }
 
+function sumAmounts(entries) {
+  return (entries || []).reduce((total, entry) => total + (entry.amount || 0), 0);
+}
+
 /**
  * Format an internal plan tier key into a human-readable display name.
  * @param {string} tier - Internal tier key ('free' | 'pro' | 'pro_plus')
@@ -142,15 +146,16 @@ async function handleInvoiceCreated(invoice) {
     subscriptionId: subscription.id,
     userId: subscription.userId,
     stripeInvoiceId: invoice.id,
-    stripePaymentIntentId: invoice.payment_intent,
+    // Omitted when absent (API 2025-03-31 dropped it): the schema wants a string.
+    ...(invoice.payment_intent && { stripePaymentIntentId: invoice.payment_intent }),
     amount: invoice.total / 100,
     currency: invoice.currency,
     status: invoice.status === 'paid' ? 'paid' : 'open',
     dueDate: invoice.due_date ? new Date(invoice.due_date * 1000).toISOString() : null,
     lineItems,
     subtotal: invoice.subtotal / 100,
-    tax: (invoice.tax ?? 0) / 100,
-    discount: (invoice.discount ?? 0) / 100,
+    tax: (invoice.tax ?? sumAmounts(invoice.total_taxes)) / 100,
+    discount: (invoice.discount ?? sumAmounts(invoice.total_discount_amounts)) / 100,
     attemptCount: 0,
     metadata: {
       stripeInvoiceNumber: invoice.number || '',
@@ -205,30 +210,36 @@ async function handleInvoicePaymentSucceeded(invoice) {
     });
   }
 
-  // Update subscription status to active if it was past_due
-  if (subscription.status === 'past_due' || subscription.status === 'trialing') {
+  // Update subscription status to active if it was past_due. A trial's £0
+  // invoice does not end the trial.
+  const amountPaid = typeof invoice.amount_paid === 'number' ? invoice.amount_paid : invoice.total;
+  if (
+    subscription.status === 'past_due' ||
+    (subscription.status === 'trialing' && amountPaid > 0)
+  ) {
     await subscriptionService.updateSubscription(subscription.id, {
       status: 'active',
     });
   }
 
-  // Update billing dates
-  if (invoice.lines.data.length > 0) {
-    const line = invoice.lines.data[0];
-    if (line.period) {
-      await subscriptionService.updateBillingDates(
-        subscription.id,
-        new Date(line.period.start * 1000),
-        new Date(line.period.end * 1000)
-      );
-    }
+  // Update billing dates from the line reaching furthest: after a plan change
+  // the proration lines for the old period come first. Never move backwards, so
+  // an old invoice paid late cannot end a newer period.
+  const [latest] = invoice.lines.data
+    .filter(line => line.period)
+    .sort((a, b) => b.period.end - a.period.end);
+  const storedEnd = Date.parse(subscription.currentPeriodEnd) || 0;
+  if (latest && latest.period.end * 1000 >= storedEnd) {
+    await subscriptionService.updateBillingDates(
+      subscription.id,
+      new Date(latest.period.start * 1000),
+      new Date(latest.period.end * 1000)
+    );
   }
 
   // Award partner subscription bonus for first successful payment (non-blocking)
   // Skip trial activations and £0/free invoices — only award on real paid invoices
   try {
-    const amountPaid =
-      typeof invoice.amount_paid === 'number' ? invoice.amount_paid : invoice.total;
     if (amountPaid > 0) {
       const partnerService = require('../services/partnerService');
       await partnerService.awardSubscriptionBonus(subscription.userId);
@@ -259,6 +270,12 @@ async function handleInvoicePaymentFailed(invoice) {
   // Update invoice status and attempt count
   const invoices = await dbUnified.read('invoices');
   const invoiceRecord = invoices.find(inv => inv.stripeInvoiceId === invoice.id);
+
+  // A late or retried failure must not reopen a paid invoice or a cancelled plan.
+  if (subscription.status === 'canceled' || invoiceRecord?.status === 'paid') {
+    logger.info(`Ignoring stale payment failure for invoice ${logSafe(invoice.id)}`);
+    return;
+  }
 
   if (invoiceRecord) {
     await dbUnified.updateOne(
@@ -367,8 +384,10 @@ async function handleSubscriptionCreated(stripeSubscription) {
       ...(enrichInterval && { billingInterval: enrichInterval }),
       ...(enrichStart && { currentPeriodStart: enrichStart }),
       ...(enrichEnd && { currentPeriodEnd: enrichEnd, nextBillingDate: enrichEnd }),
-      discountName: enrichCoupon?.name || enrichCoupon?.id || null,
-      discountPercent: enrichCoupon?.percent_off || null,
+      ...('discount' in stripeSubscription && {
+        discountName: enrichCoupon?.name || enrichCoupon?.id || null,
+        discountPercent: enrichCoupon?.percent_off || null,
+      }),
     };
     await subscriptionService.updateSubscription(existing.id, enrichUpdates);
     return;
@@ -512,8 +531,10 @@ async function handleSubscriptionUpdated(stripeSubscription) {
 
   // Discount / coupon
   const updatedCoupon = stripeSubscription.discount?.coupon || null;
-  updates.discountName = updatedCoupon?.name || updatedCoupon?.id || null;
-  updates.discountPercent = updatedCoupon?.percent_off || null;
+  if ('discount' in stripeSubscription) {
+    updates.discountName = updatedCoupon?.name || updatedCoupon?.id || null;
+    updates.discountPercent = updatedCoupon?.percent_off || null;
+  }
 
   if (stripeSubscription.canceled_at) {
     updates.canceledAt = timestampToIso(stripeSubscription.canceled_at);

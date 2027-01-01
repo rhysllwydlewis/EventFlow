@@ -108,3 +108,80 @@ describe('a one-off invoice with no subscription', () => {
     }
   );
 });
+
+describe('invoice events that must not take access away or grant it', () => {
+  const line = (start, end) => ({ period: { start, end } });
+  const invoice = extra => ({
+    id: 'in_3',
+    total: 1999,
+    amount_paid: 1999,
+    amount_due: 1999,
+    currency: 'gbp',
+    lines: { data: [] },
+    parent,
+    ...extra,
+  });
+  const storedAs = overrides => dbUnified.findOne.mockResolvedValue({ ...record, ...overrides });
+
+  it('takes the renewal line, not the proration line listed first', async () => {
+    await handlers.handleInvoicePaymentSucceeded(
+      invoice({ lines: { data: [line(START - 100, START), line(START, END)] } })
+    );
+
+    expect(updatesTo('sub-1').currentPeriodEnd).toBe(END_ISO);
+  });
+
+  it('does not move the period back when an old invoice is paid late', async () => {
+    storedAs({ currentPeriodEnd: END_ISO });
+
+    await handlers.handleInvoicePaymentSucceeded(
+      invoice({ lines: { data: [line(START - 100, START)] } })
+    );
+
+    expect(updatesTo('sub-1').currentPeriodEnd).toBeUndefined();
+  });
+
+  it('keeps a trial trialing on its £0 invoice', async () => {
+    storedAs({ status: 'trialing' });
+
+    await handlers.handleInvoicePaymentSucceeded(invoice({ total: 0, amount_paid: 0 }));
+
+    expect(updatesTo('sub-1').status).toBeUndefined();
+  });
+
+  it('leaves a cancelled subscription cancelled after a late failure', async () => {
+    storedAs({ status: 'canceled' });
+
+    await handlers.handleInvoicePaymentFailed(invoice());
+
+    expect(dbUnified.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('ignores a failure for an invoice already paid', async () => {
+    dbUnified.read.mockResolvedValue([{ stripeInvoiceId: 'in_3', status: 'paid' }]);
+
+    await handlers.handleInvoicePaymentFailed(invoice());
+
+    expect(dbUnified.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('records tax and discount from the new fields', async () => {
+    await handlers.handleInvoiceCreated(
+      invoice({
+        subtotal: 2000,
+        total_taxes: [{ amount: 400 }],
+        total_discount_amounts: [{ amount: 100 }],
+      })
+    );
+
+    const [, saved] = dbUnified.insertOne.mock.calls[0];
+    expect(saved).toMatchObject({ tax: 4, discount: 1 });
+    expect(saved).not.toHaveProperty('stripePaymentIntentId');
+  });
+});
+
+it('keeps a stored discount when the payload has no discount field', async () => {
+  await handlers.handleSubscriptionUpdated({ id: 'sub_stripe_1', status: 'active' });
+
+  expect(updatesTo('sub-1')).not.toHaveProperty('discountName');
+});
