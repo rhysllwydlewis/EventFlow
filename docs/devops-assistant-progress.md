@@ -1511,3 +1511,26 @@ Open:
 - A yearly-to-monthly switch can leave `currentPeriodEnd` at the yearly date until `customer.subscription.updated` arrives.
 - Early Access text still names 31 December 2026, now past (#1988, owner).
 - Unchanged: the 407 quarantined tests, Dependabot PRs, #1973 and #1969 item 1 (owner).
+
+### 2027-01-02 — session 87
+
+Run lock clear. **Production is still down** (sixth day): Railway's edge 404 "Application not found". Nothing changed in Railway. Recovery steps are in the session 82 entry.
+
+**Merged PR #1997** (`391fb21`, on `main`): Stripe webhooks arrive in no fixed order, and the events to be resent after the outage will mix old with new. Handlers now read the subscription (and for a failed payment, the invoice) from Stripe and act on that (`utils/stripeCurrent.js`). This closes session 86's "resent events" item.
+
+Head `2d0b243`: 31 check runs success, 3 skipped; DeepSource statuses success except JavaScript (known). `npm test` -> "Test Suites: 7 skipped, 888 passed, 888 of 895 total / Tests: 50 skipped, 18205 passed, 18255 total". `npm run audit` -> "Nothing at high or above. Production dependencies pass." The real-Mongo lifecycle test passed 6/6 on a local replica set. Codex hit its usage limit, then completed on `a4cbc60` with no findings. A separate agent reviewed `9ed08ea` and `a4cbc60` and found real faults in both; `2d0b243` was self re-read only. Not tried against live or test-mode Stripe.
+
+Changed: application code (`webhooks/`, `services/subscriptionService.js`, `utils/`), tests. No dependencies.
+
+**Deploy: NOT VERIFIED** — production was down before the merge, so no revert. 22 polls of `/api/ready`, all 404. Final poll:
+
+```
+05:54:04 {"status":"error","code":404,"message":"Application not found","request_id":"kI2Khm2sSre18BqK4A6Sdw"} HTTP 404
+```
+
+Open:
+
+- **Owner, time-limited:** deploy the latest `main` **before** resending the missed Stripe events (oldest can no longer be resent from the Dashboard after about 11 January). The production Stripe key must be able to read subscriptions and invoices, or webhooks will fail. Afterwards, check for failed deliveries and compare resent subscriptions with Stripe.
+- Older billing gaps, not changed: `checkout.session.completed` and `customer.subscription.created` arriving together can make two records; a local immediate cancel whose Stripe cancel failed is set back to active by a later event; an old `deleted` for a replaced subscription marks the user free.
+- `tests/integration/homepage-settings-video.test.js` ("default video queries and hero controls") failed once in a full `npm test` with another test's hero settings, then passed alone and in two later full runs. Probably shared state between suites; not investigated.
+- Unchanged: Early Access date (#1988), `POST /api/v2/subscriptions` using removed Stripe fields, referral rewards needing `payment_intent`, the 407 quarantined tests, Dependabot PRs, #1973 and #1969 item 1.
