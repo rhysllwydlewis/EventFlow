@@ -44,6 +44,11 @@ describeRealMongo('subscription lifecycle from Stripe events (real MongoDB)', ()
     process.env.STRIPE_PRO_PRICE_ID = 'price_pro_monthly';
     process.env.STRIPE_PRO_PLUS_PRICE_ID = 'price_pro_plus_monthly';
     jest.resetModules();
+    // No Stripe account behind this test: handlers act on the event objects.
+    jest.doMock('../../utils/stripeCurrent', () => ({
+      ...jest.requireActual('../../utils/stripeCurrent'),
+      fetchCurrent: async () => null,
+    }));
     const dbUnified = require('../../db-unified');
     await dbUnified.initializeDatabase();
     webhook = require('../../webhooks/stripeWebhookHandler');

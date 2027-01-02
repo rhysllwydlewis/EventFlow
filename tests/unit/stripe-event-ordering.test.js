@@ -1,6 +1,6 @@
 /**
  * Stripe does not deliver webhooks in order, and events resent after an outage
- * arrive mixed. An older subscription event must not overwrite a newer one.
+ * arrive mixed. Handlers act on what Stripe says now, not on an old snapshot.
  */
 
 'use strict';
@@ -8,134 +8,170 @@
 jest.mock('../../db-unified');
 jest.mock('../../utils/postmark');
 jest.mock('../../services/partnerService');
+jest.mock('../../services/subscriptionService');
+jest.mock('../../config/stripe');
 
 const dbUnified = require('../../db-unified');
 const postmark = require('../../utils/postmark');
-const { processWebhookEvent } = require('../../webhooks/stripeWebhookHandler');
+const subscriptionService = require('../../services/subscriptionService');
+const stripeConfig = require('../../config/stripe');
+const handlers = require('../../webhooks/stripeWebhookHandler');
 
 const NOW = Math.floor(Date.now() / 1000);
 const DAY = 86400;
 
-let record;
-let user;
-let nextId = 0;
-
-const send = (type, created, object) =>
-  processWebhookEvent({ id: `evt_${++nextId}`, type, created, data: { object } });
-
+const stripe = { subscriptions: { retrieve: jest.fn() }, invoices: { retrieve: jest.fn() } };
 const stripeSub = (extra = {}) => ({
   id: 'sub_stripe_1',
   status: 'active',
+  customer: 'cus_1',
   metadata: { planId: 'pro' },
   items: { data: [{ current_period_start: NOW, current_period_end: NOW + 30 * DAY }] },
   ...extra,
 });
-
 const invoice = (extra = {}) => ({
   id: 'in_1',
   subscription: 'sub_stripe_1',
   amount_due: 1900,
+  amount_paid: 1900,
+  total: 1900,
   currency: 'gbp',
+  lines: { data: [] },
   ...extra,
 });
 
+let record;
+
 beforeEach(() => {
   jest.clearAllMocks();
-  record = {
-    id: 'sub-1',
-    userId: 'usr-1',
-    plan: 'pro',
-    status: 'active',
-    stripeSubscriptionId: 'sub_stripe_1',
-    metadata: {},
-  };
-  user = { id: 'usr-1', email: 'a@example.com' };
-  dbUnified.read.mockImplementation(async name => (name === 'users' ? [user] : []));
-  dbUnified.find.mockResolvedValue([]);
-  dbUnified.insertOne.mockResolvedValue(true);
-  dbUnified.findOne.mockImplementation(async name => (name === 'subscriptions' ? record : null));
-  dbUnified.updateOne.mockImplementation(async (name, _query, { $set }) => {
-    if (name === 'subscriptions') {
-      Object.assign(record, $set);
-    }
-    return true;
+  record = { id: 'sub-1', userId: 'usr-1', plan: 'pro', status: 'active', metadata: {} };
+  stripeConfig.isStripeEnabled.mockReturnValue(true);
+  stripeConfig.getStripeClient.mockReturnValue(stripe);
+  subscriptionService.getSubscriptionByStripeId.mockImplementation(async () => record);
+  dbUnified.read.mockImplementation(async name =>
+    name === 'users'
+      ? [{ id: 'usr-1', email: 'a@example.com' }]
+      : name === 'payments'
+        ? [{ userId: 'usr-1', stripeCustomerId: 'cus_1' }]
+        : []
+  );
+});
+
+const checkout = () =>
+  handlers.handleCheckoutSessionCompleted({
+    id: 'cs_1',
+    customer: 'cus_1',
+    subscription: 'sub_stripe_1',
+    metadata: { userId: 'usr-1', planId: 'pro' },
+  });
+
+describe('a subscription Stripe has since ended', () => {
+  beforeEach(() => {
+    stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: 'canceled' }));
+  });
+
+  it.each([
+    ['created', () => handlers.handleSubscriptionCreated(stripeSub())],
+    ['checkout', checkout],
+  ])('is not started by a late %s event', async (_name, deliver) => {
+    record = null;
+    await deliver();
+
+    expect(subscriptionService.createSubscription).not.toHaveBeenCalled();
+  });
+
+  it('does not get its plan back from an old update', async () => {
+    record = { ...record, plan: 'free', status: 'canceled' };
+    await handlers.handleSubscriptionUpdated(stripeSub());
+
+    expect(subscriptionService.updateSubscription).not.toHaveBeenCalled();
+  });
+
+  it('gets no reminders', async () => {
+    await handlers.handleSubscriptionTrialWillEnd(stripeSub({ trial_end: NOW + DAY }));
+    await handlers.handleInvoiceUpcoming(invoice({ next_payment_attempt: NOW + DAY }));
+
+    expect(postmark.sendMail).not.toHaveBeenCalled();
   });
 });
 
-describe('subscription events out of order', () => {
-  it('keeps the newer state when an older update arrives late', async () => {
-    await send('customer.subscription.updated', 2000, stripeSub({ status: 'past_due' }));
-    await send('customer.subscription.updated', 1000, stripeSub({ status: 'active' }));
+describe('old events about a live subscription', () => {
+  it('an update applies the current status, not its own', async () => {
+    stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: 'past_due' }));
+    await handlers.handleSubscriptionUpdated(stripeSub());
 
-    expect(record.status).toBe('past_due');
+    expect(subscriptionService.updateSubscription).toHaveBeenCalledWith(
+      'sub-1',
+      expect.objectContaining({ status: 'past_due' })
+    );
   });
 
-  it('applies updates created in the same second, and newer ones', async () => {
-    await send('customer.subscription.updated', 1000, stripeSub({ status: 'past_due' }));
-    await send('customer.subscription.updated', 1000, stripeSub({ status: 'unpaid' }));
-    expect(record.status).toBe('unpaid');
+  it('a checkout starts the record with the current status and period', async () => {
+    record = null;
+    stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: 'past_due' }));
+    await checkout();
 
-    await send('customer.subscription.updated', 1001, stripeSub());
-    expect(record.status).toBe('active');
-  });
-
-  it.each([1000, 2000, 3000])(
-    'does not revive a deleted subscription (update created at %i)',
-    async created => {
-      await send('customer.subscription.deleted', 2000, stripeSub({ status: 'canceled' }));
-      await send('customer.subscription.updated', created, stripeSub());
-
-      expect(record).toMatchObject({ status: 'canceled', plan: 'free' });
-    }
-  );
-
-  it('ignores an old created event once a newer update has applied', async () => {
-    await send('customer.subscription.updated', 2000, stripeSub());
-    const end = record.currentPeriodEnd;
-    await send(
-      'customer.subscription.created',
-      1000,
-      stripeSub({
-        items: { data: [{ current_period_start: NOW - 30 * DAY, current_period_end: NOW }] },
+    expect(subscriptionService.createSubscription).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: 'past_due',
+        currentPeriodEnd: new Date((NOW + 30 * DAY) * 1000).toISOString(),
       })
     );
-
-    expect(record.currentPeriodEnd).toBe(end);
   });
 
-  it('ignores a payment failure older than the reported recovery', async () => {
-    await send('customer.subscription.updated', 2000, stripeSub());
-    await send('invoice.payment_failed', 1000, invoice());
+  it('a failure for an invoice since paid takes nothing away', async () => {
+    stripe.invoices.retrieve.mockResolvedValue({ status: 'paid' });
+    await handlers.handleInvoicePaymentFailed(invoice());
 
-    expect(record.status).toBe('active');
+    expect(subscriptionService.updateSubscription).not.toHaveBeenCalled();
     expect(postmark.sendMail).not.toHaveBeenCalled();
   });
 
-  it('still handles a failure when the past_due update was created just after it', async () => {
-    await send('customer.subscription.updated', 1001, stripeSub({ status: 'past_due' }));
-    await send('invoice.payment_failed', 1000, invoice());
+  it('a failure still applies while the invoice is open', async () => {
+    stripe.invoices.retrieve.mockResolvedValue({ status: 'open' });
+    await handlers.handleInvoicePaymentFailed(invoice());
 
-    expect(postmark.sendMail).toHaveBeenCalledTimes(1);
+    expect(subscriptionService.updateSubscription).toHaveBeenCalledWith(
+      'sub-1',
+      expect.objectContaining({ status: 'past_due' })
+    );
+  });
+
+  it('an old payment does not reactivate a subscription still past due', async () => {
+    record = { ...record, status: 'past_due' };
+    stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: 'past_due' }));
+    await handlers.handleInvoicePaymentSucceeded(invoice());
+
+    expect(subscriptionService.updateSubscription).not.toHaveBeenCalled();
+  });
+});
+
+describe('when Stripe cannot be asked', () => {
+  it('throws on a passing failure, so the event is delivered again', async () => {
+    stripe.subscriptions.retrieve.mockRejectedValue(new Error('timeout'));
+
+    await expect(handlers.handleSubscriptionUpdated(stripeSub())).rejects.toThrow('timeout');
+    expect(subscriptionService.updateSubscription).not.toHaveBeenCalled();
+  });
+
+  it('uses the event when Stripe has no such object', async () => {
+    stripe.subscriptions.retrieve.mockRejectedValue(
+      Object.assign(new Error('No such subscription'), { code: 'resource_missing' })
+    );
+    await handlers.handleSubscriptionUpdated(stripeSub({ status: 'past_due' }));
+
+    expect(subscriptionService.updateSubscription).toHaveBeenCalledWith(
+      'sub-1',
+      expect.objectContaining({ status: 'past_due' })
+    );
   });
 });
 
 describe('reminders that arrive after their date', () => {
-  it('sends no trial reminder once the trial is over', async () => {
-    await send('customer.subscription.trial_will_end', 1000, stripeSub({ trial_end: NOW - DAY }));
+  it('are not sent', async () => {
+    await handlers.handleSubscriptionTrialWillEnd(stripeSub({ trial_end: NOW - DAY }));
+    await handlers.handleInvoiceUpcoming(invoice({ next_payment_attempt: NOW - DAY }));
 
     expect(postmark.sendMail).not.toHaveBeenCalled();
-  });
-
-  it('sends no renewal reminder once the renewal date has passed', async () => {
-    await send('invoice.upcoming', 1000, invoice({ next_payment_attempt: NOW - DAY }));
-
-    expect(postmark.sendMail).not.toHaveBeenCalled();
-  });
-
-  it('still sends both while the date is ahead', async () => {
-    await send('customer.subscription.trial_will_end', 1000, stripeSub({ trial_end: NOW + DAY }));
-    await send('invoice.upcoming', 1000, invoice({ next_payment_attempt: NOW + DAY }));
-
-    expect(postmark.sendMail).toHaveBeenCalledTimes(2);
   });
 });
