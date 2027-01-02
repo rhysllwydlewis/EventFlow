@@ -137,6 +137,36 @@ describe('old events about a live subscription', () => {
     );
   });
 
+  it.each([
+    ['a later invoice', 'in_2', false],
+    ['this invoice', 'in_1', true],
+  ])(
+    'a failure when %s is the latest applies only to that invoice',
+    async (_name, latest, applied) => {
+      stripe.invoices.retrieve.mockResolvedValue({ status: 'open' });
+      stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ latest_invoice: latest }));
+      await handlers.handleInvoicePaymentFailed(invoice());
+
+      const markedPastDue = subscriptionService.updateSubscription.mock.calls.some(
+        ([, updates]) => updates.status === 'past_due'
+      );
+      expect(markedPastDue).toBe(applied);
+    }
+  );
+
+  it.each([
+    ['incomplete', 'unpaid'],
+    ['paused', 'unpaid'],
+  ])('a %s subscription is recorded as %s, not active', async (stripeStatus, stored) => {
+    record = null;
+    stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: stripeStatus }));
+    await checkout();
+
+    expect(subscriptionService.createSubscription).toHaveBeenCalledWith(
+      expect.objectContaining({ status: stored })
+    );
+  });
+
   it('an old payment does not reactivate a subscription still past due', async () => {
     record = { ...record, status: 'past_due' };
     stripe.subscriptions.retrieve.mockResolvedValue(stripeSub({ status: 'past_due' }));

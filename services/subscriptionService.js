@@ -231,6 +231,14 @@ async function createSubscription({
     logger.error('[SUB-SVC] insertOne failed', { subscriptionId: subscription.id });
     throw new Error('Failed to save subscription record');
   }
+  // A late event can record an old, lapsed subscription beside a live one: the
+  // user keeps what the live one gives.
+  if (!isLiveEntitlement(subscription)) {
+    const held = await getSubscriptionByUserId(userId);
+    if (held && held.id !== subscription.id && isLiveEntitlement(held)) {
+      return subscription;
+    }
+  }
   await persistUserSubscriptionState(userId, {
     subscriptionId: subscription.id,
     subscriptionTier: isLiveEntitlement(subscription) ? plan : 'free',

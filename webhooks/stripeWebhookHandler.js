@@ -21,8 +21,12 @@ function timestampToIso(timestamp) {
   return timestamp ? new Date(timestamp * 1000).toISOString() : null;
 }
 
-/** Stripe statuses our records can hold, other than the ended ones. */
-const OPEN_STATUSES = ['active', 'trialing', 'past_due', 'unpaid'];
+/** The status our records hold for a Stripe one they have no name for. */
+const RECORD_STATUS = { incomplete: 'unpaid', paused: 'unpaid', incomplete_expired: 'canceled' };
+
+function recordStatus(stripeStatus) {
+  return RECORD_STATUS[stripeStatus] || stripeStatus;
+}
 
 /**
  * The subscription as it stands in Stripe, or the event's copy if Stripe cannot
@@ -39,7 +43,7 @@ async function currentSubscription(snapshot) {
       ...('discount' in snapshot && { discount: snapshot.discount }),
       ...current,
     },
-    status: OPEN_STATUSES.includes(current.status) ? current.status : null,
+    status: recordStatus(current.status),
     ended: ENDED_STATUSES.includes(current.status),
   };
 }
@@ -301,10 +305,18 @@ async function handleInvoicePaymentFailed(invoice) {
 
   // A late or retried failure must not reopen a paid invoice or a cancelled plan.
   const invoiceNow = await fetchCurrent('invoices', invoice.id);
+  const stripeNow = await fetchCurrent('subscriptions', invoiceSubscriptionId(invoice));
+  // An older invoice can stay open after a later one has been paid.
+  const latestInvoice = stripeNow?.latest_invoice?.id || stripeNow?.latest_invoice;
+  const overtaken =
+    ['active', 'trialing'].includes(stripeNow?.status) &&
+    Boolean(latestInvoice) &&
+    latestInvoice !== invoice.id;
   if (
     subscription.status === 'canceled' ||
     invoiceRecord?.status === 'paid' ||
-    ['paid', 'void'].includes(invoiceNow?.status)
+    ['paid', 'void'].includes(invoiceNow?.status) ||
+    overtaken
   ) {
     logger.info(`Ignoring stale payment failure for invoice ${logSafe(invoice.id)}`);
     return;
@@ -560,7 +572,7 @@ async function handleSubscriptionUpdated(snapshot) {
   const period = subscriptionPeriod(stripeSubscription);
   const periodStart = timestampToIso(period.start);
   const periodEnd = timestampToIso(period.end);
-  const updates = { status: stripeSubscription.status };
+  const updates = { status: recordStatus(stripeSubscription.status) };
   if (periodStart) {
     updates.currentPeriodStart = periodStart;
   }
