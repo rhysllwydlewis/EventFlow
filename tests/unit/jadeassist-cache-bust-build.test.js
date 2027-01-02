@@ -12,7 +12,7 @@ const polishScriptPath = path.join(
   'js',
   'jadeassist-launcher-polish.js'
 );
-const expectedVersion = '20261215-1';
+const expectedVersion = '20261224-1';
 
 function expectOrderedScripts(html) {
   const vendorIndex = html.indexOf('/assets/js/vendor/jade-widget.js');
