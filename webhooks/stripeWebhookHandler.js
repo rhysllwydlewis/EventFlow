@@ -117,6 +117,18 @@ function resolvePlanTier(planName) {
 }
 
 /**
+ * Stripe does not deliver events in order, and resending missed ones mixes old
+ * with new. `lastStripeEventAt` is the creation time (unix seconds) of the
+ * newest subscription event applied to the record.
+ *
+ * @param {Object} subscription - Our subscription record
+ * @param {number} [eventCreated] - `event.created` of the incoming event
+ */
+function isOlderThanApplied(subscription, eventCreated) {
+  return Boolean(eventCreated) && subscription.lastStripeEventAt > eventCreated;
+}
+
+/**
  * Handle invoice.created event
  * @param {Object} invoice - Stripe invoice object
  */
@@ -256,7 +268,7 @@ async function handleInvoicePaymentSucceeded(invoice) {
  * Handle invoice.payment_failed event
  * @param {Object} invoice - Stripe invoice object
  */
-async function handleInvoicePaymentFailed(invoice) {
+async function handleInvoicePaymentFailed(invoice, eventCreated) {
   logger.info('Processing invoice.payment_failed:', logSafe(invoice.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(
@@ -272,8 +284,12 @@ async function handleInvoicePaymentFailed(invoice) {
   const invoices = await dbUnified.read('invoices');
   const invoiceRecord = invoices.find(inv => inv.stripeInvoiceId === invoice.id);
 
-  // A late or retried failure must not reopen a paid invoice or a cancelled plan.
-  if (subscription.status === 'canceled' || invoiceRecord?.status === 'paid') {
+  // A late or retried failure must not reopen a paid invoice or a cancelled plan,
+  // nor undo a recovery that a newer subscription event has already reported.
+  const recoveredSince =
+    ['active', 'trialing'].includes(subscription.status) &&
+    isOlderThanApplied(subscription, eventCreated);
+  if (subscription.status === 'canceled' || invoiceRecord?.status === 'paid' || recoveredSince) {
     logger.info(`Ignoring stale payment failure for invoice ${logSafe(invoice.id)}`);
     return;
   }
@@ -367,13 +383,17 @@ async function handleInvoicePaymentFailed(invoice) {
  * Handle customer.subscription.created event
  * @param {Object} stripeSubscription - Stripe subscription object
  */
-async function handleSubscriptionCreated(stripeSubscription) {
+async function handleSubscriptionCreated(stripeSubscription, eventCreated) {
   logger.info('Processing customer.subscription.created:', logSafe(stripeSubscription.id));
 
   // Check if subscription already exists (created by checkout.session.completed)
   // If it does, enrich it with the billing details available from the Stripe event
   const existing = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
   if (existing) {
+    if (existing.stripeEndedAt || isOlderThanApplied(existing, eventCreated)) {
+      logger.info('Ignoring out-of-date subscription.created:', logSafe(stripeSubscription.id));
+      return;
+    }
     logger.info('Subscription already exists, enriching with Stripe billing data:', existing.id);
     const enrichItem = stripeSubscription.items?.data?.[0];
     const enrichInterval = enrichItem?.price?.recurring?.interval || null;
@@ -500,7 +520,7 @@ async function handleSubscriptionCreated(stripeSubscription) {
  * Handle customer.subscription.updated event
  * @param {Object} stripeSubscription - Stripe subscription object
  */
-async function handleSubscriptionUpdated(stripeSubscription) {
+async function handleSubscriptionUpdated(stripeSubscription, eventCreated) {
   logger.info('Processing customer.subscription.updated:', logSafe(stripeSubscription.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
@@ -510,11 +530,20 @@ async function handleSubscriptionUpdated(stripeSubscription) {
     return;
   }
 
+  // A deleted Stripe subscription is final, whatever order its events arrive in.
+  if (subscription.stripeEndedAt || isOlderThanApplied(subscription, eventCreated)) {
+    logger.info('Ignoring out-of-date subscription.updated:', logSafe(stripeSubscription.id));
+    return;
+  }
+
   // Update subscription status and dates
   const period = subscriptionPeriod(stripeSubscription);
   const periodStart = timestampToIso(period.start);
   const periodEnd = timestampToIso(period.end);
   const updates = { status: stripeSubscription.status };
+  if (eventCreated) {
+    updates.lastStripeEventAt = eventCreated;
+  }
   if (periodStart) {
     updates.currentPeriodStart = periodStart;
   }
@@ -621,6 +650,12 @@ async function handleSubscriptionTrialWillEnd(stripeSubscription) {
     return;
   }
 
+  // A resent event can arrive after the trial is over: nothing left to remind.
+  if (stripeSubscription.trial_end * 1000 <= Date.now()) {
+    logger.info('Trial already ended, skipping reminder:', logSafe(stripeSubscription.id));
+    return;
+  }
+
   // Get user details for sending email
   const users = await dbUnified.read('users');
   const user = users.find(u => u.id === subscription.userId);
@@ -696,7 +731,7 @@ async function handleSubscriptionTrialWillEnd(stripeSubscription) {
  * Handle customer.subscription.deleted event
  * @param {Object} stripeSubscription - Stripe subscription object
  */
-async function handleSubscriptionDeleted(stripeSubscription) {
+async function handleSubscriptionDeleted(stripeSubscription, eventCreated) {
   logger.info('Processing customer.subscription.deleted:', logSafe(stripeSubscription.id));
 
   const subscription = await subscriptionService.getSubscriptionByStripeId(stripeSubscription.id);
@@ -747,6 +782,8 @@ async function handleSubscriptionDeleted(stripeSubscription) {
       status: 'canceled',
       plan: 'free',
       canceledAt: new Date().toISOString(),
+      stripeEndedAt: new Date().toISOString(),
+      ...(eventCreated && { lastStripeEventAt: eventCreated }),
     });
 
     // Also clear proExpiresAt on the user record so the gate sees them as free immediately
@@ -840,6 +877,10 @@ async function handleInvoiceUpcoming(invoice) {
 
   const renewalDate = new Date(renewalTimestamp * 1000);
   const now = new Date();
+  if (renewalDate <= now) {
+    logger.info('Renewal date has passed, skipping reminder:', logSafe(subscription.id));
+    return;
+  }
   const daysUntilRenewal = Math.ceil((renewalDate - now) / (1000 * 60 * 60 * 24));
 
   const formattedRenewalDate = renewalDate.toLocaleDateString('en-GB', {
@@ -1126,7 +1167,7 @@ async function processWebhookEvent(event) {
         await handleInvoicePaymentSucceeded(event.data.object);
         break;
       case 'invoice.payment_failed':
-        await handleInvoicePaymentFailed(event.data.object);
+        await handleInvoicePaymentFailed(event.data.object, event.created);
         break;
       case 'invoice.upcoming':
         await handleInvoiceUpcoming(event.data.object);
@@ -1134,13 +1175,13 @@ async function processWebhookEvent(event) {
 
       // Subscription events
       case 'customer.subscription.created':
-        await handleSubscriptionCreated(event.data.object);
+        await handleSubscriptionCreated(event.data.object, event.created);
         break;
       case 'customer.subscription.updated':
-        await handleSubscriptionUpdated(event.data.object);
+        await handleSubscriptionUpdated(event.data.object, event.created);
         break;
       case 'customer.subscription.deleted':
-        await handleSubscriptionDeleted(event.data.object);
+        await handleSubscriptionDeleted(event.data.object, event.created);
         break;
       case 'customer.subscription.trial_will_end':
         await handleSubscriptionTrialWillEnd(event.data.object);
